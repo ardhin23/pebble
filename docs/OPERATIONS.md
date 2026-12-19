@@ -57,4 +57,4 @@ Verify pebblesays.xyz as a domain property in Google Search Console. Preserve al
 
 Only public identifiers belong in public/information.js. Before setting measurementId, disable enhanced measurement, Google signals, advertising features and user-provided data collection in the GA4 property. Review the privacy notice and audience first. Use a clean session and test decline, consent and withdrawal on both guides. Verify that the communication board never requests a Google tag, including after a visit to an opted-in guide.
 
-Confirm the public Buy Me a Coffee handle belongs to Muhammad Ardhin and supports US$3 and optional recurring contributions before setting coffeeHandle. Enable sponsorsActive only once the public GitHub Sponsors profile for ardhin23 accepts support. Add verified handles to .github/FUNDING.yml and check the repository sponsor button. Never put payment credentials in the repository.
+Enable sponsorsActive only once the public GitHub Sponsors profile for ardhin23 accepts support. Add verified handles to .github/FUNDING.yml and check the repository sponsor button. Never put payment credentials in the repository.

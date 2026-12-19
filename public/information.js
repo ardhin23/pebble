@@ -1,24 +1,19 @@
 // Public identifiers only. Leave unverified services disabled.
 (() => {
   const measurementId = "G-NN4XHK1P1T";
-  const coffeeHandle = "";
   const sponsorsActive = false;
   const routes = ["/about", "/about.html", "/handbook", "/handbook.html"];
   const {origin, pathname} = location;
   if (origin !== "https://pebblesays.xyz" || !routes.includes(pathname)) return;
   const funding = document.getElementById("funding");
-  function link(label, url) {
-    const a = document.createElement("a");
-    a.href=url; a.textContent=label; a.rel="noreferrer noopener";
-    funding.append(a, document.createElement("br"));
-  }
-  if (funding && (/^[a-z0-9_]{1,40}$/i.test(coffeeHandle) || sponsorsActive)) {
+  if (funding && sponsorsActive) {
     const note = document.createElement("p");
     note.textContent="Optional contributions go to Muhammad Ardhin to help maintain Pebble. Every feature stays free for everyone.";
-    funding.append(note);
-    if (/^[a-z0-9_]{1,40}$/i.test(coffeeHandle))
-      link("Buy me a coffee · suggested US$3","https://buymeacoffee.com/"+coffeeHandle);
-    if (sponsorsActive) link("Sponsor on GitHub","https://github.com/sponsors/ardhin23");
+    const a = document.createElement("a");
+    a.href="https://github.com/sponsors/ardhin23";
+    a.textContent="Sponsor on GitHub";
+    a.rel="noreferrer noopener";
+    funding.append(note,a);
   }
 
   // Basic opt-in. No third-party request, even for a consent ping, before acceptance.
