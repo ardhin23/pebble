@@ -135,6 +135,8 @@ const labels = {
   "Language": "Bahasa",
   "Saved on this browser": "Disimpan di peramban ini",
   "Settings stay on this browser": "Pengaturan tersimpan di peramban ini",
+  "Support Pebble": "Dukung Pebble",
+  "AAC guide": "Panduan AAC",
   "Handbook": "Panduan",
   "Offline": "Luring",
   "Offline copy installed": "Salinan luring terpasang",

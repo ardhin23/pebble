@@ -8,13 +8,17 @@
 
 Free AAC for people who need another way to communicate thoughts, feelings or needs, and for the caregivers who support them. Point, compose, type, draw, show or speak. No account, subscription, ads or paid communication features.
 
-**Public beta · Pebble 6.1.** Test on the intended device before relying on it. Keep a familiar backup communication method. Help me does not contact emergency services. This project makes no diagnostic or treatment claims.
+**Public beta · Pebble 6.2.** Test on the intended device before relying on it. Keep a familiar backup communication method. Help me does not contact emergency services. This project makes no diagnostic or treatment claims.
 
 Choose **Body → Head → Hurts → A lot** to build “My head hurts a lot.” Use **Speak** at any step. **Phrase packs** plays a single starter or saved phrase with session permission. Personalisation stays in this browser.
 
 ## Try one conversation
 
 Someone selects **Still angry**, then **More time**. They have made a clear request even if their feelings have not changed. Give them time, check the meaning if needed and leave room for correction. [See more communication examples](docs/PRACTICE.md).
+
+## Support Pebble
+
+[Read the AAC guide](https://pebblesays.xyz/about.html) or [help keep Pebble free](https://pebblesays.xyz/about.html#support). You can share the board, suggest an accessible improvement or contribute code. Every feature remains free.
 
 ## Start
 Use Node 24, npm and Python 3. From a clean checkout run:

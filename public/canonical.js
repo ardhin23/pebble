@@ -7,7 +7,7 @@
     hostname === 'pebble-talk-3boards.ardhin23.chatgpt.site';
   if (!alias || protocol !== 'https:' || !navigator.onLine ||
       new URLSearchParams(search).get('local') === '1') return;
-  const paths = ['/', '/index.html','/handbook.html','/handbook'];
+  const paths = ['/', '/index.html','/handbook.html','/handbook','/about','/about.html'];
   if (!paths.includes(pathname)) return;
   let cancelled = false;
   function cancel(){ cancelled = true; }

@@ -121,3 +121,4 @@ assert.throws(()=>check({...config,largePrint:4}));
 const guide=fs.readFileSync("public/handbook.html","utf8");
 assert(!/lang="id"|panduan|keluarga|bahasa|pesanmu|indonesia|basic\.html|mailto:|\b(?:yang|papan|atau|dengan|untuk)\b/i.test(guide));
 console.log("Body messages, layout preferences and handbook checks passed");
+await import("./tests/information.mjs");

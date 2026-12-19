@@ -19,7 +19,7 @@ function simulate(url,action,online=true) {
  return redirect;
 }
 const old='https://pebble-talk-3boards.ardhin23.chatgpt.site/',live='https://pebblesays.xyz/';
-for(const path of ['','handbook.html#guide','handbook'])assert.equal(simulate(old+path),live+path);
+for(const path of ['','handbook.html#guide','handbook','about.html#support','about'])assert.equal(simulate(old+path),live+path);
 assert.equal(simulate('https://www.pebblesays.xyz/?private=abc'),live);
 for(const url of [old+'?local=1',live,'https://example.com/','file:///tmp/handbook.html',old+'//example.com'])assert.equal(simulate(url),'');
 for(const event of ['late','parking','failed','pointerdown','keydown','touchstart','input'])assert.equal(simulate(old,event),'');

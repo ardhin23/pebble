@@ -17,7 +17,7 @@ Pebble enables caregivers to provide free AAC support to anyone who needs anothe
 |Value|Show a need without speech, typing or registration. Compare with a familiar paper board or current system.|
 |Channels|Community referrals, educators, localized Instagram, GitHub and direct web links. Which channel reaches people previously unaware of AAC?|
 |Relationships|English self-service guide, issue forms and volunteer assistance. Can a new caregiver configure it unaided?|
-|Funding|No fees. Founder and volunteer time, donated infrastructure or unconditional grants if needed. No sponsor influence over vocabulary.|
+|Funding|No fees. Voluntary contributions without paid benefits, founder and volunteer time, donated infrastructure or unconditional grants if needed. No sponsor influence over vocabulary.|
 |Resources|Source, translations, domain, hosting, testers, AAC expertise, maintainer time.|
 |Activities|Accessible design, maintenance, incident response, localisation and validation.|
 |Partners|Invite AAC-led groups, DLD practitioners, special educators, occupational therapists and disability organisations. No endorsement assumed.|

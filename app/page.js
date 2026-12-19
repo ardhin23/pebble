@@ -443,6 +443,7 @@ export default function Home() {
           {t("Privacy")}
         </button>
         <button onClick={() => open("Credits")}>{t("Credits")}</button>
+        <a href="/about.html" target="_blank" rel="noopener noreferrer">{t("AAC guide")}</a>
         <a href="/handbook.html" target="_blank" rel="noopener noreferrer">{t("Handbook")}</a>
         <span role="status">
           {!online

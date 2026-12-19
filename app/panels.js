@@ -109,7 +109,7 @@ export default function Panels({
   if (modal === "Credits")
     return (
       <div className="panel">
-        <h3>Pebble 6.1 · {t("Free forever")}</h3>
+        <h3>Pebble 6.2 · {t("Free forever")}</h3>
         <p lang="en">
           {"Created by Muhammad Ardhin, PMP, CTT+, CPACC, together with ChatGPT by OpenAI. Muhammad is a consultant and educator focused on accessibility and a parent of three children with special needs."}
         </p>
@@ -119,6 +119,7 @@ export default function Panels({
         <p lang="en">
           {"Open source under GPLv3. Keep the original creator credit and licence notices when redistributing. Share corresponding source under the same terms. Third-party assets have separate licences."}
         </p>
+        <a href="/about.html#support" target="_blank" rel="noopener noreferrer">{t("Support Pebble")}</a>
         <a href="https://github.com/ardhin23/pebble" target="_blank" rel="noopener noreferrer">GitHub · ardhin23/pebble</a>
         <a href="/pebble-source.zip" download>
           {t("Download source code")}

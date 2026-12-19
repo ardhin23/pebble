@@ -8,7 +8,7 @@ const files = [
       (f) =>
         (/\.(js|css|woff2?|wasm|txt|webmanifest|svg)$/.test(f) &&
           f !== "sw.js") ||
-        f === "handbook.html",
+        f === "handbook.html" || f === "about.html",
     )
     .map((f) => "/" + f),
 ];
@@ -26,7 +26,7 @@ self.onactivate=e=>e.waitUntil(caches.keys().then(names=>Promise.all(names.filte
 self.onfetch=e=>{
  const url=new URL(e.request.url)
  if(e.request.method!=='GET'||url.origin!==location.origin)return
- const path=({'/index.html':'/','/handbook':'/handbook.html'})[url.pathname] || url.pathname
+ const path=({'/index.html':'/','/handbook':'/handbook.html','/about':'/about.html'})[url.pathname] || url.pathname
  if(!files.includes(path))return
  e.respondWith((async()=>{
    let hit

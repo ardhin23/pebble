@@ -1,4 +1,4 @@
-# Release decision • Pebble 6.1 public beta
+# Release decision • Pebble 6.2 public beta
 The owner has authorised public access for evaluation. The full validation programme remains open. The public source repository is available for review. Do not infer public readiness, WCAG conformance or clinical efficacy. A previous audit does not cover this version.
 
 ## Release checks

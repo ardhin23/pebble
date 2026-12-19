@@ -9,4 +9,10 @@ The public board needs no sign-in and has no remote analytics. The host may log 
 |Application assets|Browser cache after install|Clear site data while online to reinstall|
 
 
-Partner questions and Body selections are temporary. Selecting a phrase replaces the current message and requests speech. Voice permission lasts until reload. There is no analytics or automatic sync.
+Partner questions and Body selections are temporary. Selecting a phrase replaces the current message and requests speech. Voice permission lasts until reload. The board has no analytics or automatic sync.
+
+## Information pages
+
+The AAC guide and handbook have an optional Google Analytics integration. It stays off unless the site has a configured property and an adult opts in. Without a choice the guides work normally. When enabled, Google may receive the guide address, page title, browser and device details and network information, and set first-party measurement cookies. The preference lasts in the current tab. Use the guide footer to withdraw permission. [How Google uses data](https://policies.google.com/technologies/partner-sites).
+
+The communication board never loads the analytics script. Cards, drafts, Body selections, questions and speech are excluded. External support sites have their own privacy policies and only open when you follow a link.

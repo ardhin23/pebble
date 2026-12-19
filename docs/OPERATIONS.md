@@ -50,3 +50,11 @@ Before handing over, have a second maintainer build from a fresh checkout, regen
 3. Check the voice privacy notice before speaking. Confirm the device stops the previous phrase when another is chosen.
 4. At handover, agree which words need to be recreated first. Remove the dedicated profile and local downloads under the organisation’s retention rules. Do not clear a shared profile without checking other users.
 5. For continuity, document release ownership, renewal costs and access recovery. Have a second maintainer reproduce the build and rehearse rollback. Keep deployment instructions and release evidence in the repository.
+
+## Search and voluntary support
+
+Verify pebblesays.xyz as a domain property in Google Search Console. Preserve all existing DNS entries when adding the verification TXT value. Submit https://pebblesays.xyz/sitemap.xml and inspect the board, guide and handbook. Keep URL inspection results separate from ranking claims.
+
+Only public identifiers belong in public/information.js. Before setting measurementId, disable enhanced measurement, Google signals, advertising features and user-provided data collection in the GA4 property. Review the privacy notice and audience first. Use a clean session and test decline, consent and withdrawal on both guides. Verify that the communication board never requests a Google tag, including after a visit to an opted-in guide.
+
+Confirm the public Buy Me a Coffee handle belongs to Muhammad Ardhin and supports US$3 and optional recurring contributions before setting coffeeHandle. Enable sponsorsActive only once the public GitHub Sponsors profile for ardhin23 accepts support. Add verified handles to .github/FUNDING.yml and check the repository sponsor button. Never put payment credentials in the repository.
