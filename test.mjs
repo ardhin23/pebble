@@ -63,3 +63,56 @@ assert.deepEqual(catalog(), original);
 console.log(
   "108 edits, visibility changes, moves and validation checks passed",
 );
+
+import { localized, edited, check, parseBackup, counts } from "./app/board.mjs";
+const en = localized({ lang: "en" }),
+  id = localized({ lang: "id" });
+assert.equal(id.length, 108);
+assert.equal(new Set(id.map((c) => c.label)).size, 108);
+for (let [i, c] of id.entries()) {
+  assert(c.label?.trim());
+  assert.equal(c.id, en[i].id);
+  let edits = edited({ lang: "id" }, { ...c, hidden: true });
+  assert.equal(localized({ lang: "en", edits })[i].label, en[i].label);
+  assert.equal(localized({ lang: "en", edits })[i].hidden, true);
+}
+let legacy = check(
+  {
+    ...defaults,
+    edits: {
+      reply0: { ...en[0], hidden: true },
+      reply1: { ...en[1], label: "Never" },
+    },
+  },
+  true,
+);
+assert.equal(localized({ ...legacy, lang: "id" })[0].label, "Ya");
+assert.equal(localized({ ...legacy, lang: "id" })[1].label, "Never");
+let config = check({
+  ...legacy,
+  lang: "id",
+  phrases: ["Aku butuh jeda", "Help please"],
+});
+assert.deepEqual(check(read(new sql.Database(save(db, config)))), config);
+assert.deepEqual(
+  parseBackup(JSON.stringify({ pebble: 4, board: config })),
+  config,
+);
+for (const bad of [
+  { palette: -1 },
+  { lang: "xx" },
+  { plan: ["", ""] },
+  { phrases: ["a", "a"] },
+  { phrases: ["a".repeat(221)] },
+  { edits: { reply0: { ...en[0], icon: "__proto__" } } },
+  { edits: { reply0: { ...en[0], tab: 3 } } },
+  { edits: { reply1: { ...en[1], hidden: 1 } } },
+  { edits: { other: en[0] } },
+])
+  assert.throws(() => check({ ...config, ...bad }));
+assert.throws(() => parseBackup('{"pebble":5}'));
+assert.deepEqual(
+  counts({ cards: 2, draw: -1, type: "words", message: "test" }),
+  { cards: 2, draw: 0, type: 0, voice: 0, partner: 0 },
+);
+console.log("EN/ID, migration, backup validation and minimal counts passed");

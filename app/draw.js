@@ -24,10 +24,11 @@ const colours = {
 };
 const W = 960,
   H = 600;
-export default function Draw() {
+export default function Draw({ t }) {
   const canvas = useRef(),
     gesture = useRef(null),
     history = useRef([]);
+  const [coords, put] = useState([50, 50, 25]);
   const [tool, T] = useState("Pen"),
     [line, L] = useState(colours.Ink),
     [fill, F] = useState(colours.Blue),
@@ -139,7 +140,7 @@ export default function Draw() {
           Bucket: PaintBucket,
         }).map(([name, Icon]) => (
           <button
-            key={name}
+            key={t(name)}
             aria-pressed={tool === name}
             onClick={() => {
               T(name);
@@ -147,7 +148,7 @@ export default function Draw() {
             }}
           >
             <Icon />
-            {name}
+            {t(name)}
           </button>
         ))}
         <button
@@ -160,7 +161,7 @@ export default function Draw() {
           }}
         >
           <Undo2 />
-          Undo
+          {t("Undo")}
         </button>
         <button
           onClick={() => {
@@ -171,22 +172,22 @@ export default function Draw() {
           }}
         >
           <Trash2 />
-          Clear
+          {t("Clear")}
         </button>
       </div>
       <div className="paints">
         {[line, fill].map((c, i) => (
           <button key={i} aria-pressed={target === i} onClick={() => U(i)}>
             <b style={{ background: c }} />
-            {i ? "Fill" : "Line"}
+            {t(i ? "Fill" : "Line")}
           </button>
         ))}
         <div className="swatches">
           {Object.entries(colours).map(([name, c]) => (
             <button
               key={c}
-              aria-label={(target ? "Fill " : "Line ") + name}
-              title={name}
+              aria-label={t(target ? "Fill" : "Line") + " " + t(name)}
+              title={t(name)}
               aria-pressed={c === (target ? fill : line)}
               onClick={() => (target ? F(c) : L(c))}
             >
@@ -202,16 +203,74 @@ export default function Draw() {
               </b>
             </button>
           ))}
-          <label title="Custom colour">
+          <label title={t("Custom colour")}>
             <input
               type="color"
-              aria-label={target ? "Custom fill" : "Custom line"}
+              aria-label={t(target ? "Custom fill" : "Custom line")}
               value={target ? fill : line}
               onChange={(e) => (target ? F(e.target.value) : L(e.target.value))}
             />
           </label>
         </div>
       </div>
+      {tool !== "Pen" && (
+        <details className="position">
+          <summary>
+            {t("Place without dragging", "Letakkan tanpa menyeret")}
+          </summary>
+          <div className="places">
+            {coords.map((v, i) =>
+              i === 2 && tool === "Bucket" ? null : (
+                <label key={i}>
+                  {
+                    [
+                      t("Across", "Mendatar"),
+                      t("Down", "Menurun"),
+                      t("Size", "Ukuran"),
+                    ][i]
+                  }{" "}
+                  {v}%
+                  <input
+                    type="range"
+                    min={i === 2 ? 2 : 0}
+                    max="100"
+                    value={v}
+                    onChange={(e) =>
+                      put(coords.map((c, j) => (j === i ? +e.target.value : c)))
+                    }
+                  />
+                </label>
+              ),
+            )}
+            <button
+              className="primary"
+              onClick={() => {
+                const [a, b, d] = coords,
+                  x = Math.min(W - 1, Math.round((W * a) / 100)),
+                  y = Math.min(H - 1, Math.round((H * b) / 100)),
+                  r = (H * d) / 200,
+                  c = ctx(),
+                  before = snapshot();
+                if (tool === "Bucket") {
+                  let img = snapshot();
+                  if (!flood(img.data, W, H, x, y, fill)) return;
+                  c.putImageData(img, 0, 0);
+                } else {
+                  c.strokeStyle = line;
+                  c.lineWidth = 8;
+                  c.beginPath();
+                  if (tool === "Circle") c.arc(x, y, r, 0, 2 * Math.PI);
+                  else c.rect(x - r, y - r, r * 2, r * 2);
+                  c.stroke();
+                }
+                remember(before);
+              }}
+            >
+              {t("Place", "Letakkan")}
+            </button>
+          </div>
+        </details>
+      )}
       <canvas
         ref={canvas}
         width={W}
@@ -221,18 +280,27 @@ export default function Draw() {
         onPointerUp={(e) => end(e)}
         onPointerCancel={(e) => end(e, true)}
         onLostPointerCapture={(e) => end(e, true)}
-        aria-label="Drawing paper"
+        aria-label={t("Drawing paper")}
         aria-describedby="hint"
       />
       <small id="hint">
         {tool === "Bucket"
-          ? "Tap inside a closed shape to fill it."
+          ? t(
+              "Tap inside a closed shape to fill it.",
+              "Ketuk bagian dalam bentuk tertutup untuk mewarnai.",
+            )
           : tool === "Pen"
-            ? "Draw with your finger, stylus or mouse."
-            : "Drag across the paper to draw a " +
-              tool.toLowerCase() +
+            ? t(
+                "Draw with your finger, stylus or mouse.",
+                "Gambar dengan jari, stilus atau tetikus.",
+              )
+            : t("Drag to draw a ", "Geser untuk menggambar ") +
+              t(tool).toLowerCase() +
               "."}{" "}
-        Your drawing stays until you clear it or reload.
+        {t(
+          "Your drawing stays until you clear it or reload.",
+          "Gambar tetap ada sampai dihapus atau halaman dimuat ulang.",
+        )}
       </small>
     </section>
   );

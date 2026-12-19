@@ -1,0 +1,9 @@
+
+> test
+> node test.mjs
+
+48 cards verified
+56 cards verified
+SQLite and bucket tests passed
+108 edits, visibility changes, moves and validation checks passed
+EN/ID, migration, backup validation and minimal counts passed

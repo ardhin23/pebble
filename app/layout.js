@@ -8,7 +8,12 @@ export const metadata = {
 export default function Layout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <noscript>
+          <a href="/basic.html">Basic board · Papan dasar</a>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

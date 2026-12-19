@@ -6,10 +6,11 @@ import keys from "./keywords.json";
 const iconList = [
   ...new Set([...original.map((c) => c.icon), ...Object.keys(pics)]),
 ];
-const path = (c) =>
-  categories[c.tab] + (c.tab === 2 ? "" : " · " + sections[c.tab][c.group]);
+const path = (c, t) =>
+  t(categories[c.tab]) +
+  (c.tab === 2 ? "" : " · " + t(sections[c.tab][c.group]));
 const norm = (s) => s.toLowerCase().replaceAll("’", "'").trim();
-export default function Manager({ all, apply, status, close }) {
+export default function Manager({ base, t, all, apply, status, close }) {
   const [q, Q] = useState(""),
     [cat, C] = useState(""),
     [sub, G] = useState(""),
@@ -34,7 +35,7 @@ export default function Manager({ all, apply, status, close }) {
   const icons = iconList.filter(
     (k) =>
       norm(keys[k].join(" ")).includes(norm(term)) ||
-      original.some((c) => c.icon === k && norm(c.label).includes(norm(term))),
+      all.some((c) => c.icon === k && norm(c.label).includes(norm(term))),
   );
   const error = draft && issue(all, draft);
   function patch(change) {
@@ -43,7 +44,7 @@ export default function Manager({ all, apply, status, close }) {
   function commit(card, action) {
     L(all.find((c) => c.id === card.id));
     apply(card);
-    N(action + " “" + card.label + "”.");
+    N(t(action) + " “" + card.label + "”.");
     D(null);
   }
   function edit(card) {
@@ -82,9 +83,9 @@ export default function Manager({ all, apply, status, close }) {
       }}
     >
       <div className="top">
-        <h2 id="managerTitle">{draft ? "Edit card" : "Manage cards"}</h2>
+        <h2 id="managerTitle">{t(draft ? "Edit card" : "Manage cards")}</h2>
         <button
-          aria-label={draft ? "Cancel edit" : "Close manager"}
+          aria-label={t(draft ? "Cancel edit" : "Close manager")}
           onClick={back}
         >
           <X />
@@ -102,10 +103,10 @@ export default function Manager({ all, apply, status, close }) {
             <div className="fields">
               <div className="sample">
                 <img src={pics[draft.icon]} alt="" />
-                {draft.label || "Your label"}
+                {draft.label || t("Your label")}
               </div>
               <label>
-                Card label
+                {t("Card label")}
                 <input
                   maxLength={60}
                   value={draft.label}
@@ -116,37 +117,37 @@ export default function Manager({ all, apply, status, close }) {
                 />
               </label>
               <small id="problem" role="status">
-                {error || "Speak reads these words aloud."}
+                {t(error || "Speak reads these words aloud.")}
               </small>
               <label>
-                Category
+                {t("Category")}
                 <select
                   value={draft.tab}
                   onChange={(e) => patch({ tab: +e.target.value, group: 0 })}
                 >
                   {categories.map((a, i) => (
-                    <option key={a} value={i}>
-                      {a}
+                    <option key={t(a)} value={i}>
+                      {t(a)}
                     </option>
                   ))}
                 </select>
               </label>
               {draft.tab !== 2 ? (
                 <label>
-                  Group
+                  {t("Group")}
                   <select
                     value={draft.group}
                     onChange={(e) => patch({ group: +e.target.value })}
                   >
                     {sections[draft.tab].map((a, i) => (
-                      <option key={a} value={i}>
-                        {a}
+                      <option key={t(a)} value={i}>
+                        {t(a)}
                       </option>
                     ))}
                   </select>
                 </label>
               ) : (
-                <small>Quick replies replace the whole message.</small>
+                <small>{t("Quick replies replace the whole message.")}</small>
               )}
               <label className="checkline">
                 <input
@@ -154,15 +155,15 @@ export default function Manager({ all, apply, status, close }) {
                   checked={!draft.hidden}
                   onChange={(e) => patch({ hidden: !e.target.checked })}
                 />
-                Show on board
+                {t("Show on board")}
               </label>
             </div>
             <div className="chooser">
               <label>
-                Choose an icon
+                {t("Choose an icon")}
                 <input
                   type="search"
-                  placeholder="Search icons, e.g. cat or water"
+                  placeholder={t("Search icons, e.g. cat or water")}
                   value={term}
                   onChange={(e) => {
                     K(e.target.value);
@@ -172,14 +173,17 @@ export default function Manager({ all, apply, status, close }) {
               </label>
               <small role="status">
                 {icons.length
-                  ? icons.length + " icons · Selected: " + keys[draft.icon][0]
-                  : "No matching icons. Try another word."}
+                  ? icons.length +
+                    t(" icons · Selected: ", " ikon · Dipilih: ") +
+                    keys[draft.icon][0]
+                  : t("No matching icons. Try another word.")}
               </small>
               <div className="iconlist" key={term}>
                 {icons.slice(0, limit).map((k) => (
                   <button
                     type="button"
                     key={k}
+                    lang="en"
                     aria-label={keys[k][0]}
                     title={keys[k][0]}
                     aria-pressed={k === draft.icon}
@@ -194,7 +198,7 @@ export default function Manager({ all, apply, status, close }) {
                     className="load"
                     onClick={() => B(limit + 36)}
                   >
-                    More icons
+                    {t("More icons")}
                   </button>
                 )}
               </div>
@@ -204,18 +208,18 @@ export default function Manager({ all, apply, status, close }) {
             <button
               type="button"
               onClick={() => {
-                D(original.find((c) => c.id === draft.id));
+                D(base.find((c) => c.id === draft.id));
                 K("");
                 B(36);
               }}
             >
-              Use original
+              {t("Use original", "Gunakan bawaan")}
             </button>
             <button type="button" onClick={back}>
-              Cancel
+              {t("Cancel")}
             </button>
             <button className="primary" disabled={!!error}>
-              Save card
+              {t("Save card")}
             </button>
           </div>
         </form>
@@ -223,16 +227,16 @@ export default function Manager({ all, apply, status, close }) {
         <>
           <div className="filterbar">
             <label>
-              Search
+              {t("Search")}
               <input
                 type="search"
-                placeholder="Find a card"
+                placeholder={t("Find a card")}
                 value={q}
                 onChange={(e) => Q(e.target.value)}
               />
             </label>
             <label>
-              Category
+              {t("Category")}
               <select
                 value={cat}
                 onChange={(e) => {
@@ -240,42 +244,42 @@ export default function Manager({ all, apply, status, close }) {
                   G("");
                 }}
               >
-                <option value="">All categories</option>
+                <option value="">{t("All categories")}</option>
                 {categories.map((v, i) => (
-                  <option value={i} key={v}>
-                    {v}
+                  <option value={i} key={t(v)}>
+                    {t(v)}
                   </option>
                 ))}
               </select>
             </label>
             <label>
-              Group
+              {t("Group")}
               <select
                 value={sub}
                 disabled={!cat || cat === "2"}
                 onChange={(e) => G(e.target.value)}
               >
-                <option value="">All groups</option>
+                <option value="">{t("All groups")}</option>
                 {sections[cat]?.map((v, i) => (
-                  <option value={i} key={v}>
-                    {v}
+                  <option value={i} key={t(v)}>
+                    {t(v)}
                   </option>
                 ))}
               </select>
             </label>
             <label>
-              Visibility
+              {t("Visibility")}
               <select value={filter} onChange={(e) => F(e.target.value)}>
-                <option value="">All cards</option>
-                <option value="shown">Shown</option>
-                <option value="hidden">Hidden</option>
+                <option value="">{t("All cards")}</option>
+                <option value="shown">{t("Shown")}</option>
+                <option value="hidden">{t("Hidden")}</option>
               </select>
             </label>
           </div>
           <div className="summary">
             <small role="status">
-              {results.length} {results.length === 1 ? "result" : "results"} ·{" "}
-              {shown} shown · {all.length - shown} hidden
+              {results.length} {t(results.length === 1 ? "result" : "results")}{" "}
+              · {shown} {t("Shown")} · {all.length - shown} {t("Hidden")}
             </small>
             <button
               onClick={() => {
@@ -285,7 +289,7 @@ export default function Manager({ all, apply, status, close }) {
                 F("");
               }}
             >
-              Clear filters
+              {t("Clear filters", "Hapus filter")}
             </button>
           </div>
           <div className="library" ref={list}>
@@ -294,19 +298,19 @@ export default function Manager({ all, apply, status, close }) {
                 <button
                   className="details"
                   data-card={c.id}
-                  aria-label={"Edit " + c.label}
+                  aria-label={t("Edit") + " " + c.label}
                   onClick={() => edit(c)}
                 >
                   <img src={pics[c.icon]} alt="" />
                   <span>
                     {c.label}
-                    <small>{path(c)}</small>
+                    <small>{path(c, t)}</small>
                   </span>
                   <ChevronRight />
                 </button>
                 <button
                   className="visibility"
-                  aria-label={(c.hidden ? "Show " : "Hide ") + c.label}
+                  aria-label={t(c.hidden ? "Show" : "Hide") + " " + c.label}
                   onClick={() =>
                     commit(
                       { ...c, hidden: !c.hidden },
@@ -315,12 +319,14 @@ export default function Manager({ all, apply, status, close }) {
                   }
                 >
                   {c.hidden ? <EyeOff /> : <Eye />}
-                  {c.hidden ? "Show" : "Hide"}
+                  {t(c.hidden ? "Show" : "Hide")}
                 </button>
               </div>
             ))}
             {!results.length && (
-              <p>No matching cards. Clear the filters to see every card.</p>
+              <p>
+                {t("No matching cards. Clear the filters to see every card.")}
+              </p>
             )}
           </div>
           <div className="actions">
@@ -332,15 +338,15 @@ export default function Manager({ all, apply, status, close }) {
                 onClick={() => {
                   apply(last);
                   L(null);
-                  N("Last change undone.");
+                  N(t("Last change undone."));
                 }}
               >
                 <Undo2 />
-                Undo
+                {t("Undo")}
               </button>
             )}
             <button className="primary" onClick={close}>
-              Done
+              {t("Done")}
             </button>
           </div>
         </>

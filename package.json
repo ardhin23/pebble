@@ -1,6 +1,7 @@
 {
   "name": "pebble-aac",
   "private": true,
+  "license": "GPL-3.0-only",
   "scripts": {
     "build": "next build --webpack",
     "start": "npx --yes serve out",

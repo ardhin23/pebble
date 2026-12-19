@@ -1,14 +1,38 @@
-# Pebble 3
-Open the family manual in this package for the board, drawing tools and card manager.
+# Pebble 4 · Many ways to be heard
 
-## Run
-Use Node 24 with npm. From the package root run npm ci, npm test, npm run build and npm start (npx retrieves serve). For development use npm run dev. Production output is included in out, ready to serve from the root of a dedicated HTTPS origin or localhost. Opening index.html directly does not work. Close older tabs and reopen after an upgrade if the previous service worker is still active.
+**Your message. Your way.** · *Pesanmu. Caramu.*
 
-## Model
-The catalogue contains 108 stable IDs. app/data.mjs supplies default groups, palettes and parameterized SQLite statements. app/catalog.mjs assigns IDs independently of user labels, validates changes and filters by location. app/manager.js handles the list and draft editor. app/page.js builds the shared board and assisted choices. app/draw.js and app/fill.mjs provide the in-memory canvas. app/pictures.json and app/keywords.json contain bundled Twemoji and English search metadata. See public/credits.txt and licenses.
+[Project handbook](docs/README.md) · [English and Indonesian guide](docs/GUIDE.md) · [Why Pebble?](docs/STORY.md) · [Design history](docs/HISTORY.md) · [Support](docs/SUPPORT.md)
 
-## Privacy and persistence
-The browser loads sql.js and stores a base64 SQLite database under pebble3. The single settings row holds JSON for palette, plan and edited cards keyed by ID. When no v3 value exists, a v2 database on the same origin seeds palette and plan. Version 2 data remains untouched. Changes are local and unencrypted. Use one tab at a time. A saved copy of this package contains the default vocabulary only. Clearing site storage loses customizations. Speech services may transmit text. Drawings and composed messages are held in memory only. No hosted credentials, personal records or user settings are bundled.
+Free AAC for people who need another way to communicate thoughts, feelings or needs, and for the caregivers who support them. Point, compose, type, draw, show or speak. No account, subscription, ads or paid communication features. English and Bahasa Indonesia.
 
-## Verification
-npm test checks images, uniqueness, card editing, hiding, category changes, database round trips, palettes and bucket boundaries. Test each device independently for speech, offline availability and access needs. Earlier audits do not certify version 3.
+**Release candidate.** Test on the intended device before relying on it. Keep a familiar backup communication method. Help me does not contact emergency services. This project makes no diagnostic or treatment claims.
+
+## Try one conversation
+
+Someone selects **Still angry**, then **More time**. They have made a clear request even if their feelings have not changed. Give them time, check the meaning if needed and leave room for correction. [See more communication examples](docs/PRACTICE.md).
+
+## Start
+Use Node 24, npm and Python 3. From a clean checkout run:
+
+    npm ci
+    npm test
+    python3 source.py
+    npm run build
+    npm start
+
+Open the URL that serve prints. npm start retrieves serve via npx. For development run npm run dev. The installed offline experience requires the production build at a dedicated HTTPS origin or localhost. Deploy the contents of out at the origin root. The GitHub project subpath layout is unsupported. Do not open index.html via file://. For a standalone board without scripts open public/basic.html after building. Never use the source zip for personal board backup.
+
+## Find your way
+- [Family guide • Panduan keluarga](docs/GUIDE.md)
+- [Decisions, system boundaries and traceability](docs/ENGINEERING.md)
+- [Product model, evidence and continuity](docs/PRODUCT.md)
+- [Risk review and release gates](docs/RELEASE.md)
+- [Accessibility](ACCESSIBILITY.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
+- [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [Attribution](NOTICE) · [GPLv3](LICENSE)
+
+Metadata and labels for third-party icons are credited in public/credits.txt and licenses/. Earlier models, test logs and the v3 manual describe historical releases. The current guide replaces earlier instructions. The [historical archive](docs/README.md#historical-documents) includes manuals, models, early requirements, the initial audit and a v3 source snapshot.
+
+## Stewardship
+
+Created by Muhammad Ardhin, PMP, CTT+, CPACC, with ChatGPT by OpenAI. The official project is free forever. See the [operator guide](docs/OPERATIONS.md) and [licence](LICENSE) before distributing a build.

@@ -3,3 +3,8 @@ https://github.com/jdecked/twemoji
 https://creativecommons.org/licenses/by/4.0/
 Selected SVGs from @twemoji/svg 15.0.0, optimised by Samuel Kopp, embedded as data URLs.
 Emoji names and search tags from Emojibase (English). See licenses/emojibase-data.txt in the source package.
+Pebble © 2026 Muhammad Ardhin. Original creator credit: Muhammad Ardhin, with ChatGPT by OpenAI.
+Original Pebble source and documentation are licensed GPL-3.0-only, without warranty.
+Under section 7(b), preserve the above reasonable author attribution in this material or in the appropriate legal notices displayed by works containing it.
+Third-party assets retain their original licences. See public/credits.txt and licenses/.
+No endorsement by OpenAI is implied.

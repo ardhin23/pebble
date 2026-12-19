@@ -1,0 +1,6 @@
+# Join the project
+Use fictional examples. Describe the barrier, affected person, access method, expected outcome, fallback and tests. Fork, branch, test and open a small pull request. Preserve attribution and third-party notices. Contributions are under GPL-3.0-only with the project notice. Discuss vocabulary changes with AAC users and language reviewers. Never demand medical disclosure. Harassment or coercive recommendations are grounds for removal.
+
+The owner stewards the official free project. Recruit a second maintainer before broad release. Require a second review for storage, licensing, safety or privacy changes. Resolve disagreements through public reasoning and accessible feedback, withholding sensitive details. Prioritise loss of communication and privacy over new features. Review dependency alerts monthly and restore from a clean clone each quarter. Keep domain, release and recovery access with separate authorised maintainers. No shared passwords.
+
+Next investigations: user-tested stable positions, switch access, gaze integration, symbol comprehension, multilingual search, optional body maps and intensity choices. Accept new features only with a fallback and evidence that the added complexity helps.

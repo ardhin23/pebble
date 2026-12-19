@@ -1,0 +1,611 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pebble · Project handbook and family guide</title>
+<style>
+*{box-sizing:border-box}html{background:#f5f6fc;color:#232941;font:112.5%/1.63 system-ui,sans-serif;scroll-padding-top:1rem}body{max-width:74rem;margin:auto;padding:1.3rem}a{color:#413497;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:#172b53}a:focus-visible,[tabindex]:focus-visible{outline:4px solid #147966;outline-offset:3px}header,nav,article{background:white;border:1px solid #d9deed;border-radius:22px;padding:clamp(1rem,3vw,2rem)}header{background:#e1f4ee;border-color:#cbe9df;margin-bottom:1.3rem}header p{max-width:56ch}header a{display:inline-block;padding:.5rem .7rem;background:white;border-radius:10px;margin:.3rem .45rem .1rem 0;font-weight:650}h1,h2,h3{line-height:1.23;letter-spacing:-.025em}h1{font-size:clamp(1.85rem,4.5vw,3.3rem);margin:.45rem 0}h2{margin:0 0 1rem;font-size:1.6rem}h3{margin:1.7rem 0 .6rem;font-size:1.24rem}.eyebrow{color:#195448;font-weight:bold;letter-spacing:.11em;font-size:.8rem}.grid{display:grid;grid-template-columns:minmax(14rem,19rem) minmax(0,1fr);align-items:start;gap:1.25rem}nav{position:sticky;top:1rem;padding:1.15rem;max-height:92vh;overflow:auto;font-size:.92rem}nav ol{padding-left:1.5rem;margin:0}nav li{padding:.27rem}nav a{display:block}article{margin-bottom:1rem;overflow-wrap:anywhere}article:target{border-color:#5749a3}article li{margin:.55rem 0}article ul,article ol{padding-left:1.4rem}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{vertical-align:top;text-align:left;padding:.7rem;border:1px solid #ced3e4;min-width:8rem}th{background:#eeecff}tr:nth-child(even){background:#f8f9fc}.back{float:right;font-size:.85rem;margin-left:.8rem}pre{white-space:pre-wrap;background:#202641;color:white;padding:1rem;border-radius:12px;font-size:.9rem}.skip{position:absolute;left:-9999px}.skip:focus{position:static}main{min-width:0}@media(max-width:850px){.grid{display:block}body{padding:.6rem}nav{position:static;max-height:none;margin-bottom:1rem}}@media print{nav,header a,.back{display:none}.grid{display:block}article{border:none;break-before:page}td,th{min-width:0}tr{break-inside:avoid}.scroll{overflow:visible}}
+</style></head><body><a class="skip" href="#guide">Skip to guide</a>
+<header><div class="eyebrow">PEBBLE 4 &nbsp; / &nbsp; PROJECT HANDBOOK</div><h1>Your message. Your way.</h1><strong lang="id">Pesanmu. Caramu.</strong>
+<p>Start with a conversation, read the story behind the board or explore the engineering decisions behind this release candidate.</p>
+<a href="/" target="_blank" rel="noopener">Open board</a><a href="#guide">Family guide</a><a href="#guide-bahasa-indonesia" lang="id">Panduan keluarga</a><a href="#story">Why Pebble?</a><a href="https://github.com/ardhin23/pebble/tree/main/docs">GitHub docs</a></header>
+<div class="grid"><nav id="index" aria-label="Chapters"><h2>Chapters</h2><ol><li><a href="#guide">Family guide · Panduan keluarga</a></li><li><a href="#practice">Communication in practice</a></li><li><a href="#help">Troubleshooting</a></li><li><a href="#story">The Pebble story · Cerita Pebble</a></li><li><a href="#history">Four versions</a></li><li><a href="#product">Product and research</a></li><li><a href="#access">Accessibility</a></li><li><a href="#privacy">Privacy and usage</a></li><li><a href="#system">System engineering</a></li><li><a href="#operations">Maintainer guide</a></li><li><a href="#release">Release review</a></li><li><a href="#security">Security</a></li><li><a href="#contribute">Contributing</a></li><li><a href="#changes">Release notes</a></li><li><a href="#credit">Creator and licence</a></li></ol><p><a href="https://github.com/ardhin23/pebble/blob/main/docs/README.md#historical-documents">Historical archive ↗</a></p></nav><main><article id="guide"><a class="back" href="#index">↑ Index</a><h2>Pebble 4 • Family guide</h2>
+<h3 id="guide-english">English</h3>
+<ol type="1">
+<li>Practise in a comfortable moment. Offer the board alongside gestures, speech or another familiar method. Anyone can decline. Under Settings choose English or Bahasa Indonesia and one of five palettes. Recheck visibility on the actual device.</li>
+<li>Choose Feelings or Needs, then a group and a card. The large area shows the words. Yes, No, Not sure and Stop replace the current message. Join cards combines selections. Undo removes the last joined item. Clear removes the visible message. Confirm a guess and accept corrections.</li>
+<li>Choose Type. Show message sends the draft to the display only. Save phrase puts it in the shared list. Select a saved phrase to show it. The trash button asks for a second click. Up to 24 phrases of 220 characters each. Closing the panel discards the draft. Speak asks permission once per page session. Stop voice cancels. Voices depend on the browser and may transmit text.</li>
+<li>A person whose speech is unclear can add one card. Someone who remains upset can combine Still angry and More time. Someone unable to speak can point or use Partner mode. Agree on an unambiguous signal first. The partner can step with Next or choose an automatic interval. Pause before confirming if necessary. Select commits the visible choice. End without choosing retains the old message, which is not a new answer. Never infer consent from silence.</li>
+<li>Manage cards lets a caregiver search, hide, restore, rename, move or change an icon. Save label and icon changes. Visibility toggles immediately. Try Undo before leaving. Include the communicator in every decision. Preserve a meaningful refusal and help option. Custom labels stay literal across languages. Icon metadata uses English with additional matching against card labels.</li>
+<li>Now &amp; next displays a two-step plan. Draw supports freehand pen, shapes, colour selection, fill, undo and clear. For a shape or fill, expand Place without dragging to use position controls. Board returns without erasing the canvas. Reload erases it.</li>
+<li>On your original address, open v4 in the same browser as v3. Check your board. Download a Board backup before a device or domain change. At the destination select the JSON file, review the counts, then Replace board. Verify a known card. Keep the old copy until checked. The export contains readable private vocabulary. Use one editing tab. Reset affects the v4 board only. Clear all site data to remove older copies, then reinstall online.</li>
+<li>Privacy &amp; usage can count activity locally. Switching off deletes totals. Credits links to code, licences and attribution. If speech fails, show the screen. If the interactive board fails, use the Basic board link or a separately saved copy of basic.html. Without a working device, use an agreed gesture or physical board.</li>
+</ol>
+<div lang="id"><h3 id="guide-bahasa-indonesia">Bahasa Indonesia</h3>
+<ol type="1">
+<li>Kenalkan papan saat suasana nyaman. Pilih bahasa dan warna di Pengaturan. Pengguna boleh menolak atau memakai cara lain.</li>
+<li>Pilih Perasaan atau Kebutuhan, kelompok, lalu kartu. Rangkai kartu untuk menyusun pesan. Jawaban cepat mengganti pesan. Urungkan membatalkan bagian terakhir. Beri waktu untuk mengoreksi.</li>
+<li>Tekan Ketik. Tampilkan pesan hanya menaruh teks di layar. Simpan frasa menyimpan teks di peramban bersama. Pilih frasa untuk menampilkannya. Tekan ikon tempat sampah dua kali untuk menghapus. Maksimal 24 frasa, masing-masing 220 karakter. Draf hilang saat panel ditutup. Bacakan bisa memakai layanan daring. Hentikan suara membatalkan pembacaan.</li>
+<li>Saat ucapan kurang jelas, tambahkan gambar. Saat masih marah, coba rangkai Masih marah dan Perlu waktu lagi. Jika tidak dapat berbicara, coba Mode pendamping. Sepakati isyarat lebih dahulu. Pilih Berikutnya atau Pindai otomatis. Jeda sebelum memilih bila perlu. Tanpa isyarat, akhiri tanpa memilih. Pesan lama tetap terlihat dan bukan jawaban baru.</li>
+<li>Kelola kartu untuk mengubah label, gambar, kategori atau tampilan. Simpan perubahan teks dan gambar. Perubahan tampil atau sembunyi langsung berlaku. Libatkan pengguna. Pastikan ia bisa menolak dan meminta bantuan. Label pribadi tidak diterjemahkan otomatis.</li>
+<li>Gunakan Sekarang &amp; nanti untuk rencana dua langkah. Gambar menyediakan pena, bentuk, warna dan ember. Gunakan Letakkan tanpa menyeret bila diperlukan. Memuat ulang menghapus gambar.</li>
+<li>Buka v4 di alamat dan peramban lama. Periksa papan. Unduh cadangan sebelum berganti perangkat atau domain. Di tempat baru, pilih berkas JSON, periksa jumlahnya, lalu Ganti papan. Simpan cadangan secara pribadi. Pakai satu tab untuk mengedit. Atur ulang hanya mengganti papan v4. Hapus data situs untuk menghapus salinan lama.</li>
+<li>Privasi &amp; penggunaan berisi penghitung opsional. Matikan untuk menghapus jumlah. Jika suara gagal, tunjukkan layar. Simpan basic.html terpisah sebagai cadangan. Siapkan isyarat atau papan fisik jika perangkat mati. Tolong aku tidak memanggil layanan darurat.</li>
+</ol>
+</div></article><article id="practice"><a class="back" href="#index">↑ Index</a><h2>Communication in practice</h2>
+<p>AAC means using additional ways to communicate alongside speech or in its place. A gesture can be enough. A picture can add specificity to one spoken word. The board is one option among many. A person may switch between methods in the same conversation.</p>
+<h3 id="practice-a-first-conversation">A first conversation</h3>
+<ol type="1">
+<li><strong>Prepare together.</strong> In a calm moment, ask which words, language and images are familiar. Make No, Stop, Help and a correction available. Agree how to pause. Check whether any invitation to touch is welcome.</li>
+<li><strong>Model once.</strong> Select Needs, then Everyday and More time while asking for a little more time yourself. Leave the device within reach. The other person does not have to imitate the action.</li>
+<li><strong>Offer a real choice.</strong> Ask one question. If the suggested choices miss the point, offer Something else under Needs → Choices. Leave room for silence.</li>
+<li><strong>Respond.</strong> Confirm uncertain interpretations. If the person declines an optional activity, stop. If you cannot meet a request, explain why and offer a real alternative.</li>
+<li><strong>Review later.</strong> Ask whether a card, drawing, word or gesture was useful. Revise together. Never deliberately provoke distress to test the board.</li>
+</ol>
+<h3 id="practice-first-steps-in-indonesian">First steps in Indonesian</h3>
+<p>Saat suasana tenang, tentukan cara untuk mengatakan “ya”, “tidak”, dan “berhenti”. Coba pilih <strong>Kebutuhan → Sehari-hari → Perlu waktu lagi</strong> untuk memberi contoh. Tidak perlu meminta pengguna meniru. Kalau pilihan yang tersedia kurang cocok, coba <strong>Kebutuhan → Pilihan → Yang lain</strong>. Tunggu, terima penolakan, dan beri kesempatan untuk mengoreksi. Jika isyarat belum jelas, jangan membuat pilihan atas nama pengguna.</p>
+<h3 id="practice-what-changes-for-different-people">What changes for different people?</h3>
+<div class="scroll" role="region" aria-label="Communication in practice table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Barrier or setting</th>
+<th>Try this</th>
+<th>Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Language comprehension or DLD</td>
+<td>Pair one familiar image with a short phrase. Ask what the picture means to the user.</td>
+<td>An icon that seems obvious to an adult may mean something else.</td>
+</tr>
+<tr class="even">
+<td>Autism or sensory overload</td>
+<td>Offer a quieter space, familiar layout and preferred palette. Keep speech optional.</td>
+<td>Hiding a tile may move other tiles. Practise after changes.</td>
+</tr>
+<tr class="odd">
+<td>Attention or working memory</td>
+<td>Offer one question at a time. Use Now &amp; next for an agreed transition.</td>
+<td>A plan is a shared reference. Avoid turning it into a demand.</td>
+</tr>
+<tr class="even">
+<td>Motor fatigue</td>
+<td>Agree on a reliable selection signal. Use manual Partner mode first.</td>
+<td>A timer advances choices. It cannot detect intent.</td>
+</tr>
+<tr class="odd">
+<td>Low literacy or vision</td>
+<td>Try a personally recognisable symbol, larger browser zoom and spoken support if wanted.</td>
+<td>Check contrast and pronunciation on the actual device.</td>
+</tr>
+<tr class="even">
+<td>Busy classroom</td>
+<td>Ask the learner directly. Allow a correction before interpreting an answer.</td>
+<td>Avoid displaying private vocabulary on shared screens.</td>
+</tr>
+<tr class="odd">
+<td>Adult in a clinic</td>
+<td>Use adult language. Invite the person to type or show a phrase privately.</td>
+<td>The app cannot summon care or establish clinical consent.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="practice-when-the-listener-gets-it-wrong">When the listener gets it wrong</h3>
+<p>“I thought you meant go home. Did I get that wrong?” Invite a correction, clear the wrong message with permission or return to a familiar method. If a request cannot be fulfilled, acknowledge it anyway. The goal is communication that the speaker recognises as their own.</p>
+<h3 id="practice-a-responsible-public-story">A responsible public story</h3>
+<p>For a Pebble Says post, use a staged board with invented words. Describe the gesture in the caption, subtitle speech and show the listener responding. Example in English: “I pointed to Stop. My partner stopped the game.” In Indonesian: “Aku menunjuk Berhenti. Temanku menghentikan permainan.” Label the scene as fictional. Never share backups, identifying screenshots or recordings of a real episode of distress.</p>
+<p>Further reading includes <a href="https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/">ASHA on AAC</a>, the <a href="https://www.asha.org/njc/communication-bill-of-rights/">Communication Bill of Rights</a> and <a href="https://www.w3.org/TR/coga-usable/">W3C cognitive accessibility guidance</a>.</p>
+</article><article id="help"><a class="back" href="#index">↑ Index</a><h2>Troubleshooting and recovery</h2>
+<div class="scroll" role="region" aria-label="Troubleshooting table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>What happened?</th>
+<th>First action</th>
+<th>Recovery or boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>There is no sound</td>
+<td>Show the visible message. Check volume and the selected language.</td>
+<td>Confirm that the device has a suitable voice. Approval is optional. Some speech services need internet.</td>
+</tr>
+<tr class="even">
+<td>A choice disappeared</td>
+<td>Open Manage cards. Clear search and filters, then look under Hidden.</td>
+<td>Show the card or check whether its group changed. Avoid resetting the entire board.</td>
+</tr>
+<tr class="odd">
+<td>All choices feel wrong</td>
+<td>Use Type, Draw, a gesture, or an agreed pause.</td>
+<td>Ask what was missing later. Preserve a way to refuse.</td>
+</tr>
+<tr class="even">
+<td>The old message remains after a scan</td>
+<td>Ask whether the person made a new choice.</td>
+<td>An unanswered turn leaves the old message visible. Clear it when appropriate.</td>
+</tr>
+<tr class="odd">
+<td>Settings are temporary</td>
+<td>Download a board backup before closing the page. Close other editing tabs.</td>
+<td>Check browser storage and available space. Reopen one tab and verify a known card before replacing any board.</td>
+</tr>
+<tr class="even">
+<td>A new address shows defaults</td>
+<td>Return to the previous site address in the original browser and open v4.</td>
+<td>Export there, then import the JSON on the new site. Domain changes cannot automatically move browser data.</td>
+</tr>
+<tr class="odd">
+<td>Backup rejected</td>
+<td>Keep the original file. Check that it is a v4 board backup.</td>
+<td>A usage report, source archive and old database are different formats. Do not send the backup to a public issue.</td>
+</tr>
+<tr class="even">
+<td>The update is missing</td>
+<td>Back up while the old version works. Close all tabs for the site and reopen online.</td>
+<td>A previous offline copy may still be active. Clearing site data deletes the board and should be a last resort.</td>
+</tr>
+<tr class="odd">
+<td>The board cannot load</td>
+<td>Use a previously saved copy of the basic bilingual board or a familiar alternative.</td>
+<td>The fallback contains defaults only. A device without power requires an independent communication method.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="help-moving-to-another-browser-or-device">Moving to another browser or device</h3>
+<p>Download a backup on the working device. Transfer it privately. Back up any destination board first. Select the JSON file, check the preview language and counts, then choose Replace board. Reopen and verify a familiar card, a hidden card and a saved phrase. Keep the old copy until verification. An ordinary app launch does not transfer your settings to another device.</p>
+<h3 id="help-jika-papan-bermasalah">Jika papan bermasalah</h3>
+<p>Jika suara tidak terdengar, tunjukkan teks di layar. Jika kartu hilang, buka <strong>Kelola kartu</strong>, hapus filter dan periksa kartu tersembunyi. Sebelum pindah alamat atau perangkat, unduh <strong>Cadangan papan</strong> di peramban lama. Periksa isi papan baru sebelum menghapus cadangan lama. Jika aplikasi tidak terbuka, gunakan salinan <strong>Papan dasar</strong> yang sudah disimpan atau cara lain yang disepakati. Jangan mengunggah cadangan pribadi ke forum publik.</p>
+</article><article id="story"><a class="back" href="#index">↑ Index</a><h2>Why Pebble exists</h2>
+<p>A child can describe an entire game over breakfast. Later, after a change of plans, the same child might manage one word, a sound or a gesture. What would make that second conversation easier?</p>
+<p>Pebble began with a parent asking whether augmentative and alternative communication (AAC) could help in three different situations. The project team turned those observations into design questions. The scenes below are fictional examples. They are not clinical case histories or quotations from the children.</p>
+<h3 id="story-three-ways-a-conversation-can-become-difficult">Three ways a conversation can become difficult</h3>
+<p><strong>When only part of a message gets through.</strong> Imagine someone manages to say “hot” but cannot finish a sentence. They point to <strong>Too hot</strong> and <strong>A fan</strong>. The listener can check, “Do you want the fan on?” and accept a correction. The second card matters because knowing how someone feels does not tell us what they want.</p>
+<p><strong>When a feeling outlasts the event.</strong> A game restarts after a disagreement. A player selects <strong>Still angry</strong> and <strong>More time</strong>. The listener can acknowledge both messages and wait. The player has communicated successfully even if they remain angry.</p>
+<p><strong>When speech is unavailable.</strong> A person with a clear answer can point, type or draw. If pointing is difficult too, a partner offers choices one at a time using an agreed signal. If no signal comes, the partner ends the turn without choosing. A previous message left on the display is never a new answer.</p>
+<p>All three situations lead to the same design question. Can the person initiate a message, refuse, correct a guess or ask for time using a method available to them right now?</p>
+<h3 id="story-the-pebble-and-the-ripples">The pebble and the ripples</h3>
+<p>The name came first. It sounded friendly and was easy to say. The ripple story grew later as a way to explain the project. Drop a pebble into a pond and the first circle is small. In a conversation, that first circle might be a single choice, “Stop.” The next circle is the listener stopping. A wider circle forms when a family, classroom or community learns to make room for the same choice.</p>
+<p>The image has a limit. The person communicating chooses what their message means. A listener has to check rather than guess.</p>
+<h3 id="story-a-name-for-each-part">A name for each part</h3>
+<div class="scroll" role="region" aria-label="The Pebble story · Cerita Pebble table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>What it means here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pebble</td>
+<td>The free communication board.</td>
+</tr>
+<tr class="even">
+<td>Pebble Says</td>
+<td>The proposed public identity. It can introduce an educational example. The person using the board remains the author of their message.</td>
+</tr>
+<tr class="odd">
+<td>Many Ways to Be Heard · Banyak Cara untuk Didengar</td>
+<td>The bilingual education initiative about how communication access changes across situations.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Your message. Your way.</strong> — <strong>Pesanmu. Caramu.</strong></p>
+<p>“Can I answer another way?” / “Boleh aku menjawab dengan cara lain?” is the question that links the board to the education initiative. The proposed domain is a naming idea. Use the current deployment link until ownership and routing have been verified.</p>
+<h3 id="story-cerita-di-balik-pebble">Cerita di balik Pebble</h3>
+<p>Saat sarapan, seorang anak bisa bercerita panjang lebar. Ketika rencananya berubah, mungkin ia hanya bisa menunjuk atau mengeluarkan suara. Ada pula orang yang masih marah meski masalah sudah selesai. Ada saatnya seseorang tahu persis apa yang ingin disampaikan, tetapi tidak bisa bicara.</p>
+<p>Pebble berawal dari pertanyaan seorang ayah. Bisakah kita menyediakan cara lain untuk menyampaikan pesan pada saat seperti itu? Bayangkan seseorang memilih “Masih marah” dan “Perlu waktu lagi”. Kita bisa mengakui perasaannya dan memberinya waktu. Pesannya sudah sampai.</p>
+<p>Nama Pebble dipilih karena terdengar akrab. Belakangan, kerikil yang jatuh ke air memberi kami gambaran tentang dampak sebuah pesan. Lingkaran pertama muncul ketika seseorang memilih “Berhenti”. Lingkaran berikutnya muncul ketika orang di dekatnya benar-benar berhenti. Orang yang menyampaikan pesan tetap berhak menentukan artinya.</p>
+<h3 id="story-people-and-commitment">People and commitment</h3>
+<p>Muhammad Ardhin, PMP, CTT+, CPACC, is a consultant and educator focused on accessibility and a parent of three children with special needs. He developed Pebble with ChatGPT by OpenAI. ChatGPT assisted with design, implementation and documentation. The project is independent. Its official communication features are intended to remain free forever, without ads, accounts or paid tiers. The GPLv3 licence allows redistribution under its terms, including commercial reuse by others. See the attribution notice for the original creator credit.</p>
+</article><article id="history"><a class="back" href="#index">↑ Index</a><h2>From the first board to Pebble Says</h2>
+<h3 id="history-the-original-question">The original question</h3>
+<p>Could one board support a person who can say only part of a message, another who needs time while a feeling persists, and another who cannot use speech during that interaction? That question shaped the first requirements, the assisted-turn process and the decision to keep a visible message even if sound is unavailable.</p>
+<h3 id="history-version-1--a-working-prototype">Version 1 • A working prototype</h3>
+<p>The early Next.js and SQLite prototype explored communication through cards, planning and supported choice. The original workflow diagram shows an assisted turn ending without a selection. The old save sequence describes a version-specific storage key. Historical audit material records early design issues and their retests. It cannot certify later releases.</p>
+<h3 id="history-version-2--a-shorter-route-to-a-message">Version 2 • A shorter route to a message</h3>
+<p>Quick Picks and More Words were retired. The board centred on Feelings and Needs. A wider vocabulary, palettes and a drawing surface offered more ways to express a message. Separate named profiles and printed materials left the core flow. The current quick replies are immediate responses such as Yes or Stop, separate from the earlier Quick Picks feature.</p>
+<h3 id="history-version-3--control-over-the-board">Version 3 • Control over the board</h3>
+<p>The caregiver could show or hide cards, change labels, select icons and reorganise categories. Stable identifiers let a label change without replacing the card's underlying identity. The archive preserves a v3 family manual. Follow the v4 guide for the current Partner mode behaviour.</p>
+<h3 id="history-version-4--continuity-and-consent">Version 4 • Continuity and consent</h3>
+<p>The release candidate added English and Indonesian vocabulary, custom messages, saved phrases, optional counts, voice consent, timed scanning, backup and restore, a basic fallback board and keyboard positioning for shapes and fill. Ending an assisted turn without a choice now preserves the earlier message. Do not treat it as a fresh selection.</p>
+<h3 id="history-what-stays-open">What stays open</h3>
+<p>Independent AAC-user review, assistive technology checks and device testing remain necessary. A school deployment would need its own shared-device and privacy decisions. This handbook update changes navigation and documentation. It adds no account, message history, remote analytics or new communication protocol.</p>
+</article><article id="product"><a class="back" href="#index">↑ Index</a><h2>Public-interest product charter</h2>
+<p>Pebble enables caregivers to provide free AAC support to anyone who needs another way to communicate thoughts, feelings or needs. The official project stays simple, free forever, account-free, accessible and noncommercial. All communication functions remain free. Contributors may fork under the licence. GPLv3 cannot prevent commercial reuse by others. The decision to keep the official project noncommercial is a governance commitment.</p>
+<h3 id="product-founder-decisions">Founder decisions</h3>
+<ol type="1">
+<li>Mission and scope include temporary, situational, recurring and continuous speech barriers. Three scenarios guide the design without defining a diagnosis.</li>
+<li>Users include the communicator and caregiver. Caregivers choose and configure the tool. The communicator can decline it. Schools and clinicians can recommend it. No purchase decision is required.</li>
+<li>Simplicity, cost and accessibility are hypotheses to test against familiar alternatives. Global distribution uses local state. No account or paid option. A single shared board and Partner mode replace profile administration. Partner mode provides no privacy isolation.</li>
+<li>Caregivers can change every card. Preserve meaningful ways to decline, ask for help, pause or correct a guess. Full caregiver editing does not establish authorship of a response.</li>
+<li>Design toward continuity of all functions. Establish fallback ways to communicate when a feature or device fails. Target WCAG 2.2 AA. See RELEASE for evidence thresholds.</li>
+<li>AI can draft and challenge designs. Independent AAC users, communication partners, speech-language professionals and access specialists must validate them. Technical tests alone cannot demonstrate benefit.</li>
+<li>GPLv3 with attribution, no paywalls. Consent-based local totals only. Prepare a second maintainer and reproducible source releases. No commercial operation, sale of data, advertising or behavioural surveillance.</li>
+</ol>
+<h3 id="product-business-model-canvas">Business Model Canvas</h3>
+<div class="scroll" role="region" aria-label="Product and research table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Building block</th>
+<th>Operating decision and open question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Segments</td>
+<td>Begin with families facing variable speech access. Do adults and schools need a different workflow?</td>
+</tr>
+<tr class="even">
+<td>Value</td>
+<td>Show a need without speech, typing or registration. Compare with a familiar paper board or current system.</td>
+</tr>
+<tr class="odd">
+<td>Channels</td>
+<td>Community referrals, educators, bilingual Instagram, GitHub and direct web links. Which channel reaches people previously unaware of AAC?</td>
+</tr>
+<tr class="even">
+<td>Relationships</td>
+<td>Bilingual self-service guide, issue forms and volunteer assistance. Can a new caregiver configure it unaided?</td>
+</tr>
+<tr class="odd">
+<td>Funding</td>
+<td>No fees. Founder and volunteer time, donated infrastructure or unconditional grants if needed. No sponsor influence over vocabulary.</td>
+</tr>
+<tr class="even">
+<td>Resources</td>
+<td>Source, translations, domain, hosting, testers, AAC expertise, maintainer time.</td>
+</tr>
+<tr class="odd">
+<td>Activities</td>
+<td>Accessible design, maintenance, incident response, localisation and validation.</td>
+</tr>
+<tr class="even">
+<td>Partners</td>
+<td>Invite AAC-led groups, DLD practitioners, special educators, occupational therapists and disability organisations. No endorsement assumed.</td>
+</tr>
+<tr class="odd">
+<td>Costs</td>
+<td>Track hosting, domain, device testing, review time and contributor support quarterly. Open source does not pay these bills. Budget for independent user review before expansion.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="product-pilot-design-and-product-fit">Pilot design and product fit</h3>
+<p>Interview consenting AAC users and caregivers separately. Ask about one recent barrier, their current method, effort, unwanted help and why prior tools were abandoned. Include people who already use established AAC. Avoid interrupting familiar working methods. Test fictional, low-stakes tasks while calm. Provide accessible consent, assent, withdrawal and a choice of reviewer. Avoid deliberately triggering distress or publishing family stories.</p>
+<p>Primary outcome = attempts where the communicator confirms that the listener understood the intended message / all agreed attempts with a known intended message. Report unresolved and withdrawn trials separately. An explicitly expressed refusal counts. Do not infer meaning from silence. Measure ability to correct, perceived effort, independent or preferred assisted use, setup difficulty, optional return when needed and user preference relative to the familiar method. Obtain direct feedback using the person's chosen method. Session length and clicks cannot establish success.</p>
+<p>Proposed pilot gate: for each of the three scenarios, recruit at least two distinct communication partnerships as a formative starting point. In two sessions per partnership offer a request, correction and refusal. Document each failure by access modality. Pause if an answer is misattributed, consent is unclear or anyone signals discomfort. Require a demonstrated way to refuse and correct for every participant before expanding the pilot. This small exercise cannot establish clinical effectiveness. Investigate non-use in context rather than maximising engagement.</p>
+<p>Theory of change: a familiar accessible route and a responsive listener may increase opportunities to communicate. Successful correction and response may improve autonomy and participation. Each link needs independent evidence. Never use reduced crying, increased speech or compliance as a proxy. Obtain applicable local ethics and legal review before research with minors or cross-border data collection.</p>
+<p>References: <a href="https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/">ASHA AAC</a>, <a href="https://www.asha.org/njc/communication-bill-of-rights/">Communication rights</a>, <a href="https://www.strategyzer.com/library/what-is-a-business-model">Business model</a>, <a href="https://opensource.org/faq">Open source FAQ</a>.</p>
+</article><article id="access"><a class="back" href="#index">↑ Index</a><h2>Accessibility • target WCAG 2.2 AA</h2>
+<p>Current status is partially evaluated. See docs/RELEASE.md. No certification claim.</p>
+<ul>
+<li>Perception: text with icons, labelled controls, five palettes, visible messages, optional speech. Check contrast, magnification and reading order across languages.</li>
+<li>Operation: buttons, native dialogs, visible focus, manual and timed assisted selection, keyboard sliders for shape placement and colour fill. Freehand paths still require a pointer. No calibrated eye tracking, dedicated hardware switch driver or automatic signal interpretation.</li>
+<li>Understanding: two categories, editable vocabulary, repeatable locations, clear and undo, voluntary message composition and bilingual guidance. Moving or hiding cards can shift positions. Never assume an emoji is understood.</li>
+<li>Robustness: exposed roles, state and live text. Verify timing with NVDA, VoiceOver and TalkBack. English icon names and search metadata remain. Dialog focus, keyboard reflow, dynamic scan announcements, mixed-language names and freehand accessibility require independent review.</li>
+<li>Situational checks: familiar gestures alongside cards, tired users, hot or loud spaces, difficulty initiating, unstable motor access and a partner who also needs support. Practise calmly. No induced distress.</li>
+</ul>
+<p>Report access barriers with task, browser and preferred input method. Use fictional text. <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> and <a href="https://www.w3.org/TR/coga-usable/">W3C cognitive accessibility</a>.</p>
+</article><article id="privacy"><a class="back" href="#index">↑ Index</a><h2>Privacy and data inventory</h2>
+<p>No Pebble account or remote analytics. The hosting service can independently require authentication and log requests. Review its policy before public deployment. Speech and keyboards can use external services. Speech is optional and explicitly enabled per page session. Avoid sensitive text. Use the visible message instead.</p>
+<div class="scroll" role="region" aria-label="Privacy and usage table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>Location and lifetime</th>
+<th>User control</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Board, custom labels, saved phrases, plan and preferences</td>
+<td>Unencrypted browser localStorage, pebble4, until overwritten or cleared</td>
+<td>Backup JSON, replace, reset or clear site storage</td>
+</tr>
+<tr class="even">
+<td>v2/v3 state</td>
+<td>Original origin and keys retained</td>
+<td>Clear site data after backup to remove</td>
+</tr>
+<tr class="odd">
+<td>Drafts, visible message, drawings</td>
+<td>Page memory</td>
+<td>Clear, close draft or reload</td>
+</tr>
+<tr class="even">
+<td>Optional aggregate counts</td>
+<td>pebbleTotals on this browser until disabled or cleared</td>
+<td>Off by default, review, export or withdraw</td>
+</tr>
+<tr class="odd">
+<td>Application assets</td>
+<td>Browser cache after install</td>
+<td>Clear site data while online to reinstall</td>
+</tr>
+<tr class="even">
+<td>Export files</td>
+<td>User-selected downloads independent of the app</td>
+<td>Manage and delete copies manually</td>
+</tr>
+</tbody>
+</table></div>
+<p>Totals include only selection, typed/saved display, speech request, partner session and drawing session counts. Assisted selections also count as selections. No timestamps, identifiers, content or outcomes. Turning off cannot erase separately downloaded reports. No centralized collection or automatic upload. One shared browser means one shared choice of counter setting. Avoid enabling it on shared devices without appropriate agreement.</p>
+</article><article id="system"><a class="back" href="#index">↑ Index</a><h2>System definition and requirements</h2>
+<p>The user owns the meaning. A caregiver controls the vocabulary. The two roles can share the device. The software presents choices and outputs the selection. A communication partner must interpret and respond. No external notification, diagnosis, emotion inference or school administration service is involved.</p>
+<h3 id="system-operational-model">Operational model</h3>
+<p>Before a turn the caregiver prepares a board. During a turn direct selection, assisted presentation, drawing and free text are alternatives. A choice can replace the message or extend a composition. A listener can confirm meaning. Correction, refusal and leaving without answering are successful paths. After a turn clear the screen on a shared device. An exhausted caregiver can use a short group and rely on an agreed pause signal.</p>
+<p><strong>Turn sequence</strong></p>
+<ul>
+<li>Choose a card to display a message, or join several cards.</li>
+<li>Partner mode offers one option at a time. Next or the timer changes the option. Only Select commits it. Leaving the turn preserves the previous message.</li>
+<li>Speak requests permission. If speech fails, the visual message remains. Clear returns to the empty display.</li>
+</ul>
+<p><a href="https://github.com/ardhin23/pebble/blob/main/docs/ENGINEERING.md">See the state diagram</a></p>
+<h3 id="system-architecture-and-decisions">Architecture and decisions</h3>
+<ul>
+<li>ADR 1. Keep a static Next.js export for global distribution without accounts. The host serves assets. React owns the transient message, drawing and interaction state. The user agent owns speech and may contact a voice provider. Remote sync and identity are out of scope.</li>
+<li>ADR 2. Retain sql.js for compatibility with v3. One settings row holds the JSON configuration. SQLite adds download and encoding cost versus plain JSON. It gives continuity with two existing schemas. The stable card ID is independent of language and label. Custom captions override language defaults. Layout can reflow when cards move or disappear. Fixed slots remain a research question.</li>
+<li>ADR 3. A v4 save serialises the settings row to base64 localStorage under pebble4. On first use, read v3 or v2 on the same origin. Keep older keys untouched for rollback. Reject invalid backup structure, unknown icons, sizes, groups and invalid IDs. Never import executable SQL. A stale writing tab falls back to session changes. Back up before refreshing.</li>
+<li>ADR 4. Precache the board at install with a content-derived cache version. Normal service worker activation waits for earlier tabs to close. The independent HTML board does not require JavaScript. Voice, battery, browser eviction, host authentication and first-time access remain external dependencies.</li>
+<li>ADR 5. The optional counter stores five totals separately. Remote research needs a distinct ethical and technical review. No analytics SDK, third-party advertising, automated diagnosis, AI-generated user utterances or paid entitlement system.</li>
+</ul>
+<h3 id="system-traceability">Traceability</h3>
+<div class="scroll" role="region" aria-label="System engineering table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Need</th>
+<th>Implementation</th>
+<th>Verification</th>
+<th>Validation still needed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R01 Partly intelligible speech</td>
+<td>page, cards, Join</td>
+<td>Select, combine, undo</td>
+<td>Speaker confirms listener understood</td>
+</tr>
+<tr class="even">
+<td>R02 Persistent emotion</td>
+<td>Still angry, More time, Now &amp; next</td>
+<td>Check both languages</td>
+<td>Request honoured without demanding calm</td>
+</tr>
+<tr class="odd">
+<td>R03 No speech</td>
+<td>Partner manual, timed, end</td>
+<td>Step, pause, exit without change</td>
+<td>Signal reliable for intended user</td>
+</tr>
+<tr class="even">
+<td>R04 Caregiver control</td>
+<td>manager, catalog, board</td>
+<td>108 edits and group checks</td>
+<td>Refusal and essential vocabulary retained</td>
+</tr>
+<tr class="odd">
+<td>R05 Free expression</td>
+<td>panels, draw</td>
+<td>Show, save, delete, reload</td>
+<td>Comfort and effort for users with DLD</td>
+</tr>
+<tr class="even">
+<td>R06 Bilingual use</td>
+<td>id, board, speech locale</td>
+<td>Label coverage and unchanged edits</td>
+<td>Native review of vocabulary and voice</td>
+</tr>
+<tr class="odd">
+<td>R07 Continuity</td>
+<td>data, board, offline, basic</td>
+<td>Migration, invalid imports, cache, offline CI</td>
+<td>Cold restart on real devices</td>
+</tr>
+<tr class="even">
+<td>R08 Privacy</td>
+<td>panels, local totals</td>
+<td>Opt in, count, withdraw and inspect</td>
+<td>Informed caregiver understanding</td>
+</tr>
+<tr class="odd">
+<td>R09 Open access</td>
+<td>NOTICE, LICENSE, source.py</td>
+<td>Rebuild from release source</td>
+<td>Independent maintainer drill</td>
+</tr>
+<tr class="even">
+<td>R10 Accessibility</td>
+<td>style, native controls, position sliders</td>
+<td>Keyboard, axe, targeted manual review</td>
+<td>WCAG audit and lived experience</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="system-technical-debt">Technical debt</h3>
+<p>Extract speech, storage and scanning from the page into dedicated adapters as interactions grow. Test low-memory limits of canvas undo. Evaluate dwell and hardware switch access with users before claiming support. Build per-language icon search dictionaries. Do not introduce accounts, multi-user identity, telemetry servers or cloud speech by default.</p>
+</article><article id="operations"><a class="back" href="#index">↑ Index</a><h2>Maintainer and operator guide</h2>
+<h3 id="operations-local-development">Local development</h3>
+<p>Use Node 24 with npm and Python 3. From the repository root run the following commands. The Python step builds the downloadable source in Credits. It takes files from an explicit list. Check the list if you add a component.</p>
+<div class="sourceCode" id="operations-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="operations-cb1-1"><a href="#operations-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> ci</span>
+<span id="operations-cb1-2"><a href="#operations-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> test</span>
+<span id="operations-cb1-3"><a href="#operations-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> source.py</span>
+<span id="operations-cb1-4"><a href="#operations-cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span>
+<span id="operations-cb1-5"><a href="#operations-cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> http.server 8080 <span class="at">--bind</span> 127.0.0.1 <span class="at">--directory</span> out</span></code></pre></div>
+<p>Open <a href="http://127.0.0.1:8080/">http://127.0.0.1:8080/</a> in your browser. For everyday changes, npm run dev starts a development server. Use the production export to check offline behaviour. A service worker can retain a previous build. Use an isolated browser profile and a dedicated origin for testing.</p>
+<h3 id="operations-where-to-make-a-change">Where to make a change</h3>
+<div class="scroll" role="region" aria-label="Maintainer guide table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Concern</th>
+<th>First files to inspect</th>
+<th>Check before merging</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Board and interactions</td>
+<td>app/page.js, app/panels.js</td>
+<td>Direct and assisted turns, speech cancellation, long messages</td>
+</tr>
+<tr class="even">
+<td>Default vocabulary</td>
+<td>app/data.mjs, app/catalog.mjs, app/board.mjs</td>
+<td>Keep IDs and language mappings aligned. Reordering can change stored meanings.</td>
+</tr>
+<tr class="odd">
+<td>Localised interface</td>
+<td>app/id.mjs and bilingual text in components</td>
+<td>Both languages, narrow screens, correct speech locale</td>
+</tr>
+<tr class="even">
+<td>Caregiver edits</td>
+<td>app/manager.js, app/board.mjs</td>
+<td>Hide, restore, move and undo in both languages</td>
+</tr>
+<tr class="odd">
+<td>Drawing</td>
+<td>app/draw.js, app/fill.mjs</td>
+<td>Pointer and position controls, undo, colour fill boundaries</td>
+</tr>
+<tr class="even">
+<td>Offline files</td>
+<td>prepare.mjs, offline.mjs</td>
+<td>Fresh installation, existing worker update and offline reopening</td>
+</tr>
+<tr class="odd">
+<td>Documentation</td>
+<td>docs, project policies, public/handbook.html</td>
+<td>Regenerate using Python 3 and Pandoc with python3 handbook.py before packaging.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="operations-test-and-publish">Test and publish</h3>
+<p>Use invented labels in every fixture. Run npm test first. The browser suite in tests/browser.mjs requires Playwright, Chromium and @axe-core/playwright. Follow the verification workflow for installation. With the built app served on port 8080, run node tests/browser.mjs. An automated pass cannot replace manual assistive technology testing.</p>
+<p>Deploy the contents of out at the root of a dedicated HTTPS site. Relative GitHub Pages project paths need separate base path work. The GitHub repository and a live installation have separate access policies. Check the site audience before releasing. Confirm that the homepage, basic.html, handbook.html, pebble-source.zip and sw.js work. Test import on a clean destination browser before retiring an old domain.</p>
+<h3 id="operations-recovery-and-succession">Recovery and succession</h3>
+<p>For a failed release, serve the last known good build. Ask users to close older tabs after saving a backup. Verify the active version and read a familiar message. Keep the newer board data intact. Old software may not understand a newer backup.</p>
+<p>Before handing over, have a second maintainer build from a fresh checkout, regenerate the handbook, verify licences, serve from a test origin and rehearse recovery. Transfer domain and hosting ownership through the provider's own controls. Keep credentials and family data out of Git. Record who owns renewal, incident response, accessibility reviews and translated documentation.</p>
+</article><article id="release"><a class="back" href="#index">↑ Index</a><h2>Release decision • v4 candidate</h2>
+<p>Hosted board under owner-only evaluation. The public source repository is available for review. Do not infer public readiness, WCAG conformance or clinical efficacy. A previous audit does not cover this version.</p>
+<h3 id="release-evidence-register">Evidence register</h3>
+<ul>
+<li>Verified on the supplied build: Next static export, unit suite including 108 edits and bilingual IDs, SQLite round-trip, legacy settings fixture, invalid configuration rejection and count field limits. See verification log in release kit.</li>
+<li>Chromium preview: saved and displayed a phrase, stepped and ended Partner mode with the previous message intact, switched language, reloaded into Indonesian, opened the 108-card manager and credits, observed installed cache status, enabled local counting, recorded one selection and disabled it.</li>
+<li>Pending: clean CI run including offline restart, assistive technology, security and rights review, real-device and participant evidence. A service worker status is not a proof of uninterrupted service.</li>
+</ul>
+<h3 id="release-release-gates">Release gates</h3>
+<div class="scroll" role="region" aria-label="Release review table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Gate and accountable role</th>
+<th>Required evidence before broad release</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Build maintainer</td>
+<td>Clean clone, install, tests and build. Rebuild downloaded source and compare behaviour. Release hash, versioned rollback and fresh-site rehearsal.</td>
+</tr>
+<tr class="even">
+<td>Accessibility lead</td>
+<td>WCAG 2.2 A and AA evaluation across all screens and complete tasks, documented exceptions and retests. Keyboard, switch, screen reader, 200% text, 320 CSS pixels, forced colours and every palette.</td>
+</tr>
+<tr class="odd">
+<td>Device lead</td>
+<td>Android low-cost phone, iPhone and iPad, Windows, Chromebook, slow data, private mode, storage full, voice absent, service worker eviction and offline relaunch. Record OS/browser/version and actual failures.</td>
+</tr>
+<tr class="even">
+<td>Safety lead</td>
+<td>Demonstrate correction, refusal, no response, speech interruption, no emergency dispatch assumption, hidden critical vocabulary recovery and a fallback method for each participant.</td>
+</tr>
+<tr class="odd">
+<td>Privacy lead</td>
+<td>Review request logs, outbound traffic, speech providers, backups, third-party licences, local laws and intended claims in each launch market. No private content in issues.</td>
+</tr>
+<tr class="even">
+<td>Community lead</td>
+<td>Complete formative pilot, fluent language review, contributor route and second maintainer recovery drill.</td>
+</tr>
+<tr class="odd">
+<td>Operator</td>
+<td>Measure first load and warm interactions on low-end devices, estimate bandwidth from transfer size and expected visits, test update overlap and rollback. Document host quotas. Confirm deployed source link, basic board and no sign-in for future public site.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Proposed initial performance budgets on agreed reference hardware: interactive within five seconds on a defined mobile test connection and local card feedback within 200 ms at the 95th percentile. Record device, network profile, run count and percentiles. These targets are unmeasured. Block rollout for loss of communication, unintended disclosure, altered message meaning, broken recovery or unresolved critical accessibility barriers.</p>
+<h3 id="release-failure-modes-and-controls">Failure modes and controls</h3>
+<div class="scroll" role="region" aria-label="Release review table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Failure</th>
+<th>Consequence</th>
+<th>Control and residual risk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Speech absent or wrong language</td>
+<td>Listener misses message</td>
+<td>Visible text, stop and partner confirmation. Test device voices.</td>
+</tr>
+<tr class="even">
+<td>Mistap, timed scan moves</td>
+<td>Wrong intent</td>
+<td>Manual default, pause, clear and reselect. Confirm with user before action.</td>
+</tr>
+<tr class="odd">
+<td>All cards hidden</td>
+<td>No familiar route</td>
+<td>Manage cards, show, basic board or Type. Review essential options before handover.</td>
+</tr>
+<tr class="even">
+<td>Power loss</td>
+<td>No screen</td>
+<td>Agreed physical or unaided backup. No software guarantee.</td>
+</tr>
+<tr class="odd">
+<td>Storage unavailable or damaged</td>
+<td>Custom board lost</td>
+<td>Temporary use, JSON backup, restore on clean browser. Verify private copy first.</td>
+</tr>
+<tr class="even">
+<td>Shared browser</td>
+<td>Private labels exposed</td>
+<td>One shared board, no secrets. Separate OS/browser contexts where appropriate.</td>
+</tr>
+<tr class="odd">
+<td>Update or domain change</td>
+<td>Old state or stale assets</td>
+<td>Export at old origin first. Keep it accessible through migration. Close tabs and verify new import.</td>
+</tr>
+<tr class="even">
+<td>Host outage</td>
+<td>First use impossible</td>
+<td>Install before need, save standalone basic.html separately. Remote voice and private hosting authentication may fail.</td>
+</tr>
+<tr class="odd">
+<td>Operator disappears</td>
+<td>Maintenance stops</td>
+<td>Git bundle, licence, source archive, two maintainers and handover drill.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="release-operations">Operations</h3>
+<p>Test on a separate origin first. Preserve working state with an export. Promote a reviewed tag after gates. Verify the live root, cache status, offline relaunch, speech fallback, language, manager, counter withdrawal and custom phrase. Revert a bad build to the last verified version, close all old tabs and check the active worker after a fresh navigation. Keep v4 data intact. v3 ignores v4 edits and cannot import v4 backups. A maintainer must test rollback before public release.</p>
+<p>Report incidents without child data. Stop rollout for severe failures, provide basic board access, notify affected users through the project page, correct and retest. Keep a dated decision log. If retired, announce migration and archive source, licences, guide and backup converter before losing domain control.</p>
+</article><article id="security"><a class="back" href="#index">↑ Index</a><h2>Security</h2>
+<p>Treat exported configuration as private. Never upload family backups, screenshots, credentials or speech content to public issues. Use private GitHub vulnerability reporting after a maintainer enables it. Until then report directly to the project owner privately. Maintain a tested backup before reproducing storage errors.</p>
+<p>Boundaries include browser state, downloaded JSON, hosting, voice providers, dependencies and the release channel. Render user content as text. Accept only known card IDs and bundled icons. Limit imported file size and validate structure. A local user can still replace board content. Browser storage offers no authentication or encryption. Use separate browser contexts when needed.</p>
+<p>Before public release review lockfile advisories, hosting headers, HTTPS, frame restrictions, caching, permissions, logging and content policy compatibility with Next and WebAssembly. Recheck after updates. Use <a href="https://asvs.owasp.org/">OWASP ASVS</a> for applicable requirements. No penetration test or compliance claim.</p>
+</article><article id="contribute"><a class="back" href="#index">↑ Index</a><h2>Join the project</h2>
+<p>Use fictional examples. Describe the barrier, affected person, access method, expected outcome, fallback and tests. Fork, branch, test and open a small pull request. Preserve attribution and third-party notices. Contributions are under GPL-3.0-only with the project notice. Discuss vocabulary changes with AAC users and language reviewers. Never demand medical disclosure. Harassment or coercive recommendations are grounds for removal.</p>
+<p>The owner stewards the official free project. Recruit a second maintainer before broad release. Require a second review for storage, licensing, safety or privacy changes. Resolve disagreements through public reasoning and accessible feedback, withholding sensitive details. Prioritise loss of communication and privacy over new features. Review dependency alerts monthly and restore from a clean clone each quarter. Keep domain, release and recovery access with separate authorised maintainers. No shared passwords.</p>
+<p>Next investigations: user-tested stable positions, switch access, gaze integration, symbol comprehension, multilingual search, optional body maps and intensity choices. Accept new features only with a fallback and evidence that the added complexity helps.</p>
+</article><article id="changes"><a class="back" href="#index">↑ Index</a><h2>Changes</h2>
+<h3 id="changes-400-rc1">4.0.0-rc.1</h3>
+<p>English and Indonesian, type and show, saved phrases, optional browser totals, disclaimer and credits, backups, v3 migration, auto-scan, preserved unanswered turns, voice consent, keyboard shape and fill controls, standalone basic board and release documentation.</p>
+<h3 id="changes-300">3.0.0</h3>
+<p>Card manager, 108 stable identifiers, configurable labels, icons, categories and visibility.</p>
+</article><article id="credit"><a class="back" href="#index">↑ Index</a><h2>Creator and licence</h2>
+<p>Pebble © 2026 Muhammad Ardhin. Original creator credit: Muhammad Ardhin, with ChatGPT by OpenAI. Original Pebble source and documentation are licensed GPL-3.0-only, without warranty. Under section 7(b), preserve the above reasonable author attribution in this material or in the appropriate legal notices displayed by works containing it. Third-party assets retain their original licences. See public/credits.txt and licenses/. No endorsement by OpenAI is implied.</p>
+<p><a href="https://github.com/ardhin23/pebble/blob/main/LICENSE">Licence text</a> · <a href="https://github.com/ardhin23/pebble/tree/main/licenses">Third-party notices</a></p>
+</article></main></div></body></html>
