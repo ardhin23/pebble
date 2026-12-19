@@ -36,7 +36,7 @@ References: [ASHA AAC](https://www.asha.org/practice-portal/professional-issues/
 
 ## Community and independent review
 
-Families, AAC users and practitioners can propose a small phrase pack using invented examples. Identify the intended situation, author permission, language, and whether the vocabulary supports refusal and correction. Have a communicator and a second reviewer check meaning before adoption. Do not publish a personal backup. The downloadable format contains only a format identifier and a list of phrases.
+Families, AAC users and practitioners can propose a small phrase pack using invented examples. Identify the intended situation, author permission, language, and whether the vocabulary supports refusal and correction. Have a communicator and a second reviewer check meaning before adoption. Never publish personal vocabulary.
 
 For a supervised trial, ask an independent facilitator to offer an ordinary choice, an intensity adjustment, a correction and an unanswered turn. Participants choose the method and can stop without explanation. Use the outcome definition above. Separately record whether the partner waited, confirmed meaning and respected a refusal. Omit message content and identifiers. Collect observations outside the app only with permission. Report the number of opportunities, missing responses, device setup and observed barriers. Never score silence as agreement or failure.
 

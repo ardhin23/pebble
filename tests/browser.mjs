@@ -9,6 +9,14 @@ try {
     const context = await browser.newContext({
       viewport: { width, height: 800 },
     });
+    await context.addInitScript(()=>{
+      window.spoken=[];
+      Object.defineProperty(window,"SpeechSynthesisUtterance",{value:class {constructor(text){this.text=text}}});
+      Object.defineProperty(window,"speechSynthesis",{value:{
+        speak(u){if(window.busy)throw Error("overlap");window.busy=true;window.spoken.push(u.text)},
+        cancel(){window.busy=false}
+      }});
+    });
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -48,14 +56,26 @@ try {
     await click("Yes");
     assert.equal(await page.evaluate(()=>localStorage.getItem("pebbleTotals")),null);
     assert.equal(await page.getByRole("button",{name:"Now & next"}).count(),0);
-    for (const name of ["Contact","Basic board"]) assert.equal(await page.getByText(name,{exact:true}).count(),0);
-    await click("More ways");
+    for (const name of ["Contact","Basic board","More ways","Board backup"]) assert.equal(await page.getByText(name,{exact:true}).count(),0);
+    await click("Body");
+    await audit();
     assert(await page.locator(".bodyMap svg").evaluate(el=>el.clientWidth>90 && el.clientHeight>180));
-    await click("Stomach");
+    await click("Head");
+    await audit();
+    await click("Itchy");
+    await click("A little");
+    await click("Undo");
+    await click("A lot");
+    await page.locator(".message").getByText("My head feels very itchy.").waitFor();
+    await click("Start over");
+    await click("Partner mode");
+    for(let i=0;i<7;i++) await click("Next");
+    await click("Select Stomach");
+    await click("Hurts");
+    await audit();
     await click("A lot");
     await audit();
-    await click("Show message");
-    await page.locator(".message").getByText("Stomach · A lot",{exact:true}).waitFor();
+    await page.locator(".message").getByText("My stomach hurts a lot.",{exact:true}).waitFor();
     await click("Partner mode");
     await page.getByLabel("Partner question (optional)").fill("Try another?");
     await audit();
@@ -63,31 +83,34 @@ try {
     await page.keyboard.press("ArrowRight");
     await page.getByRole("button",{name:"Select No",exact:true}).waitFor();
     await page.keyboard.press("Escape");
-    await page.locator(".message").getByText("Stomach · A lot",{exact:true}).waitFor();
+    await page.locator(".message").getByText("My stomach hurts a lot.",{exact:true}).waitFor();
     await click("Partner mode");
     assert.equal(await page.getByLabel("Partner question (optional)").inputValue(),"");
     await page.getByRole("button",{name:"Select Yes"}).focus();
     await page.keyboard.press("Space");
     await page.locator(".message").getByText("Yes",{exact:true}).waitFor();
+    await click("Feelings");
+    await click("Join cards");
     await click("Phrase packs");
-    const input=page.getByRole("dialog").locator('input[type=file]');
-    await input.setInputFiles({name:"invalid.json",mimeType:"application/json",buffer:Buffer.from("{}")});
-    await page.getByText(/Invalid pack/).waitFor();
-    await input.setInputFiles({name:"test.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({format:"pebble-phrases-1",phrases:["Please wait","Another phrase"]}))});
-    await page.getByLabel("Another phrase").waitFor();
-    assert.equal(await page.getByRole("dialog").getByRole("checkbox").count(),1);
-    await click("Cancel");
-    await click("Try a conversation pack");
-    await page.getByLabel("I want to try again.").check();
+    assert.equal(await page.locator('dialog input,dialog [download]').count(),0);
     await audit();
-    await click("Add selected phrases (1)");
-    await page.getByRole("dialog").getByLabel("I want to try again.").check();
-    const downloading=page.waitForEvent("download");
-    await click("Download selected phrases (1)");
-    const file=await downloading;
-    const json=JSON.parse((await import("node:fs")).readFileSync(await file.path(),"utf8"));
-    assert.deepEqual(json,{format:"pebble-phrases-1",phrases:["I want to try again."]});
-    await click("Close");
+    await click("I want to try again.");
+    assert.deepEqual(await page.evaluate(()=>window.spoken),[]);
+    await click("Allow speech this session");
+    await page.locator(".message").getByText("I want to try again.",{exact:true}).waitFor();
+    await click("Phrase packs");
+    await click("Please wait");
+    await page.locator(".message").getByText("Please wait",{exact:true}).waitFor();
+    assert.deepEqual(await page.evaluate(()=>window.spoken),["I want to try again.","Please wait"]);
+    await click("Stop voice");
+    await click("Body");
+    await click("Hands");
+    await click("Feels good");
+    await click("A lot");
+    await page.locator(".bodyResult").getByRole("button",{name:"Speak"}).click();
+    assert.equal(await page.evaluate(()=>window.spoken.at(-1)),"My hands feel really good.");
+    await click("Clear message");
+    await click("Feelings");
     await click("Settings");
     await click("Four cards per page");
     await click("Larger card labels");
@@ -108,6 +131,8 @@ try {
     await context.setOffline(true);
     await page.reload();
     await page.getByRole("button", { name: localizedLabel("Settings") }).waitFor();
+    await audit();
+    for(const label of ["Body","Arms","Cold","A lot"]) await click(localizedLabel(label));
     await audit();
     await click(localizedLabel("Type")+" · "+localizedLabel("My message"));
     await click("Please wait");
@@ -140,12 +165,6 @@ try{
  const btn=name=>p.getByRole('button',{name,exact:true}).click()
  await p.goto(root)
  await p.getByText('Offline copy installed').waitFor()
- await btn('Board backup')
- await p.getByText('Settings stay on this browser').waitFor()
- const bad={name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')}
- await p.locator('input[type="file"]').setInputFiles(bad)
- await p.getByText('Invalid backup. No changes made.').waitFor()
- await btn('Close')
  await btn('Type · My message')
  await p.getByRole('textbox').fill('Temporary test message')
  await btn('Show message')

@@ -1,4 +1,6 @@
 # Changes
+## Pebble 6.1 public beta
+Body joins place, sensation and intensity automatically. Phrase packs shows and speaks one choice at a time. Removed board transfer and phrase file controls. Existing browser settings and saved phrases use the same storage key.
 ## Pebble 6 public beta
 Added optional body and intensity choices, small sets, larger labels, partner prompts, keyboard stepping and selected phrase exchange. The handbook now uses English throughout. The interactive board is the only board. Feedback goes through the repository.
 ## Pebble 5 public beta

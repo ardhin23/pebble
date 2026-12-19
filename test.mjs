@@ -64,7 +64,7 @@ console.log(
   "108 edits, visibility changes, moves and validation checks passed",
 );
 
-import { localized, edited, check, parseBackup } from "./app/board.mjs";
+import { localized, edited, check } from "./app/board.mjs";
 const en = localized({ lang: "en" }),
   id = localized({ lang: "id" });
 assert.equal(id.length, 108);
@@ -94,10 +94,6 @@ let config = check({
   phrases: ["I need a break", "Help please"],
 });
 assert.deepEqual(check(read(new sql.Database(save(db, config)))), config);
-assert.deepEqual(
-  parseBackup(JSON.stringify({ pebble: 4, board: config })),
-  config,
-);
 for (const bad of [
   { palette: -1 },
   { lang: "xx" },
@@ -109,21 +105,19 @@ for (const bad of [
   { edits: { other: en[0] } },
 ])
   assert.throws(() => check({ ...config, ...bad }));
-assert.throws(() => parseBackup('{"pebble":5}'));
-assert.deepEqual(parseBackup(JSON.stringify({pebble:4,board:{...config,plan:["Play","Snack"]}})),config);
-assert.deepEqual(parseBackup(JSON.stringify({pebble:5,board:config})),config);
-assert.throws(()=>parseBackup(JSON.stringify({pebble:7,board:config})));
-console.log("Migration, localized labels and backup validation passed");
 await import("./tests/redirect.mjs");
-import { parsePack, packText } from "./app/pack.mjs";
-assert.deepEqual(parsePack(packText(["Wait", "Wait","Stop"])),["Wait","Stop"]);
-for (const invalid of [[],[" "],["abc\u202e"],[null],["x".repeat(221)],Array(25).fill("A")])
-  assert.throws(()=>packText(invalid));
-assert.throws(()=>parsePack(JSON.stringify({format:"pebble-phrases-1",phrases:["a"],board:config})));
-assert.throws(()=>parsePack(JSON.stringify({pebble:6,board:config})));
-assert.deepEqual(parseBackup(JSON.stringify({pebble:6,board:config})),config);
+import { steps, bodyMessage } from "./app/body.mjs";
+assert.equal(bodyMessage([0,0,2]),"My head hurts a lot.");
+assert.equal(bodyMessage([5,1,0]),"My hands feel a little itchy.");
+assert.equal(bodyMessage([6,7,2]),"My legs feel really good.");
+assert.equal(bodyMessage([3,0]),"My stomach hurts.");
+for(const lang of ["id","en"]) for(const i of steps[0].keys())
+  for(const j of steps[1].keys()) for(const k of steps[2].keys()){
+    const text=bodyMessage([i,j,k],lang);
+    assert(text.endsWith(".") && !text.includes("undefined"));
+  }
 assert.throws(()=>check({...config,smallSet:"yes"}));
 assert.throws(()=>check({...config,largePrint:4}));
 const guide=fs.readFileSync("public/handbook.html","utf8");
 assert(!/lang="id"|panduan|keluarga|bahasa|pesanmu|indonesia|basic\.html|mailto:|\b(?:yang|papan|atau|dengan|untuk)\b/i.test(guide));
-console.log("Phrase exchange, layout preferences and handbook checks passed");
+console.log("Body messages, layout preferences and handbook checks passed");

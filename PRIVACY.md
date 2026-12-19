@@ -3,10 +3,10 @@ The public board needs no sign-in and has no remote analytics. The host may log 
 
 |Data|Location and lifetime|User control|
 |---|---|---|
-|Board, custom labels, saved phrases and preferences|Unencrypted browser localStorage, pebble6, until overwritten or cleared|Backup JSON, replace, reset or clear site storage|
-|v2–v5 state|Original origin and keys retained|Clear site data after backup to remove|
+|Board, custom labels, saved phrases and preferences|Unencrypted browser localStorage, pebble6, until overwritten or cleared|Edit entries or clear site storage|
+|v2–v5 state|Original origin and keys retained|Clear site data to remove|
 |Drafts, visible message, drawings|Page memory|Clear, close draft or reload|
 |Application assets|Browser cache after install|Clear site data while online to reinstall|
-|Export files|User-selected downloads independent of the app|Manage and delete copies manually|
 
-Partner questions are temporary and never enter an answer or backup. Only explicitly selected phrases enter an exchange file. Files are readable by anyone who has them. Review each item before sharing. The app has no analytics or automatic sync.
+
+Partner questions and Body selections are temporary. Selecting a phrase replaces the current message and requests speech. Voice permission lasts until reload. There is no analytics or automatic sync.

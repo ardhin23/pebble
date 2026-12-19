@@ -10,11 +10,11 @@
 <p><a href="https://pebblesays.xyz/">Communication board</a> · <a href="https://pebblesays.xyz/handbook.html">Handbook</a> · <a href="https://github.com/ardhin23/pebble">Source and support</a></p>
 <p>This beta is free to use without an account. Check access and speech on your own device before relying on it. Keep a familiar alternative available. “Help me” displays a message and cannot call emergency services. The project makes no diagnostic or therapeutic claim.</p>
 <h3 id="launch-moving-a-board-you-already-use">Moving a board you already use</h3>
-<p>Site storage is separate for each browser and address. Your personalised board does not move automatically. On the old address, open the root with <strong>?local=1</strong> appended immediately after the slash. This bypasses forwarding for that visit. Use Board backup → Download backup. Store this readable file privately. At pebblesays.xyz, first back up any existing destination board, then preview the file, replace the board and check a few familiar cards. Drawings and the current message do not transfer.</p>
+<p>Site storage is separate for each browser and address. On the previous address, add <strong>?local=1</strong> after the root slash to stay there for that visit. Keep the original browser available while recreating cards and saved phrases at pebblesays.xyz. Check the new board with its user.</p>
 <h3 id="launch-availability-during-the-move">Availability during the move</h3>
 <p>The previous site and www use a browser redirect after a short reachability check for a specific Pebble asset on the primary HTTPS address. The board stays put if the asset cannot load, the browser reports offline mode or you start interacting before the check finishes. The move preserves recognised page paths and simple chapter anchors. It drops query parameters. Offline files and independent installations stay local. An older cached build may need all tabs closed and a fresh online visit. This is client-side forwarding, not an HTTP 301.</p>
 <h3 id="launch-scope-of-the-review">Scope of the review</h3>
-<p>The build includes catalogue and migration checks, import validation, speech fallback and privacy controls, redirect tests, and a browser suite covering both languages, offline navigation and selected automated accessibility checks. See <a href="https://github.com/ardhin23/pebble/actions">the CI history</a> for each run. Release status is separate from the DNS, certificate and reachability of each hostname. Manual WCAG evaluation, user trials, complete device coverage and independent security review remain open. Report problems using fictional examples only.</p>
+<p>The build includes catalogue and migration checks, stored settings validation, speech fallback and privacy controls, redirect tests, and a browser suite covering both languages, offline navigation and selected automated accessibility checks. See <a href="https://github.com/ardhin23/pebble/actions">the CI history</a> for each run. Release status is separate from the DNS, certificate and reachability of each hostname. Manual WCAG evaluation, user trials, complete device coverage and independent security review remain open. Report problems using fictional examples only.</p>
 </article><article id="guide"><a class="back" href="#index">↑ Index</a><h2>Pebble Says • Family guide</h2>
 <p><a href="https://pebblesays.xyz/">Open the board</a></p>
 <ol type="1">
@@ -24,16 +24,17 @@
 <li>A person whose speech is unclear can add one card. Someone who remains upset can combine Still angry and More time. Someone unable to speak can point or use Partner mode. Agree on an unambiguous signal first. The partner can step with Next or choose an automatic interval. Pause before confirming if necessary. Select commits the visible choice. End without choosing retains the old message, which is not a new answer. Never infer consent from silence.</li>
 <li>Manage cards lets a caregiver search, hide, restore, rename, move or change an icon. Save label and icon changes. Visibility toggles immediately. Try Undo before leaving. Include the communicator in every decision. Preserve a meaningful refusal and help option. Custom labels stay literal across languages. The handbook and help text stay in English. Icon search matches English descriptions and card labels.</li>
 <li>Draw supports freehand pen, shapes, colour selection, fill, undo and clear. For a shape or fill, expand Place without dragging to use position controls. Board returns without erasing the canvas. Reload erases it.</li>
-<li>On your original address, open v6 in the same browser as your previous version. Check your board. Download a Board backup before a device or domain change. At the destination select the JSON file, review the counts, then Replace board. Verify a known card. Keep the old copy until checked. The export contains readable private vocabulary. Use one editing tab. Reset affects the current board only. Clear all site data to remove older copies, then reinstall online.</li>
+<li>Use one editing tab. The board stays in this browser on this device and site. Keep the original profile available if moving to a new device. Recreate the cards and saved phrases you need there. Clearing site data deletes local changes.</li>
 </ol>
-<h3 id="guide-more-ways-to-communicate">More ways to communicate</h3>
-<p>Choose a feeling and open <strong>More ways</strong>. Choose <strong>A little</strong>, <strong>Quite a bit</strong> or <strong>A lot</strong>. Check the preview and press <strong>Show message</strong>. To point to a body area, choose its numbered label. A place replaces the previous words in the preview. It does not imply pain. Ask what the person means. Choosing the same button again deselects it. Closing the window keeps the earlier message.</p>
+<h3 id="guide-body">Body</h3>
+<p>Choose <strong>Body</strong> beside Feelings and Needs. Tap a number on the picture or choose its matching name. Choose how it feels, then how strong it feels. For example, <strong>Head → Hurts → A lot</strong> shows “My head hurts a lot.” <strong>Hands → Itchy → A little</strong> shows “My hands feel a little itchy.” A place alone never implies pain.</p>
+<p>Each choice updates the message. Use <strong>Speak</strong> at any step or simply show the screen. Choose <strong>Undo</strong> to go back one step or tap an earlier step to change it and the choices that follow. <strong>Start over</strong> clears the sequence. Partner mode can scan the current step. Reopen it for the next choice.</p>
 <p>In <strong>Settings</strong>, try <strong>Four cards per page</strong> and <strong>Larger card labels</strong> independently. The four-card limit applies to the active group. Quick replies stay available. Use Next and Previous to see the remaining cards. Each page has its own scan choices.</p>
 <h3 id="guide-an-assisted-conversation">An assisted conversation</h3>
 <p>In Partner mode, an optional question stays separate from the answer. Use Previous or Next, or focus Select and step with the left and right arrow keys. Stepping stops automatic scanning. A switch mapped to Space can activate the focused Select button. Confirm the focus and test the setup first. Selecting an item replaces the message. Leaving without choosing discards the question and preserves the previous display. A visible old message is never a new response.</p>
-<h3 id="guide-sharing-a-few-phrases">Sharing a few phrases</h3>
-<p>Open <strong>Phrase packs</strong> to try a conversation starter or review a small JSON file. Select only the new phrases you want and choose <strong>Add selected phrases</strong>. Find them under <strong>My message</strong>. Existing entries stay in place. The combined limit is 24. Cancel to leave the list unchanged.</p>
-<p>To share, open Phrase packs and tick the saved phrases you have permission to share. Download the selection. The file contains readable text. It excludes questions, card edits, settings and unrelated phrases. Share it privately. Keep board backups separate.</p>
+<h3 id="guide-speak-one-phrase">Speak one phrase</h3>
+<p>Open <strong>Phrase packs</strong> and tap one conversation starter or saved phrase. Pebble shows that phrase alone, even if Join cards was on. The first time, allow speech for this session or cancel to leave the words on screen. Selecting another phrase stops the previous voice. Use <strong>Stop voice</strong> to interrupt it yourself.</p>
+<p>To add your own words, open <strong>Type</strong>, enter the phrase and choose <strong>Save phrase</strong>. For silent use, select a saved phrase in <strong>My message</strong> instead.</p>
 </article><article id="practice"><a class="back" href="#index">↑ Index</a><h2>Communication in practice</h2>
 <p>AAC means using additional ways to communicate alongside speech or in its place. A gesture can be enough. A picture can add specificity to one spoken word. The board is one option among many. A person may switch between methods in the same conversation.</p>
 <h3 id="practice-a-first-conversation">A first conversation</h3>
@@ -128,22 +129,22 @@
 </tr>
 <tr class="odd">
 <td>Settings are temporary</td>
-<td>Download a board backup before closing the page. Close other editing tabs.</td>
-<td>Check browser storage and available space. Reopen one tab and verify a known card before replacing any board.</td>
+<td>Keep this tab open while noting essential changes privately.</td>
+<td>Check browser storage and available space. Use one editing tab.</td>
 </tr>
 <tr class="even">
 <td>A new address shows defaults</td>
 <td>Return to the previous site address in the original browser with ?local=1.</td>
-<td>Export there, then import the JSON on the new site. Domain changes cannot automatically move browser data.</td>
+<td>Recreate essential changes at the new address.</td>
 </tr>
 <tr class="odd">
-<td>Backup rejected</td>
-<td>Keep the original file. Check that it is a v4, v5 or v6 board backup.</td>
-<td>Source archives and old databases are different formats. Do not send the backup to a public issue.</td>
+<td>A phrase has no sound</td>
+<td>Check the displayed words, volume and voice permission.</td>
+<td>Try Speak. Some voices need an internet connection.</td>
 </tr>
 <tr class="even">
 <td>The update is missing</td>
-<td>Back up while the old version works. Close all tabs for the site and reopen online.</td>
+<td>Close all tabs for the site and reopen online.</td>
 <td>A previous offline copy may still be active. Clearing site data deletes the board and should be a last resort.</td>
 </tr>
 <tr class="odd">
@@ -154,7 +155,7 @@
 </tbody>
 </table></div>
 <h3 id="help-moving-to-another-browser-or-device">Moving to another browser or device</h3>
-<p>Download a backup on the working device. Transfer it privately. Back up any destination board first. Select the JSON file, check the preview language and counts, then choose Replace board. Reopen and verify a familiar card, a hidden card and a saved phrase. Keep the old copy until verification. An ordinary app launch does not transfer your settings to another device.</p>
+<p>Keep the original browser available. Recreate the needed labels, visibility settings and saved phrases on the new device. Verify a familiar card, a hidden card and a saved phrase before retiring the old device.</p>
 </article><article id="story"><a class="back" href="#index">↑ Index</a><h2>Why Pebble exists</h2>
 <p>A child can describe an entire game over breakfast. Later, after a change of plans, the same child might manage one word, a sound or a gesture. What would make that second conversation easier?</p>
 <p>Pebble began with a parent asking whether augmentative and alternative communication (AAC) could help in three different situations. The project team turned those observations into design questions. The scenes below are fictional examples. They are not clinical case histories or quotations from the children.</p>
@@ -205,9 +206,11 @@
 <h3 id="history-version-4--continuity-and-consent">Version 4 • Continuity and consent</h3>
 <p>The release candidate added custom messages, saved phrases, voice consent, timed scanning, backup and restore, keyboard positioning for shapes and fill. Ending an assisted turn without a choice now preserves the earlier message. Do not treat it as a fresh selection.</p>
 <h3 id="history-version-5--a-simpler-board">Version 5 • A simpler board</h3>
-<p>The board focuses on feelings, needs, free expression and assisted choice. Settings retains language selection. Older board backups remain readable.</p>
+<p>The board focuses on feelings, needs, free expression and assisted choice. Settings retains language selection. That version could read older board files.</p>
 <h3 id="history-version-6--communication-and-collaboration">Version 6 • Communication and collaboration</h3>
-<p>More ways adds a body map and intensity choices. Partner questions are separate from answers. Families can adjust the number and size of cards and share a reviewed selection of phrases without exchanging a board.</p>
+<p>Version 6 introduced the body map, intensity choices, partner questions, larger labels and smaller groups of cards.</p>
+<h3 id="history-version-61--one-message-at-a-time">Version 6.1 • One message at a time</h3>
+<p>Body became the third tab. A place, sensation and intensity form a sentence. Phrase packs became a way to speak one choice. Board and phrase file transfers were retired.</p>
 <h3 id="history-what-stays-open">What stays open</h3>
 <p>Independent AAC-user review, assistive technology checks and device testing remain necessary. A school deployment would need its own shared-device and privacy decisions. The public beta uses the Pebble Says identity and pebblesays.xyz address. It adds no account, message history, remote analytics or new communication protocol.</p>
 </article><article id="product"><a class="back" href="#index">↑ Index</a><h2>Public-interest product charter</h2>
@@ -276,7 +279,7 @@
 <p>Theory of change: a familiar accessible route and a responsive listener may increase opportunities to communicate. Successful correction and response may improve autonomy and participation. Each link needs independent evidence. Never use reduced crying, increased speech or compliance as a proxy. Obtain applicable local ethics and legal review before research with minors or cross-border data collection.</p>
 <p>References: <a href="https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/">ASHA AAC</a>, <a href="https://www.asha.org/njc/communication-bill-of-rights/">Communication rights</a>, <a href="https://www.strategyzer.com/library/what-is-a-business-model">Business model</a>, <a href="https://opensource.org/faq">Open source FAQ</a>.</p>
 <h3 id="product-community-and-independent-review">Community and independent review</h3>
-<p>Families, AAC users and practitioners can propose a small phrase pack using invented examples. Identify the intended situation, author permission, language, and whether the vocabulary supports refusal and correction. Have a communicator and a second reviewer check meaning before adoption. Do not publish a personal backup. The downloadable format contains only a format identifier and a list of phrases.</p>
+<p>Families, AAC users and practitioners can propose a small phrase pack using invented examples. Identify the intended situation, author permission, language, and whether the vocabulary supports refusal and correction. Have a communicator and a second reviewer check meaning before adoption. Never publish personal vocabulary.</p>
 <p>For a supervised trial, ask an independent facilitator to offer an ordinary choice, an intensity adjustment, a correction and an unanswered turn. Participants choose the method and can stop without explanation. Use the outcome definition above. Separately record whether the partner waited, confirmed meaning and respected a refusal. Omit message content and identifiers. Collect observations outside the app only with permission. Report the number of opportunities, missing responses, device setup and observed barriers. Never score silence as agreement or failure.</p>
 <p>Invite AAC users, a speech-language professional and an independent accessibility evaluator to review the same release. Record device, input method, expected result, observed result, severity and retest status for each issue. These are trial instructions. No independent evaluation or partnership is implied.</p>
 </article><article id="access"><a class="back" href="#index">↑ Index</a><h2>Accessibility • target WCAG 2.2 AA</h2>
@@ -303,12 +306,12 @@
 <tr class="odd">
 <td>Board, custom labels, saved phrases and preferences</td>
 <td>Unencrypted browser localStorage, pebble6, until overwritten or cleared</td>
-<td>Backup JSON, replace, reset or clear site storage</td>
+<td>Edit entries or clear site storage</td>
 </tr>
 <tr class="even">
 <td>v2–v5 state</td>
 <td>Original origin and keys retained</td>
-<td>Clear site data after backup to remove</td>
+<td>Clear site data to remove</td>
 </tr>
 <tr class="odd">
 <td>Drafts, visible message, drawings</td>
@@ -320,14 +323,9 @@
 <td>Browser cache after install</td>
 <td>Clear site data while online to reinstall</td>
 </tr>
-<tr class="odd">
-<td>Export files</td>
-<td>User-selected downloads independent of the app</td>
-<td>Manage and delete copies manually</td>
-</tr>
 </tbody>
 </table></div>
-<p>Partner questions are temporary and never enter an answer or backup. Only explicitly selected phrases enter an exchange file. Files are readable by anyone who has them. Review each item before sharing. The app has no analytics or automatic sync.</p>
+<p>Partner questions and Body selections are temporary. Selecting a phrase replaces the current message and requests speech. Voice permission lasts until reload. There is no analytics or automatic sync.</p>
 </article><article id="system"><a class="back" href="#index">↑ Index</a><h2>System definition and requirements</h2>
 <p>The user owns the meaning. A caregiver controls the vocabulary. The two roles can share the device. The software presents choices and outputs the selection. A communication partner must interpret and respond. No external notification, diagnosis, emotion inference or school administration service is involved.</p>
 <h3 id="system-operational-model">Operational model</h3>
@@ -343,9 +341,9 @@
 <ul>
 <li>ADR 1. Keep a static Next.js export for global distribution without accounts. The host serves assets. React owns the transient message, drawing and interaction state. The user agent owns speech and may contact a voice provider. Remote sync and identity are out of scope.</li>
 <li>ADR 2. Retain sql.js for compatibility with v3. One settings row holds the JSON configuration. SQLite adds download and encoding cost versus plain JSON. It gives continuity with two existing schemas. The stable card ID is independent of language and label. Custom captions override language defaults. Layout can reflow when cards move or disappear. Fixed slots remain a research question.</li>
-<li>ADR 3. A v6 save serialises the settings row to base64 localStorage under pebble6. On first use, read v5, v4, v3 or v2 on the same origin. Keep older keys untouched for rollback. Reject invalid backup structure, unknown icons, sizes, groups and invalid IDs. Never import executable SQL. A stale writing tab falls back to session changes. Back up before refreshing.</li>
+<li>ADR 3. A v6 save serialises the settings row to base64 localStorage under pebble6. On first use, read v5, v4, v3 or v2 on the same origin. Keep older keys untouched for rollback. Reject invalid settings structure, unknown icons, sizes, groups and invalid IDs. Never import executable SQL. A stale writing tab falls back to session changes. Back up before refreshing.</li>
 <li>ADR 4. Precache the board at install with a content-derived cache version. Normal service worker activation waits for earlier tabs to close. The interactive board requires JavaScript. Keep an independent communication method available. Voice, battery, browser eviction, host authentication and first-time access remain external dependencies.</li>
-<li>ADR 5. Phrase packs transfer only selected plain text. A preview precedes every import. Remote research needs a distinct ethical and technical review. No analytics SDK, third-party advertising, automated diagnosis, AI-generated user utterances or paid entitlement system.</li>
+<li>ADR 5. Phrase packs replaces the display, cancels previous speech and requests one utterance after consent. Body tracks a temporary sequence of up to three indices. Each step updates the display and scan choices. Remote research needs a distinct ethical and technical review. No analytics SDK, third-party advertising, automated diagnosis, AI-generated user utterances or paid entitlement system.</li>
 </ul>
 <h3 id="system-traceability">Traceability</h3>
 <div class="scroll" role="region" aria-label="System engineering table" tabindex="0"><table>
@@ -397,7 +395,7 @@
 <tr class="odd">
 <td>R07 Continuity</td>
 <td>data, board, offline</td>
-<td>Migration, invalid imports, cache, offline CI</td>
+<td>Migration, invalid settings, cache, offline CI</td>
 <td>Cold restart on real devices</td>
 </tr>
 <tr class="even">
@@ -483,22 +481,22 @@
 </table></div>
 <h3 id="operations-test-and-publish">Test and publish</h3>
 <p>Use invented labels in every fixture. Run npm test first. The browser suite in tests/browser.mjs requires Playwright, Chromium and @axe-core/playwright. Follow the verification workflow for installation. With the built app served on port 8080, run node tests/browser.mjs. An automated pass cannot replace manual assistive technology testing.</p>
-<p>Deploy the contents of out at the root of a dedicated HTTPS site. Relative GitHub Pages project paths need separate base path work. The GitHub repository and a live installation have separate access policies. Check the site audience before releasing. Confirm that the homepage, handbook.html, pebble-source.zip and sw.js work. Test import on a clean destination browser before retiring an old domain.</p>
+<p>Deploy the contents of out at the root of a dedicated HTTPS site. Relative GitHub Pages project paths need separate base path work. The GitHub repository and a live installation have separate access policies. Check the site audience before releasing. Confirm that the homepage, handbook.html, pebble-source.zip and sw.js work. Test first use on a clean destination browser before retiring an old domain.</p>
 <h3 id="operations-recovery-and-succession">Recovery and succession</h3>
-<p>For a failed release, serve the last known good build. Ask users to close older tabs after saving a backup. Verify the active version and read a familiar message. Keep the newer board data intact. Old software may not understand a newer backup.</p>
+<p>For a failed release, serve the last known good build. Ask users to close older tabs once a conversation is finished. Verify the active version and read a familiar message. Keep the newer board data intact. Old software may not understand newer settings.</p>
 <p>Before handing over, have a second maintainer build from a fresh checkout, regenerate the handbook, verify licences, serve from a test origin and rehearse recovery. Transfer domain and hosting ownership through the provider's own controls. Keep credentials and family data out of Git. Record who owns renewal, incident response, accessibility reviews and translated documentation.</p>
 <h3 id="operations-shared-device-pilot">Shared-device pilot</h3>
 <ol type="1">
 <li>Assign a custodian and a backup maintainer. Use a dedicated browser profile per communicator when devices are shared. Verify the school or organisation permits locally stored vocabulary.</li>
-<li>Start with invented phrases. Confirm import, refusal, correction and exit with the communicator. Keep an independent signal available. Test offline after a successful online install.</li>
-<li>Have a second person inspect any pack before sharing. Remove personal details. Keep backups under the communicator’s control. Test recovery in a separate profile.</li>
-<li>At handover, preserve any agreed backup first. Remove the dedicated profile and local downloads under the organisation’s retention rules. Do not clear a shared profile without checking other users.</li>
+<li>Start with invented phrases. Confirm speech, refusal, correction and exit with the communicator. Keep an independent signal available. Test offline after a successful online install.</li>
+<li>Check the voice privacy notice before speaking. Confirm the device stops the previous phrase when another is chosen.</li>
+<li>At handover, agree which words need to be recreated first. Remove the dedicated profile and local downloads under the organisation’s retention rules. Do not clear a shared profile without checking other users.</li>
 <li>For continuity, document release ownership, renewal costs and access recovery. Have a second maintainer reproduce the build and rehearse rollback. Keep deployment instructions and release evidence in the repository.</li>
 </ol>
-</article><article id="release"><a class="back" href="#index">↑ Index</a><h2>Release decision • Pebble 6 public beta</h2>
+</article><article id="release"><a class="back" href="#index">↑ Index</a><h2>Release decision • Pebble 6.1 public beta</h2>
 <p>The owner has authorised public access for evaluation. The full validation programme remains open. The public source repository is available for review. Do not infer public readiness, WCAG conformance or clinical efficacy. A previous audit does not cover this version.</p>
 <h3 id="release-release-checks">Release checks</h3>
-<p>Run the production export and browser tests at narrow and wide widths. Confirm selective phrase exchange, voluntary answers and operation without persistent storage. Check older backups, language selection, offline reload and both handbook paths. Review <a href="https://github.com/ardhin23/pebble/actions">CI evidence</a> for the exact revision.</p>
+<p>Run the production export and browser tests at narrow and wide widths. Confirm single phrase speech, Body composition, voluntary answers and operation without persistent storage. Check older local settings, language selection, offline reload and both handbook paths. Review <a href="https://github.com/ardhin23/pebble/actions">CI evidence</a> for the exact revision.</p>
 <p>Manual assistive technology testing, independent security review and participant trials remain open.</p>
 <h3 id="release-release-gates">Release gates</h3>
 <div class="scroll" role="region" aria-label="Release review table" tabindex="0"><table>
@@ -527,7 +525,7 @@
 </tr>
 <tr class="odd">
 <td>Privacy lead</td>
-<td>Review request logs, outbound traffic, speech providers, backups, third-party licences, local laws and intended claims in each launch market. No private content in issues.</td>
+<td>Review request logs, outbound traffic, speech providers, local settings, third-party licences, local laws and intended claims in each launch market. No private content in issues.</td>
 </tr>
 <tr class="even">
 <td>Community lead</td>
@@ -573,7 +571,7 @@
 <tr class="odd">
 <td>Storage unavailable or damaged</td>
 <td>Custom board lost</td>
-<td>Temporary use, JSON backup, restore on clean browser. Verify private copy first.</td>
+<td>Temporary use, recreate custom cards when storage returns.</td>
 </tr>
 <tr class="even">
 <td>Shared browser</td>
@@ -583,7 +581,7 @@
 <tr class="odd">
 <td>Update or domain change</td>
 <td>Old state or stale assets</td>
-<td>Export at old origin first. Keep it accessible through migration. Close tabs and verify new import.</td>
+<td>Keep the old browser available. Verify local settings after an update. Recreate them on a new origin.</td>
 </tr>
 <tr class="even">
 <td>Host outage</td>
@@ -598,17 +596,19 @@
 </tbody>
 </table></div>
 <h3 id="release-operations">Operations</h3>
-<p>Test on a separate origin first. Preserve working state with an export. Promote a reviewed tag after gates. Verify the live root, cache status, offline relaunch, speech fallback, language, manager, phrase file isolation and custom phrase. Revert a bad build to the last verified version, close all old tabs and check the active worker after a fresh navigation. Keep a v5 export before upgrading. Version 5 cannot read v6 exports. A maintainer must test rollback before public release.</p>
-<p>Report incidents without child data. Stop rollout for severe failures, help families use their agreed alternatives, notify affected users through the project page, correct and retest. Keep a dated decision log. If retired, announce migration and archive source, licences, guide and backup converter before losing domain control.</p>
+<p>Test on a separate origin first. Promote a reviewed tag after gates. Verify the live root, cache status, offline relaunch, speech fallback, language, manager, single phrase playback and custom phrase. Revert a bad build to the last verified version, close all old tabs and check the active worker after a fresh navigation. A maintainer must test rollback before public release.</p>
+<p>Report incidents without child data. Stop rollout for severe failures, help families use their agreed alternatives, notify affected users through the project page, correct and retest. Keep a dated decision log. If retired, announce migration and archive source, licences, and guide before losing domain control.</p>
 </article><article id="security"><a class="back" href="#index">↑ Index</a><h2>Security</h2>
-<p>Treat exported configuration as private. Never upload family backups, screenshots, credentials or speech content to public issues. Use private GitHub vulnerability reporting after a maintainer enables it. Until then report directly to the project owner privately. Maintain a tested backup before reproducing storage errors.</p>
-<p>Boundaries include browser state, downloaded JSON, hosting, voice providers, dependencies and the release channel. Render user content as text. Accept only known card IDs and bundled icons. Limit imported file size and validate structure. A local user can still replace board content. Browser storage offers no authentication or encryption. Use separate browser contexts when needed.</p>
+<p>Treat local configuration as private. Never upload family data, screenshots, credentials or speech content to public issues. Use private GitHub vulnerability reporting after a maintainer enables it. Until then report directly to the project owner privately. Maintain a tested backup before reproducing storage errors.</p>
+<p>Boundaries include browser state, hosting, voice providers, dependencies and the release channel. Render user content as text. Accept only known card IDs and bundled icons. Validate stored settings before use. A local user can still replace board content. Browser storage offers no authentication or encryption. Use separate browser contexts when needed.</p>
 <p>Before public release review lockfile advisories, hosting headers, HTTPS, frame restrictions, caching, permissions, logging and content policy compatibility with Next and WebAssembly. Recheck after updates. Use <a href="https://asvs.owasp.org/">OWASP ASVS</a> for applicable requirements. No penetration test or compliance claim.</p>
 </article><article id="contribute"><a class="back" href="#index">↑ Index</a><h2>Join the project</h2>
 <p>Use fictional examples. Describe the barrier, affected person, access method, expected outcome, fallback and tests. Fork, branch, test and open a small pull request. Preserve attribution and third-party notices. Contributions are under GPL-3.0-only with the project notice. Discuss vocabulary changes with AAC users and language reviewers. Never demand medical disclosure. Harassment or coercive recommendations are grounds for removal.</p>
 <p>The owner stewards the official free project. Recruit a second maintainer before broad release. Require a second review for storage, licensing, safety or privacy changes. Resolve disagreements through public reasoning and accessible feedback, withholding sensitive details. Prioritise loss of communication and privacy over new features. Review dependency alerts monthly and restore from a clean clone each quarter. Keep domain, release and recovery access with separate authorised maintainers. No shared passwords.</p>
 <p>Next investigations: user-tested stable positions, switch access, gaze integration, symbol comprehension, multilingual search, optional body maps and intensity choices. Accept new features only with a fallback and evidence that the added complexity helps.</p>
 </article><article id="changes"><a class="back" href="#index">↑ Index</a><h2>Changes</h2>
+<h3 id="changes-pebble-61-public-beta">Pebble 6.1 public beta</h3>
+<p>Body joins place, sensation and intensity automatically. Phrase packs shows and speaks one choice at a time. Removed board transfer and phrase file controls. Existing browser settings and saved phrases use the same storage key.</p>
 <h3 id="changes-pebble-6-public-beta">Pebble 6 public beta</h3>
 <p>Added optional body and intensity choices, small sets, larger labels, partner prompts, keyboard stepping and selected phrase exchange. The handbook now uses English throughout. The interactive board is the only board. Feedback goes through the repository.</p>
 <h3 id="changes-pebble-5-public-beta">Pebble 5 public beta</h3>

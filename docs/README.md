@@ -8,7 +8,7 @@ Pebble is a free augmentative and alternative communication (AAC) board. The per
 
 ## Use the board
 
-- [Family guide](GUIDE.md) • Start, personalise, speak, draw, scan, save and restore.
+- [Family guide](GUIDE.md) • Start, personalise, speak, draw, scan, use Body and speak phrases.
 - [Communication in practice](PRACTICE.md) • Model a choice, support an unanswered turn and repair a misunderstanding.
 - [Troubleshooting and recovery](SUPPORT.md) • Recover vocabulary, handle missing sound or change devices.
 
@@ -19,7 +19,7 @@ Pebble is a free augmentative and alternative communication (AAC) board. The per
 - [Design history](HISTORY.md) • Six iterations and the reasons behind them.
 - [Product and research](PRODUCT.md) • Mission, Business Model Canvas, adoption hypotheses, outcome measures and pilot criteria.
 - [Accessibility](../ACCESSIBILITY.md) • WCAG 2.2 AA target, cognitive and situational access, known gaps.
-- [Privacy](../PRIVACY.md) • What persists, speech and selective sharing.
+- [Privacy](../PRIVACY.md) • What persists, speech and shared browsers.
 
 ## Build, review and maintain
 

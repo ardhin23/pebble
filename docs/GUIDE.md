@@ -9,11 +9,13 @@
 4. A person whose speech is unclear can add one card. Someone who remains upset can combine Still angry and More time. Someone unable to speak can point or use Partner mode. Agree on an unambiguous signal first. The partner can step with Next or choose an automatic interval. Pause before confirming if necessary. Select commits the visible choice. End without choosing retains the old message, which is not a new answer. Never infer consent from silence.
 5. Manage cards lets a caregiver search, hide, restore, rename, move or change an icon. Save label and icon changes. Visibility toggles immediately. Try Undo before leaving. Include the communicator in every decision. Preserve a meaningful refusal and help option. Custom labels stay literal across languages. The handbook and help text stay in English. Icon search matches English descriptions and card labels.
 6. Draw supports freehand pen, shapes, colour selection, fill, undo and clear. For a shape or fill, expand Place without dragging to use position controls. Board returns without erasing the canvas. Reload erases it.
-7. On your original address, open v6 in the same browser as your previous version. Check your board. Download a Board backup before a device or domain change. At the destination select the JSON file, review the counts, then Replace board. Verify a known card. Keep the old copy until checked. The export contains readable private vocabulary. Use one editing tab. Reset affects the current board only. Clear all site data to remove older copies, then reinstall online.
+7. Use one editing tab. The board stays in this browser on this device and site. Keep the original profile available if moving to a new device. Recreate the cards and saved phrases you need there. Clearing site data deletes local changes.
 
-## More ways to communicate
+## Body
 
-Choose a feeling and open **More ways**. Choose **A little**, **Quite a bit** or **A lot**. Check the preview and press **Show message**. To point to a body area, choose its numbered label. A place replaces the previous words in the preview. It does not imply pain. Ask what the person means. Choosing the same button again deselects it. Closing the window keeps the earlier message.
+Choose **Body** beside Feelings and Needs. Tap a number on the picture or choose its matching name. Choose how it feels, then how strong it feels. For example, **Head → Hurts → A lot** shows “My head hurts a lot.” **Hands → Itchy → A little** shows “My hands feel a little itchy.” A place alone never implies pain.
+
+Each choice updates the message. Use **Speak** at any step or simply show the screen. Choose **Undo** to go back one step or tap an earlier step to change it and the choices that follow. **Start over** clears the sequence. Partner mode can scan the current step. Reopen it for the next choice.
 
 In **Settings**, try **Four cards per page** and **Larger card labels** independently. The four-card limit applies to the active group. Quick replies stay available. Use Next and Previous to see the remaining cards. Each page has its own scan choices.
 
@@ -21,8 +23,8 @@ In **Settings**, try **Four cards per page** and **Larger card labels** independ
 
 In Partner mode, an optional question stays separate from the answer. Use Previous or Next, or focus Select and step with the left and right arrow keys. Stepping stops automatic scanning. A switch mapped to Space can activate the focused Select button. Confirm the focus and test the setup first. Selecting an item replaces the message. Leaving without choosing discards the question and preserves the previous display. A visible old message is never a new response.
 
-## Sharing a few phrases
+## Speak one phrase
 
-Open **Phrase packs** to try a conversation starter or review a small JSON file. Select only the new phrases you want and choose **Add selected phrases**. Find them under **My message**. Existing entries stay in place. The combined limit is 24. Cancel to leave the list unchanged.
+Open **Phrase packs** and tap one conversation starter or saved phrase. Pebble shows that phrase alone, even if Join cards was on. The first time, allow speech for this session or cancel to leave the words on screen. Selecting another phrase stops the previous voice. Use **Stop voice** to interrupt it yourself.
 
-To share, open Phrase packs and tick the saved phrases you have permission to share. Download the selection. The file contains readable text. It excludes questions, card edits, settings and unrelated phrases. Share it privately. Keep board backups separate.
+To add your own words, open **Type**, enter the phrase and choose **Save phrase**. For silent use, select a saved phrase in **My message** instead.

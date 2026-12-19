@@ -8,7 +8,7 @@ import {
   X,
   Check,
   PanelsTopLeft,
-  HandHeart,
+  HandHeart, PersonStanding,
   Smile,
   Users,
   ArrowRight,
@@ -25,11 +25,13 @@ import Draw from "./draw";
 import pics from "./pictures.json";
 import { Art } from "./art";
 import { localized, edited, check } from "./board.mjs";
-import { MoreWays, Packs } from "./ways";
+import { steps, bodyMessage } from "./body.mjs";
+import { Body, Packs } from "./ways";
 import Panels from "./panels";
 import { translator } from "./id.mjs";
 export default function Home() {
   const [cfg, C] = useState(defaults),
+    [body, setBody] = useState([]),
     [tab, T] = useState(0),
     [msg, M] = useState(""),
     [modal, D] = useState(""),
@@ -57,13 +59,13 @@ export default function Home() {
     voiceRef = useRef(null);
   const all = localized(cfg),
     replies = visible(all, 2, 0),
-    groupCards = visible(all, tab, group),
+    groupCards = tab===2 ? [] : visible(all, tab, group),
     pages = cfg.smallSet ? Math.max(1, Math.ceil(groupCards.length / 4)) : 1,
     position = Math.min(page, pages - 1),
     items = cfg.smallSet ? groupCards.slice(position*4, position*4+4) : groupCards,
     choices = [
       ...replies,
-      ...items,
+      ...(tab===2 ? (steps[body.length] || []).map((key,index)=>({label:t(key),index})) : items),
       ...(cfg.phrases || []).map((label) => ({ label })),
     ],
     paint = palettes[cfg.palette];
@@ -110,7 +112,7 @@ export default function Home() {
       F(translator(next.lang)("Saved on this browser"));
     } catch {
       F(
-        "Temporary changes. Download a backup before reload. Check storage and other tabs.",
+        "Temporary changes. Check storage and other tabs.",
       );
     }
   }
@@ -171,6 +173,7 @@ export default function Home() {
     A("");
   }
   function show(x) {
+    setBody([]);
     silence();
     M(x);
     P([]);
@@ -187,14 +190,35 @@ export default function Home() {
     }
     D("");
   }
-  function say() {
+  function revise(path) {
+    silence();
+    setBody(path);
+    M(bodyMessage(path,lang));
+    B(false);
+    P([]);
+    D("");
+  }
+  function select(index) {
+    revise([...body,index]);
+  }
+  function revealMessage() {
+    requestAnimationFrame(()=>display.current?.scrollIntoView({block:"nearest"}));
+  }
+  function play(text) {
+    show(text);
+    B(false);
+    D("");
+    say(text);
+    revealMessage();
+  }
+  function say(text=msg) {
     if (!allowed.current) {
       open("Voice privacy");
       return;
     }
     silence();
     try {
-      let u = new SpeechSynthesisUtterance(msg);
+      let u = new SpeechSynthesisUtterance(text);
       voiceRef.current = u;
       u.lang = lang === "id" ? "id-ID" : "en";
       u.onend = () => voiceRef.current === u && A("");
@@ -221,6 +245,10 @@ export default function Home() {
     D(x);
   }
   function change(a) {
+    if (a.lang && body.length) {
+      silence();
+      M(bodyMessage(body,a.lang));
+    }
     update({ ...cfg, ...a });
   }
   return (
@@ -291,7 +319,7 @@ export default function Home() {
           <button
             className="primary"
             disabled={!msg}
-            onClick={audio === "Speaking" ? silence : say}
+            onClick={audio === "Speaking" ? silence : ()=>say()}
           >
             {audio === "Speaking" ? <Square /> : <Volume2 />}
             {t(audio === "Speaking" ? "Stop voice" : "Speak")}
@@ -313,13 +341,15 @@ export default function Home() {
           </section>
         )}
         <nav aria-label={t("Categories")}>
-          {tabs.map((a, i) => {
-            const Icon = i ? HandHeart : Smile;
+          {[...tabs,"Body"].map((a, i) => {
+            const Icon = [Smile, HandHeart, PersonStanding][i];
             return (
               <button
                 key={a}
                 aria-pressed={tab === i}
                 onClick={() => {
+                  if (i!==tab) setBody([]);
+                  if (i===2) { B(false); P([]); }
                   go(0); T(i);
                   G(0);
                 }}
@@ -330,6 +360,8 @@ export default function Home() {
             );
           })}
         </nav>
+        {tab===2 ? <Body t={t} lang={lang} path={body} select={select} revise={revise}
+          speaking={audio==="Speaking"} speak={audio==="Speaking"?silence:()=>say()} /> : <>
         <div className="groups" role="group" aria-label={t(tabs[tab])}>
           {Object.keys(groups[tab]).map((a, i) => (
             <button key={a} aria-pressed={group === i} onClick={() => {go(0); G(i)}}>
@@ -362,8 +394,8 @@ export default function Home() {
             </button>
           ))}
         </section>
+        </>}
         <footer>
-          <button className="typeButton" onClick={()=>open("More ways")}>{t("More ways")}</button>
           <button
             disabled={!choices.length}
             onClick={() => open("Partner mode")}
@@ -371,7 +403,7 @@ export default function Home() {
             <Users />
             {t("Partner mode")}
           </button>
-          <button
+          {tab!==2 && <button
             aria-pressed={combine}
             onClick={() => {
               B(!combine);
@@ -380,7 +412,7 @@ export default function Home() {
           >
             <Plus />
             {t(combine ? "Joining cards" : "Join cards")}
-          </button>
+          </button>}
           {combine && parts.length > 0 && (
             <button
               aria-label={t("Undo")}
@@ -407,9 +439,6 @@ export default function Home() {
       </div>
       <div className="utility">
         <button onClick={() => open("Phrase packs")}>{t("Phrase packs")}</button>
-        <button onClick={() => open("Board backup")}>
-          {t("Board backup")}
-        </button>
         <button onClick={() => open("Privacy")}>
           {t("Privacy")}
         </button>
@@ -450,8 +479,7 @@ export default function Home() {
             <X />
           </button>
         </div>
-        {modal === "More ways" && <MoreWays t={t} msg={msg} choose={choose} />}
-        {modal === "Phrase packs" && <Packs t={t} cfg={cfg} change={change} status={status} />}
+        {modal === "Phrase packs" && <Packs t={t} cfg={cfg} play={play} />}
         <Panels
           key={modal}
           modal={modal}
@@ -464,6 +492,7 @@ export default function Home() {
             allowed.current = true;
             D("");
             say();
+            revealMessage();
           }}
           show={(text) => {
             show(text);
@@ -496,7 +525,11 @@ export default function Home() {
                 aria-label={
                   t("Select") + " " + choices[scan % choices.length].label
                 }
-                onClick={() => choose(choices[scan % choices.length].label)}
+                onClick={() => {
+                  const item=choices[scan % choices.length];
+                  if (item.index != null) select(item.index);
+                  else choose(item.label);
+                }}
               >
                 {t("Select")}
               </button>

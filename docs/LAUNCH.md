@@ -6,7 +6,7 @@ This beta is free to use without an account. Check access and speech on your own
 
 ## Moving a board you already use
 
-Site storage is separate for each browser and address. Your personalised board does not move automatically. On the old address, open the root with **?local=1** appended immediately after the slash. This bypasses forwarding for that visit. Use Board backup → Download backup. Store this readable file privately. At pebblesays.xyz, first back up any existing destination board, then preview the file, replace the board and check a few familiar cards. Drawings and the current message do not transfer.
+Site storage is separate for each browser and address. On the previous address, add **?local=1** after the root slash to stay there for that visit. Keep the original browser available while recreating cards and saved phrases at pebblesays.xyz. Check the new board with its user.
 
 ## Availability during the move
 
@@ -14,4 +14,4 @@ The previous site and www use a browser redirect after a short reachability chec
 
 ## Scope of the review
 
-The build includes catalogue and migration checks, import validation, speech fallback and privacy controls, redirect tests, and a browser suite covering both languages, offline navigation and selected automated accessibility checks. See [the CI history](https://github.com/ardhin23/pebble/actions) for each run. Release status is separate from the DNS, certificate and reachability of each hostname. Manual WCAG evaluation, user trials, complete device coverage and independent security review remain open. Report problems using fictional examples only.
+The build includes catalogue and migration checks, stored settings validation, speech fallback and privacy controls, redirect tests, and a browser suite covering both languages, offline navigation and selected automated accessibility checks. See [the CI history](https://github.com/ardhin23/pebble/actions) for each run. Release status is separate from the DNS, certificate and reachability of each hostname. Manual WCAG evaluation, user trials, complete device coverage and independent security review remain open. Report problems using fictional examples only.

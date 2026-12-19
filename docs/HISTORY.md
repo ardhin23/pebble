@@ -22,11 +22,15 @@ The release candidate added custom messages, saved phrases, voice consent, timed
 
 ## Version 5 • A simpler board
 
-The board focuses on feelings, needs, free expression and assisted choice. Settings retains language selection. Older board backups remain readable.
+The board focuses on feelings, needs, free expression and assisted choice. Settings retains language selection. That version could read older board files.
 
 ## Version 6 • Communication and collaboration
 
-More ways adds a body map and intensity choices. Partner questions are separate from answers. Families can adjust the number and size of cards and share a reviewed selection of phrases without exchanging a board.
+Version 6 introduced the body map, intensity choices, partner questions, larger labels and smaller groups of cards.
+
+## Version 6.1 • One message at a time
+
+Body became the third tab. A place, sensation and intensity form a sentence. Phrase packs became a way to speak one choice. Board and phrase file transfers were retired.
 
 ## What stays open
 

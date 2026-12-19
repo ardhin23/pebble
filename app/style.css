@@ -1157,7 +1157,7 @@ a:focus-visible {
   display: block;
   accent-color: var(--p0);
 }
-.pager,.levels,.pickPhrase {display:flex;align-items:center;gap:.5rem}
+.pager,.levels {display:flex;align-items:center;gap:.5rem}
 .pager {justify-content:center;margin:.8rem 0;flex-wrap:wrap}
 .largePrint .cards button,.largePrint .answers button {font-size:1.65rem;line-height:1.25}
 .largePrint .cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
@@ -1176,9 +1176,25 @@ a:focus-visible {
 .levels {align-items:stretch;flex-wrap:wrap}
 .levels button {flex:1 1 5rem;flex-direction:column;padding:.45rem;font-size:1rem}
 .levels button span {letter-spacing:2px;font-size:.8rem}
-.ways button[aria-pressed=true],.bodyMap .picked {background:var(--p0);color:white;outline:2px solid var(--p0)}
-.pickPhrase {min-height:46px;padding:.5rem;background:var(--p1);border-radius:.75rem;cursor:pointer}
-.pickPhrase input {width:1.4rem;height:1.4rem;flex:none}
-.packs input[type=file] {display:block;width:100%;margin-top:.5rem}
 @media(max-width:420px){.bodyMap{max-width:145px}.bodyMap span{width:24px;height:24px;font-size:12px}.places button{padding:.4rem;font-size:.93rem}}
-@media(forced-colors:active){.ways button[aria-pressed=true],.bodyMap .picked{outline:3px double ButtonText}}
+nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+nav button {min-width:0;padding:.55rem .2rem;overflow-wrap:anywhere}
+@media(max-width:550px){nav button{flex-direction:column;font-size:1rem;gap:.25rem}nav{gap:.35rem}}
+.bodyFlow {margin:1rem auto;max-width:42rem}
+.bodyFlow h2 {text-align:center;font-size:1.3rem;margin:1rem 0;scroll-margin:8rem}
+.trail,.sensations {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.sensations {grid-template-columns:repeat(2,minmax(0,1fr))}
+.trail button,.sensations button,.bodyResult button {min-width:0;font-size:1rem;padding:.6rem .25rem;overflow-wrap:anywhere}
+.sensations button {min-height:4rem;font-size:1.2rem}
+.trail button {flex-direction:column;gap:.25rem}
+.trail button:disabled {opacity:1;background:var(--p1);color:var(--p0);cursor:default}
+.trail button[aria-current] {background:var(--p0);color:white}
+.bodyResult {display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:1rem auto}
+.bodyResult strong {text-align:center;font-size:1.4rem;width:100%;overflow-wrap:anywhere}
+.bodyResult button {flex:auto}
+.packs section {display:grid;gap:.55rem}
+.packs button {justify-content:start;text-align:start;min-width:0;font-size:1.1rem}
+.packs span {overflow-wrap:anywhere}
+.packs svg {flex:none}
+.largePrint .bodyFlow button,.largePrint .packs button {font-size:1.35rem}
+.bodyFlow {display:block}.packs section {grid-template-columns:minmax(0,1fr)}.places button {min-width:0}

@@ -66,8 +66,3 @@ export function edited(cfg, card) {
   if (label !== base.label) e.label = label;
   return { ...cfg.edits, [id]: e };
 }
-export function parseBackup(text) {
-  const file = JSON.parse(text);
-  if (![4, 5, 6].includes(file?.pebble)) throw Error("Unsupported version");
-  return check(file.board);
-}
