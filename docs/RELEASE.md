@@ -4,7 +4,8 @@ Hosted board under owner-only evaluation. The public source repository is availa
 ## Evidence register
 - Verified on the supplied build: Next static export, unit suite including 108 edits and bilingual IDs, SQLite round-trip, legacy settings fixture, invalid configuration rejection and count field limits. See verification log in release kit.
 - Chromium preview: saved and displayed a phrase, stepped and ended Partner mode with the previous message intact, switched language, reloaded into Indonesian, opened the 108-card manager and credits, observed installed cache status, enabled local counting, recorded one selection and disabled it.
-- Pending: clean CI run including offline restart, assistive technology, security and rights review, real-device and participant evidence. A service worker status is not a proof of uninterrupted service.
+- [GitHub Actions run 1](https://github.com/ardhin23/pebble/actions/runs/50499859728) passed on [the first handbook commit](https://github.com/ardhin23/pebble/commit/720589b6a9dc303dc18594d6a6764d8b7aba1367). The clean build and Chromium suite covered 320 and 1280 pixel widths, local opt-in totals, retained phrases, an unanswered turn, Indonesian settings, offline reload, the basic board and selected automated accessibility checks.
+- Pending: manual assistive technology, security and rights review, real-device cold starts and participant evidence. A service worker status is not a proof of uninterrupted service.
 
 ## Release gates
 |Gate and accountable role|Required evidence before broad release|
