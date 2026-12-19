@@ -21,7 +21,7 @@ const app = {
   offers:{"@type":"Offer",price:"0",priceCurrency:"USD"},
   author:{"@type":"Person",name:"Muhammad Ardhin"},
   license:"https://www.gnu.org/licenses/gpl-3.0.html",
-  softwareHelp:url+"handbook.html",featureList:["Picture cards","Body map","Speech","Drawing","Partner mode"]
+  softwareHelp:url+"handbook",featureList:["Picture cards","Body map","Speech","Drawing","Partner mode"]
 };
 export default function Layout({children}) {
   return <html lang="en">

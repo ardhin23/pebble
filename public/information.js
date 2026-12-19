@@ -1,6 +1,6 @@
 // Public identifiers only. Leave unverified services disabled.
 (() => {
-  const measurementId = "";
+  const measurementId = "G-NN4XHK1P1T";
   const coffeeHandle = "";
   const sponsorsActive = false;
   const routes = ["/about", "/about.html", "/handbook", "/handbook.html"];
@@ -26,7 +26,7 @@
   if (!box || !/^G-[A-Z0-9]{6,15}$/.test(measurementId) ||
       navigator.globalPrivacyControl || navigator.doNotTrack === "1" || location.search) return;
   const key="pebble-public-stats";
-  function remember(value) {try {sessionStorage.setItem(key,value)} catch {}}
+  function remember(value) {pref=value;try {sessionStorage.setItem(key,value)} catch {}}
   let pref;
   try {pref=sessionStorage.getItem(key)} catch {}
   function button(label,fn) {
@@ -40,15 +40,19 @@
     p.textContent=value==="yes" ? "Optional Google Analytics is enabled for these guides in this tab." :
       value==="no" ? "Optional analytics is off." :
       "Adults can allow Google Analytics on the guides in this tab. Google uses cookies and receives visit and device information. The communication board stays untracked. You can change this choice here at any time.";
+    const privacy=document.createElement("a");
+    privacy.href="/handbook.html#privacy";
+    privacy.textContent="How analytics works";
+    p.append(" ",privacy);
     box.append(p);
     if(value==="yes") button("Turn off analytics",()=>{
       window["ga-disable-"+measurementId]=true;
       remember("no");
-      for(const item of document.cookie.split(";")) {
+      try {for(const item of document.cookie.split(";")) {
         const name=item.trim().split("=")[0];
         if(/^_pebble_ga(?:_|$)/.test(name)) for(const path of routes)
           document.cookie=name+"=; Max-Age=0; Path="+path+"; Secure; SameSite=Lax";
-      }
+      }} catch { /* Cookie access can be blocked independently. */ }
       location.reload();
     });
     else {
@@ -73,6 +77,10 @@
     script.src="https://www.googletagmanager.com/gtag/js?id="+measurementId;
     document.head.append(script);
   }
+  window.addEventListener("pageshow",e=>{
+    if(!e.persisted) return;
+    try { if(sessionStorage.getItem(key)!==pref) location.reload() } catch {}
+  });
   render(pref);
   if(pref==="yes") start();
 })();

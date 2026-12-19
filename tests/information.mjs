@@ -3,9 +3,9 @@ import vm from "node:vm";
 import fs from "node:fs";
 const code=fs.readFileSync("public/information.js","utf8");
 function visit(path, enabled=true, privateMode=false) {
-  const scripts=[], buttons=[], links=[], window={};
+  const scripts=[], buttons=[], links=[], window={addEventListener(){}};
   const box={append(node){if(node.type==="button") buttons.push(node)},replaceChildren(){buttons.length=0},querySelector(){return {focus(){}}}};
-  const document={title:"Guide", cookie:"", createElement(){return {}},head:{append(node){scripts.push(node.src)}},
+  const document={title:"Guide", cookie:"", createElement(){return {append(){}}},head:{append(node){scripts.push(node.src)}},
     getElementById(id){return id==="funding"?{append(node){if(node.href)links.push(node.href)}}:box}};
   const location=new URL(path,"https://pebblesays.xyz");
   location.reload=()=>{};
@@ -19,7 +19,14 @@ for(const path of ["/","/index.html","https://example.org/about.html","/about.ht
  assert.equal(result.scripts.length+result.buttons.length,0);
 }
 for(const path of ["/about","/about.html","/handbook","/handbook.html#guide"]){
- assert.equal(visit(path,false).scripts.length,0);
+ const real=visit(path,false);
+ assert.equal(real.scripts.length,0);
+ real.buttons.find(b=>b.textContent==="Allow analytics").onclick();
+ assert.equal(real.scripts[0],"https://www.googletagmanager.com/gtag/js?id=G-NN4XHK1P1T");
+ const config=real.window.dataLayer.find(args=>args[0]==="config")[2];
+ assert.equal(config.allow_google_signals,false);
+ assert.equal(config.allow_ad_personalization_signals,false);
+ assert.equal(config.send_page_view,false);
  assert.equal(visit(path,true,true).buttons.length,0);
  const {buttons,scripts,window}=visit(path);
  assert.equal(scripts.length,0);

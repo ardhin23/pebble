@@ -179,7 +179,7 @@ try{
  await ctx.setOffline(true)
  await p.goto(root+'handbook.html#story')
  assert.equal(await p.locator('article').count(),16)
- assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://pebblesays.xyz/handbook.html')
+ assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://pebblesays.xyz/handbook')
  assert.deepEqual(external,[]);assert.deepEqual(failures,[])
  await ctx.close()
  const restricted=await smoke.newContext()

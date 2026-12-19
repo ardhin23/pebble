@@ -13,6 +13,6 @@ Partner questions and Body selections are temporary. Selecting a phrase replaces
 
 ## Information pages
 
-The AAC guide and handbook have an optional Google Analytics integration. It stays off unless the site has a configured property and an adult opts in. Without a choice the guides work normally. When enabled, Google may receive the guide address, page title, browser and device details and network information, and set first-party measurement cookies. The preference lasts in the current tab. Use the guide footer to withdraw permission. [How Google uses data](https://policies.google.com/technologies/partner-sites).
+The AAC guide and handbook have an optional Google Analytics integration. It stays off until an adult opts in. We use visit counts to understand the reach of the guides. We disable enhanced measurement, ad personalization, Google signals and granular location and device collection. Without a choice the guides work normally. When enabled, Google may receive the guide address, page title, browser and device details and network information, and set first-party measurement cookies. The preference lasts in the current tab. Use the guide footer to withdraw permission. [How Google uses data](https://policies.google.com/technologies/partner-sites).
 
 The communication board never loads the analytics script. Cards, drafts, Body selections, questions and speech are excluded. External support sites have their own privacy policies and only open when you follow a link.
