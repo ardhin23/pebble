@@ -1,4 +1,4 @@
-// This script also runs on the standalone handbook and basic board.
+// This script also runs on the handbook.
 // Never redirect a self-hosted copy, an offline browser, or a turn in progress.
 (() => {
   const {hostname, protocol, pathname, hash, search} = location;
@@ -7,7 +7,7 @@
     hostname === 'pebble-talk-3boards.ardhin23.chatgpt.site';
   if (!alias || protocol !== 'https:' || !navigator.onLine ||
       new URLSearchParams(search).get('local') === '1') return;
-  const paths = ['/', '/index.html','/handbook.html','/handbook','/basic.html','/basic'];
+  const paths = ['/', '/index.html','/handbook.html','/handbook'];
   if (!paths.includes(pathname)) return;
   let cancelled = false;
   function cancel(){ cancelled = true; }

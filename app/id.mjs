@@ -1,136 +1,190 @@
-const words = `Feelings|Perasaan
-Needs|Kebutuhan
-Everyday|Sehari-hari
-Good feelings|Perasaan nyaman
-Hard feelings|Perasaan sulit
-Worries|Kekhawatiran
-My mind|Pikiranku
-My body|Tubuhku
-Comfort|Kenyamanan
-Senses|Indra
-Talking|Berbicara
-Choices|Pilihan
-Activities|Kegiatan
-Quick replies|Jawaban cepat
-Reply bar|Baris jawaban
-Play|Bermain
-Snack|Camilan
-Rest|Istirahat
-Water|Air minum
-Food|Makanan
-Board|Papan
-Draw|Gambar
-Settings|Pengaturan
-Choose a card|Pilih kartu
-Clear message|Hapus pesan
-Stop voice|Hentikan suara
-Speak|Bacakan
-Categories|Kategori
-Partner mode|Mode pendamping
-Joining cards|Sedang merangkai
-Join cards|Rangkai kartu
-Manage cards|Kelola kartu
-Next|Berikutnya
-Select|Pilih
-End without choosing|Akhiri tanpa memilih
-Close|Tutup
-Colour palette|Palet warna
-Lilac|Ungu muda
-Ocean|Laut
-Forest|Hutan
-Meadow|Padang rumput
-Sunset|Senja
-Paper|Kertas
-Undo|Urungkan
-Saved|Tersimpan
-Restored|Ditampilkan
-Hidden|Tersembunyi
-Shown|Terlihat
-Show|Tampilkan
-Hide|Sembunyikan
-Edit|Edit
-Edit card|Edit kartu
-Cancel edit|Batalkan perubahan
-Close manager|Tutup pengelola
-Your label|Labelmu
-Card label|Label kartu
-Speak reads these words aloud.|Bacakan akan mengucapkan teks ini.
-Category|Kategori
-Group|Kelompok
-Quick replies replace the whole message.|Jawaban cepat menggantikan seluruh pesan.
-Show on board|Tampilkan di papan
-Choose an icon|Pilih ikon
-Search icons, e.g. cat or water|Cari ikon, misalnya air atau cat
-No matching icons. Try another word.|Ikon tidak ditemukan. Coba kata lain.
-More icons|Ikon lainnya
-Cancel|Batal
-Save card|Simpan kartu
-Search|Cari
-Find a card|Cari kartu
-All categories|Semua kategori
-All groups|Semua kelompok
-Visibility|Tampilan
-All cards|Semua kartu
-result|hasil
-results|hasil
-No matching cards. Clear the filters to see every card.|Tidak ada kartu yang cocok. Hapus filter untuk melihat semua kartu.
-Last change undone.|Perubahan terakhir dibatalkan.
-Done|Selesai
-Enter a label for this card.|Isi label kartu ini.
-Another card already has this label. Choose a different one.|Label sudah dipakai. Pilih label lain.
-Pen|Pena
-Circle|Lingkaran
-Rectangle|Persegi panjang
-Bucket|Ember
-Clear|Hapus
-Line|Garis
-Fill|Isi
-Custom colour|Warna lain
-Custom line|Warna garis lain
-Custom fill|Warna isi lain
-Drawing paper|Kertas gambar
-Ink|Tinta
-Red|Merah
-Orange|Jingga
-Yellow|Kuning
-Green|Hijau
-Teal|Hijau kebiruan
-Blue|Biru
-Purple|Ungu
-Pink|Merah muda
-Brown|Cokelat
-White|Putih
-Message|Pesan
-My message|Pesanku
-Write a message|Tulis pesan
-Save phrase|Simpan frasa
-Saved phrases|Frasa tersimpan
-Show message|Tampilkan pesan
-Remove|Hapus
-Privacy|Privasi
-Contact|Kontak
-Credits|Kredit
-Board backup|Cadangan papan
-Help|Bantuan
-Voice privacy|Privasi suara
-Download backup|Unduh cadangan
-Replace board|Ganti papan
-Reset board|Atur ulang papan
-Basic board|Papan dasar
-Automatic scan|Pindai otomatis
-Pause|Jeda
-Resume|Lanjutkan
-Previous|Sebelumnya
-Type|Ketik
-Delete|Hapus
-Keep board|Pertahankan papan
-Colour|Warna
-Backup|Cadangan
-Board language|Bahasa papan
-Open message|Buka pesan
-Language|Bahasa`;
-const dictionary = Object.fromEntries(
-  words.split("\n").map((x) => x.split("|")),
-);
-export const translator = (lang) => (s, id) =>
-  lang === "id" ? (id ?? dictionary[s] ?? s) : s;
+// Only labels selected through Settings. Documentation and help stay in English.
+export const cardLabels = `Ya|Tidak|Belum yakin|Berhenti
+Aku senang|Aku sedih|Aku marah|Aku takut|Aku khawatir|Aku lelah|Aku tenang|Terlalu banyak
+Bersemangat|Merasa disayang|Bangga|Ingin bercanda|Gembira|Bersyukur|Merasa aman|Lega
+Frustrasi|Masih marah|Kecewa|Sakit hati|Sedih sekali|Cemburu|Merasa tersisih|Kesepian
+Gugup|Takut sekali|Malu|Malu bertemu orang|Tidak nyaman|Kaget|Tertekan|Aku rindu seseorang
+Sedang berpikir|Bingung|Terkejut|Bosan|Penasaran|Kewalahan|Rasanya sulit beranjak|Aku tidak tahu
+Kepanasan|Kedinginan|Aku kurang sehat|Ada yang sakit|Aku mual|Pusing|Lapar|Haus
+Tolong aku|Aku perlu jeda|Toilet|Air minum|Makanan|Perlu waktu lagi|Tolong tenang|Temani aku
+Peluk aku|Jangan sentuh aku|Aku perlu ruang sendiri|Mainan kesukaanku|Berbaring|Selimutku|Duduk bersamaku|Pulang
+Headphone|Terlalu berisik|Redupkan lampu|Tambah cahaya|Kipas angin|Udara segar|Bau itu menggangguku|Ganti baju
+Bantu redakan sakitku|Sesuatu yang dingin|Sesuatu yang hangat|Tisu|Cuci tangan|Mandi|Sikat gigi|Aku perlu dokter
+Sulit bicara|Aku tidak bisa bicara|Tunjukkan padaku|Bicara pelan-pelan|Aku tidak mengerti|Tolong ulangi|Jangan bicara dulu|Aku ingin menggambar
+Giliranku|Tunggu aku|Dengarkan aku|Biar aku coba|Yang lain|Tambah lagi|Sudah selesai|Aku siap
+Bermain|Membaca|Musik|Keluar rumah|Jalan kaki|Bergerak|Teka-teki|Tidur`
+  .trim()
+  .split(/[|\n]/);
+
+const labels = {
+  "Feelings": "Perasaan",
+  "Needs": "Kebutuhan",
+  "Everyday": "Sehari-hari",
+  "Good feelings": "Perasaan nyaman",
+  "Hard feelings": "Perasaan sulit",
+  "Worries": "Kekhawatiran",
+  "My mind": "Pikiranku",
+  "My body": "Tubuhku",
+  "Comfort": "Kenyamanan",
+  "Senses": "Indra",
+  "Talking": "Berbicara",
+  "Choices": "Pilihan",
+  "Activities": "Kegiatan",
+  "Quick replies": "Jawaban cepat",
+  "Reply bar": "Baris jawaban",
+  "Play": "Bermain",
+  "Snack": "Camilan",
+  "Rest": "Istirahat",
+  "Water": "Air minum",
+  "Food": "Makanan",
+  "Board": "Papan",
+  "Draw": "Gambar",
+  "Settings": "Pengaturan",
+  "Choose a card": "Pilih kartu",
+  "Clear message": "Hapus pesan",
+  "Stop voice": "Hentikan suara",
+  "Speak": "Bacakan",
+  "Categories": "Kategori",
+  "Partner mode": "Mode pendamping",
+  "Joining cards": "Sedang merangkai",
+  "Join cards": "Rangkai kartu",
+  "Manage cards": "Kelola kartu",
+  "Next": "Berikutnya",
+  "Select": "Pilih",
+  "End without choosing": "Akhiri tanpa memilih",
+  "Close": "Tutup",
+  "Colour palette": "Palet warna",
+  "Lilac": "Ungu muda",
+  "Ocean": "Laut",
+  "Forest": "Hutan",
+  "Meadow": "Padang rumput",
+  "Sunset": "Senja",
+  "Paper": "Kertas",
+  "Undo": "Urungkan",
+  "Saved": "Tersimpan",
+  "Restored": "Ditampilkan",
+  "Hidden": "Tersembunyi",
+  "Shown": "Terlihat",
+  "Show": "Tampilkan",
+  "Hide": "Sembunyikan",
+  "Edit": "Edit",
+  "Edit card": "Edit kartu",
+  "Cancel edit": "Batalkan perubahan",
+  "Close manager": "Tutup pengelola",
+  "Your label": "Labelmu",
+  "Card label": "Label kartu",
+  "Category": "Kategori",
+  "Group": "Kelompok",
+  "Show on board": "Tampilkan di papan",
+  "Choose an icon": "Pilih ikon",
+  "More icons": "Ikon lainnya",
+  "Cancel": "Batal",
+  "Save card": "Simpan kartu",
+  "Search": "Cari",
+  "Find a card": "Cari kartu",
+  "All categories": "Semua kategori",
+  "All groups": "Semua kelompok",
+  "Visibility": "Tampilan",
+  "All cards": "Semua kartu",
+  "result": "hasil",
+  "results": "hasil",
+  "Done": "Selesai",
+  "Pen": "Pena",
+  "Circle": "Lingkaran",
+  "Rectangle": "Persegi panjang",
+  "Bucket": "Ember",
+  "Clear": "Hapus",
+  "Line": "Garis",
+  "Fill": "Isi",
+  "Custom colour": "Warna lain",
+  "Custom line": "Warna garis lain",
+  "Custom fill": "Warna isi lain",
+  "Drawing paper": "Kertas gambar",
+  "Ink": "Tinta",
+  "Red": "Merah",
+  "Orange": "Jingga",
+  "Yellow": "Kuning",
+  "Green": "Hijau",
+  "Teal": "Hijau kebiruan",
+  "Blue": "Biru",
+  "Purple": "Ungu",
+  "Pink": "Merah muda",
+  "Brown": "Cokelat",
+  "White": "Putih",
+  "Message": "Pesan",
+  "My message": "Pesanku",
+  "Write a message": "Tulis pesan",
+  "Save phrase": "Simpan frasa",
+  "Saved phrases": "Frasa tersimpan",
+  "Show message": "Tampilkan pesan",
+  "Remove": "Hapus",
+  "Privacy": "Privasi",
+  "More ways": "Cara lain",
+  "Phrase packs": "Paket frasa",
+  "Credits": "Kredit",
+  "Board backup": "Cadangan papan",
+  "Help": "Bantuan",
+  "Voice privacy": "Privasi suara",
+  "Download backup": "Unduh cadangan",
+  "Replace board": "Ganti papan",
+  "Reset board": "Atur ulang papan",
+  "Automatic scan": "Pindai otomatis",
+  "Pause": "Jeda",
+  "Resume": "Lanjutkan",
+  "Previous": "Sebelumnya",
+  "Type": "Ketik",
+  "Delete": "Hapus",
+  "Keep board": "Pertahankan papan",
+  "Colour": "Warna",
+  "Backup": "Cadangan",
+  "Board language": "Bahasa papan",
+  "Open message": "Buka pesan",
+  "Language": "Bahasa",
+  "Saved on this browser": "Disimpan di peramban ini",
+  "Settings stay on this browser": "Pengaturan tersimpan di peramban ini",
+  "Handbook": "Panduan",
+  "Offline": "Luring",
+  "Offline copy installed": "Salinan luring terpasang",
+  "Offline copy unconfirmed": "Salinan luring belum terverifikasi",
+  "Partner question (optional)": "Pertanyaan pendamping (opsional)",
+  "Off": "Mati",
+  "Four cards per page": "Empat kartu per halaman",
+  "Larger card labels": "Label kartu lebih besar",
+  "Head": "Kepala",
+  "Throat": "Tenggorokan",
+  "Chest": "Dada",
+  "Stomach": "Perut",
+  "Arms": "Lengan",
+  "Hands": "Tangan",
+  "Legs": "Kaki",
+  "Feet": "Telapak kaki",
+  "A little": "Sedikit",
+  "Quite a bit": "Cukup kuat",
+  "A lot": "Sangat kuat",
+  "Body map": "Peta tubuh",
+  "How strong?": "Seberapa kuat?",
+  "Choose a place or strength": "Pilih bagian atau tingkat",
+  "Clear choices": "Hapus pilihan",
+  "Try a conversation pack": "Coba paket percakapan",
+  "Review a phrase file": "Tinjau berkas frasa",
+  "Choose phrases to add": "Pilih frasa untuk ditambahkan",
+  "Download selected phrases": "Unduh frasa pilihan",
+  "Add selected phrases": "Tambahkan frasa pilihan",
+  "Allow speech this session": "Izinkan suara selama sesi ini",
+  "Before you use Pebble": "Sebelum memakai Pebble",
+  "Free forever": "Selamanya gratis",
+  "Download source code": "Unduh kode sumber",
+  "Twemoji and other credits": "Twemoji dan kredit lainnya",
+  "Preview a Pebble backup (v4–6)": "Pratinjau cadangan Pebble (v4–6)",
+  "edited cards": "kartu diubah",
+  "phrases": "frasa",
+  "Place without dragging": "Letakkan tanpa menyeret",
+  "Across": "Mendatar",
+  "Down": "Menurun",
+  "Size": "Ukuran",
+  "Place": "Letakkan",
+  " icons · Selected: ": " ikon · Dipilih: ",
+  "Use original": "Gunakan bawaan",
+  "Clear filters": "Hapus filter"
+};
+export const translator = lang => key => lang === "id" && Object.hasOwn(labels,key) ? labels[key] : key;

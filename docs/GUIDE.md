@@ -1,23 +1,28 @@
 # Pebble Says • Family guide
 
-[Open the board · Buka papan](https://pebblesays.xyz/) · [Basic board · Papan dasar](https://pebblesays.xyz/basic.html)
+[Open the board](https://pebblesays.xyz/)
 
-## English
-1. Practise in a comfortable moment. Offer the board alongside gestures, speech or another familiar method. Anyone can decline. Under Settings choose your language and one of five palettes. Recheck visibility on the actual device.
+
+1. Practise in a comfortable moment. Offer the board alongside gestures, speech or another familiar method. Anyone can decline. Under Settings choose a label language and one of five palettes. Recheck visibility on the actual device.
 2. Choose Feelings or Needs, then a group and a card. The large area shows the words. Yes, No, Not sure and Stop replace the current message. Join cards combines selections. Undo removes the last joined item. Clear removes the visible message. Confirm a guess and accept corrections.
 3. Choose Type. Show message sends the draft to the display only. Save phrase puts it in the shared list. Select a saved phrase to show it. The trash button asks for a second click. Up to 24 phrases of 220 characters each. Closing the panel discards the draft. Speak asks permission once per page session. Stop voice cancels. Voices depend on the browser and may transmit text.
 4. A person whose speech is unclear can add one card. Someone who remains upset can combine Still angry and More time. Someone unable to speak can point or use Partner mode. Agree on an unambiguous signal first. The partner can step with Next or choose an automatic interval. Pause before confirming if necessary. Select commits the visible choice. End without choosing retains the old message, which is not a new answer. Never infer consent from silence.
-5. Manage cards lets a caregiver search, hide, restore, rename, move or change an icon. Save label and icon changes. Visibility toggles immediately. Try Undo before leaving. Include the communicator in every decision. Preserve a meaningful refusal and help option. Custom labels stay literal across languages. Icon metadata uses English with additional matching against card labels.
+5. Manage cards lets a caregiver search, hide, restore, rename, move or change an icon. Save label and icon changes. Visibility toggles immediately. Try Undo before leaving. Include the communicator in every decision. Preserve a meaningful refusal and help option. Custom labels stay literal across languages. The handbook and help text stay in English. Icon search matches English descriptions and card labels.
 6. Draw supports freehand pen, shapes, colour selection, fill, undo and clear. For a shape or fill, expand Place without dragging to use position controls. Board returns without erasing the canvas. Reload erases it.
-7. On your original address, open v5 in the same browser as your previous version. Check your board. Download a Board backup before a device or domain change. At the destination select the JSON file, review the counts, then Replace board. Verify a known card. Keep the old copy until checked. The export contains readable private vocabulary. Use one editing tab. Reset affects the current board only. Clear all site data to remove older copies, then reinstall online.
-8. Contact opens an email draft to ardhin23@gmail.com. Review it and send it from your email app. You can also copy the details. Never include identifying information about children. Credits links to code, licences and attribution. If speech fails, show the screen. If the interactive board fails, use the Basic board link or a separately saved copy of basic.html. Without a working device, use an agreed gesture or physical board.
+7. On your original address, open v6 in the same browser as your previous version. Check your board. Download a Board backup before a device or domain change. At the destination select the JSON file, review the counts, then Replace board. Verify a known card. Keep the old copy until checked. The export contains readable private vocabulary. Use one editing tab. Reset affects the current board only. Clear all site data to remove older copies, then reinstall online.
 
-## Panduan keluarga
-1. Kenalkan papan saat suasana nyaman. Pilih bahasa dan warna di Pengaturan. Pengguna boleh menolak atau memakai cara lain.
-2. Pilih Perasaan atau Kebutuhan, kelompok, lalu kartu. Rangkai kartu untuk menyusun pesan. Jawaban cepat mengganti pesan. Urungkan membatalkan bagian terakhir. Beri waktu untuk mengoreksi.
-3. Tekan Ketik. Tampilkan pesan hanya menaruh teks di layar. Simpan frasa menyimpan teks di peramban bersama. Pilih frasa untuk menampilkannya. Tekan ikon tempat sampah dua kali untuk menghapus. Maksimal 24 frasa, masing-masing 220 karakter. Draf hilang saat panel ditutup. Bacakan bisa memakai layanan daring. Hentikan suara membatalkan pembacaan.
-4. Saat ucapan kurang jelas, tambahkan gambar. Saat masih marah, coba rangkai Masih marah dan Perlu waktu lagi. Jika tidak dapat berbicara, coba Mode pendamping. Sepakati isyarat lebih dahulu. Pilih Berikutnya atau Pindai otomatis. Jeda sebelum memilih bila perlu. Tanpa isyarat, akhiri tanpa memilih. Pesan lama tetap terlihat dan bukan jawaban baru.
-5. Kelola kartu untuk mengubah label, gambar, kategori atau tampilan. Simpan perubahan teks dan gambar. Perubahan tampil atau sembunyi langsung berlaku. Libatkan pengguna. Pastikan ia bisa menolak dan meminta bantuan. Label pribadi tidak diterjemahkan otomatis.
-6. Gambar menyediakan pena, bentuk, warna dan ember. Gunakan Letakkan tanpa menyeret bila diperlukan. Memuat ulang menghapus gambar.
-7. Buka v5 di alamat dan peramban lama. Periksa papan. Unduh cadangan sebelum berganti perangkat atau domain. Di tempat baru, pilih berkas JSON, periksa jumlahnya, lalu Ganti papan. Simpan cadangan secara pribadi. Pakai satu tab untuk mengedit. Atur ulang hanya mengganti papan saat ini. Hapus data situs untuk menghapus salinan lama.
-8. Kontak membuka draf di aplikasi email. Periksa lalu kirim dari sana, atau salin alamat dan pesan. Hindari data pribadi anak. Jika suara gagal, tunjukkan layar. Simpan basic.html terpisah sebagai cadangan. Siapkan isyarat atau papan fisik jika perangkat mati. Tolong aku tidak memanggil layanan darurat.
+## More ways to communicate
+
+Choose a feeling and open **More ways**. Choose **A little**, **Quite a bit** or **A lot**. Check the preview and press **Show message**. To point to a body area, choose its numbered label. A place replaces the previous words in the preview. It does not imply pain. Ask what the person means. Choosing the same button again deselects it. Closing the window keeps the earlier message.
+
+In **Settings**, try **Four cards per page** and **Larger card labels** independently. The four-card limit applies to the active group. Quick replies stay available. Use Next and Previous to see the remaining cards. Each page has its own scan choices.
+
+## An assisted conversation
+
+In Partner mode, an optional question stays separate from the answer. Use Previous or Next, or focus Select and step with the left and right arrow keys. Stepping stops automatic scanning. A switch mapped to Space can activate the focused Select button. Confirm the focus and test the setup first. Selecting an item replaces the message. Leaving without choosing discards the question and preserves the previous display. A visible old message is never a new response.
+
+## Sharing a few phrases
+
+Open **Phrase packs** to try a conversation starter or review a small JSON file. Select only the new phrases you want and choose **Add selected phrases**. Find them under **My message**. Existing entries stay in place. The combined limit is 24. Cancel to leave the list unchanged.
+
+To share, open Phrase packs and tick the saved phrases you have permission to share. Download the selection. The file contains readable text. It excludes questions, card edits, settings and unrelated phrases. Share it privately. Keep board backups separate.

@@ -11,15 +11,15 @@ Pebble is a free augmentative and alternative communication (AAC) board. The per
 - [Family guide](GUIDE.md) • Start, personalise, speak, draw, scan, save and restore.
 - [Communication in practice](PRACTICE.md) • Model a choice, support an unanswered turn and repair a misunderstanding.
 - [Troubleshooting and recovery](SUPPORT.md) • Recover vocabulary, handle missing sound or change devices.
-- [Basic board](https://pebblesays.xyz/basic.html) • Download the HTML file and open it locally for a fallback that works without JavaScript.
+
 
 ## Understand the project
 
 - [The Pebble story and the ripple](STORY.md) • How the idea, name and educational identity developed.
-- [Design history](HISTORY.md) • Four iterations and the reasons behind them.
+- [Design history](HISTORY.md) • Six iterations and the reasons behind them.
 - [Product and research](PRODUCT.md) • Mission, Business Model Canvas, adoption hypotheses, outcome measures and pilot criteria.
 - [Accessibility](../ACCESSIBILITY.md) • WCAG 2.2 AA target, cognitive and situational access, known gaps.
-- [Privacy](../PRIVACY.md) • What persists, speech and contact drafts.
+- [Privacy](../PRIVACY.md) • What persists, speech and selective sharing.
 
 ## Build, review and maintain
 
@@ -40,4 +40,4 @@ The older board names are fictional. These records explain past choices. They do
 |1 models|[Turn diagram](../reference/v1/models/Turn.png) · [BPMN source](../reference/v1/models/Turn.bpmn) · [Save sequence](../reference/v1/models/Save.png) · [PlantUML source](../reference/v1/models/Save.puml)|
 |2|[Family manual](../reference/v2/Family-guide.pdf)|
 |3|[Illustrated manual and card catalogue](../Pebble_v3_Manual.pdf) · [Historical source](https://github.com/ardhin23/pebble/tree/58e4f3efba749b092c5707b46e103c9509822dfa)|
-|5|[Current guide](GUIDE.md) · [Default card data](../Default_cards.json) · [Release review](RELEASE.md)|
+|6|[Current guide](GUIDE.md) · [Default card data](../Default_cards.json) · [Release review](RELEASE.md)|

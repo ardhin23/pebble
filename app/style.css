@@ -1157,7 +1157,28 @@ a:focus-visible {
   display: block;
   accent-color: var(--p0);
 }
-.contact {overflow-wrap:anywhere}
-.contact label {display:grid; gap:.4rem; min-width:0}
-.contact input, .contact textarea {box-sizing:border-box; width:100%; min-width:0; padding:.75rem; font:inherit; background:white; color:#191937; border:2px solid #525378; border-radius:.75rem}
-.contact input:focus-visible {outline:3px solid currentColor;outline-offset:2px}
+.pager,.levels,.pickPhrase {display:flex;align-items:center;gap:.5rem}
+.pager {justify-content:center;margin:.8rem 0;flex-wrap:wrap}
+.largePrint .cards button,.largePrint .answers button {font-size:1.65rem;line-height:1.25}
+.largePrint .cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.largePrint .answers {display:flex;flex-wrap:wrap}
+.largePrint .answers button {flex:1 1 8rem;min-width:0;height:auto}
+.ask {display:grid;gap:.45rem}
+.ask input,.preview,.prompt {font:inherit;min-width:0;width:100%;border:2px solid var(--p0);padding:.75rem;border-radius:1rem;overflow-wrap:anywhere}
+.prompt,.preview {background:var(--p1);text-align:center}
+.mapLayout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px}
+.bodyMap {position:relative;width:100%;max-width:174px;aspect-ratio:1/2;margin:auto}
+.bodyMap svg {width:100%;height:100%;display:block;position:absolute;inset:0}
+.bodyMap span {display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);background:white;border:2px solid currentColor;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:15px}
+.places {display:grid;gap:5px}
+.places button {justify-content:start;text-align:left;min-height:44px;padding:.4rem .55rem;gap:.45rem;font-size:1rem}
+.places button span {font-size:.85rem}
+.levels {align-items:stretch;flex-wrap:wrap}
+.levels button {flex:1 1 5rem;flex-direction:column;padding:.45rem;font-size:1rem}
+.levels button span {letter-spacing:2px;font-size:.8rem}
+.ways button[aria-pressed=true],.bodyMap .picked {background:var(--p0);color:white;outline:2px solid var(--p0)}
+.pickPhrase {min-height:46px;padding:.5rem;background:var(--p1);border-radius:.75rem;cursor:pointer}
+.pickPhrase input {width:1.4rem;height:1.4rem;flex:none}
+.packs input[type=file] {display:block;width:100%;margin-top:.5rem}
+@media(max-width:420px){.bodyMap{max-width:145px}.bodyMap span{width:24px;height:24px;font-size:12px}.places button{padding:.4rem;font-size:.93rem}}
+@media(forced-colors:active){.ways button[aria-pressed=true],.bodyMap .picked{outline:3px double ButtonText}}

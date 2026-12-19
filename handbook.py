@@ -7,7 +7,7 @@ chapters=[
  ('practice','Communication in practice','docs/PRACTICE.md'),
  ('help','Troubleshooting','docs/SUPPORT.md'),
  ('story','The Pebble story','docs/STORY.md'),
- ('history','Five versions','docs/HISTORY.md'),
+ ('history','Six versions','docs/HISTORY.md'),
  ('product','Product and research','docs/PRODUCT.md'),
  ('access','Accessibility','ACCESSIBILITY.md'),
  ('privacy','Privacy','PRIVACY.md'),
@@ -26,8 +26,6 @@ def render(slug,title,file):
  body=subprocess.check_output(['pandoc','-f','gfm','-t','html5','--shift-heading-level-by=1','--id-prefix='+slug+'-','--wrap=none'],input=text,text=True)
  body=re.sub('<h2[^>]*>','<h2>',body,count=1)
  body=body.replace('<table>', '<div class="scroll" role="region" aria-label="'+title+' table" tabindex="0"><table>').replace('</table>','</table></div>')
- body=body.replace('<h3 id="guide-panduan-keluarga">','<div lang="id"><h3 id="guide-panduan-keluarga">')
- if '<div lang="id">' in body:body+='</div>'
  return f'<article id="{slug}"><a class="back" href="#index">↑ Index</a>{body}</article>'
 nav=''.join(f'<li><a href="#{slug}">{name}</a></li>' for slug,name,f in chapters)
 body=''.join(render(*c) for c in chapters)

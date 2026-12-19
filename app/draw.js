@@ -216,7 +216,7 @@ export default function Draw({ t }) {
       {tool !== "Pen" && (
         <details className="position">
           <summary>
-            {t("Place without dragging", "Letakkan tanpa menyeret")}
+            {t("Place without dragging")}
           </summary>
           <div className="places">
             {coords.map((v, i) =>
@@ -224,9 +224,9 @@ export default function Draw({ t }) {
                 <label key={i}>
                   {
                     [
-                      t("Across", "Mendatar"),
-                      t("Down", "Menurun"),
-                      t("Size", "Ukuran"),
+                      t("Across"),
+                      t("Down"),
+                      t("Size"),
                     ][i]
                   }{" "}
                   {v}%
@@ -266,7 +266,7 @@ export default function Draw({ t }) {
                 remember(before);
               }}
             >
-              {t("Place", "Letakkan")}
+              {t("Place")}
             </button>
           </div>
         </details>
@@ -283,24 +283,15 @@ export default function Draw({ t }) {
         aria-label={t("Drawing paper")}
         aria-describedby="hint"
       />
-      <small id="hint">
+      <small id="hint" lang="en">
         {tool === "Bucket"
-          ? t(
-              "Tap inside a closed shape to fill it.",
-              "Ketuk bagian dalam bentuk tertutup untuk mewarnai.",
-            )
+          ? "Tap inside a closed shape to fill it."
           : tool === "Pen"
-            ? t(
-                "Draw with your finger, stylus or mouse.",
-                "Gambar dengan jari, stilus atau tetikus.",
-              )
-            : t("Drag to draw a ", "Geser untuk menggambar ") +
-              t(tool).toLowerCase() +
+            ? "Draw with your finger, stylus or mouse."
+            : "Drag to draw a " +
+              tool.toLowerCase() +
               "."}{" "}
-        {t(
-          "Your drawing stays until you clear it or reload.",
-          "Gambar tetap ada sampai dihapus atau halaman dimuat ulang.",
-        )}
+        {"Your drawing stays until you clear it or reload."}
       </small>
     </section>
   );

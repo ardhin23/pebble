@@ -1,16 +1,12 @@
 # Pebble Says • Public beta and domain move
 
-[Communication board](https://pebblesays.xyz/) · [Handbook](https://pebblesays.xyz/handbook.html) · [Basic board](https://pebblesays.xyz/basic.html) · [Source and support](https://github.com/ardhin23/pebble)
+[Communication board](https://pebblesays.xyz/) · [Handbook](https://pebblesays.xyz/handbook.html) · [Source and support](https://github.com/ardhin23/pebble)
 
 This beta is free to use without an account. Check access and speech on your own device before relying on it. Keep a familiar alternative available. “Help me” displays a message and cannot call emergency services. The project makes no diagnostic or therapeutic claim.
 
 ## Moving a board you already use
 
 Site storage is separate for each browser and address. Your personalised board does not move automatically. On the old address, open the root with **?local=1** appended immediately after the slash. This bypasses forwarding for that visit. Use Board backup → Download backup. Store this readable file privately. At pebblesays.xyz, first back up any existing destination board, then preview the file, replace the board and check a few familiar cards. Drawings and the current message do not transfer.
-
-## Memindahkan papan
-
-Papan tersimpan di masing-masing alamat dan peramban. Buka alamat lama dengan menambahkan **?local=1** setelah garis miring terakhir di halaman utama. Pilih Cadangan papan lalu Unduh cadangan. Simpan berkas secara pribadi. Di pebblesays.xyz, cadangkan dulu papan tujuan, periksa berkas lama, pilih Ganti papan, lalu periksa kartu yang biasa digunakan. Gambar dan pesan saat ini tidak ikut pindah.
 
 ## Availability during the move
 

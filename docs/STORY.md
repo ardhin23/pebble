@@ -26,19 +26,11 @@ The image has a limit. The person communicating chooses what their message means
 |---|---|
 |Pebble|The free communication board.|
 |Pebble Says|The public identity. It can introduce an educational example. The person using the board remains the author of their message.|
-|Many Ways to Be Heard · Banyak Cara untuk Didengar|The bilingual education initiative about how communication access changes across situations.|
+|Many Ways to Be Heard|The localized education initiative about how communication access changes across situations.|
 
-**Your message. Your way.** — **Pesanmu. Caramu.**
+**Your message. Your way.**
 
-“Can I answer another way?” / “Boleh aku menjawab dengan cara lain?” is the question that links the board to the education initiative. The project’s home is [pebblesays.xyz](https://pebblesays.xyz/). The app itself is called Pebble.
-
-## Cerita di balik Pebble
-
-Saat sarapan, seorang anak bisa bercerita panjang lebar. Ketika rencananya berubah, mungkin ia hanya bisa menunjuk atau mengeluarkan suara. Ada pula orang yang masih marah meski masalah sudah selesai. Ada saatnya seseorang tahu persis apa yang ingin disampaikan, tetapi tidak bisa bicara.
-
-Pebble berawal dari pertanyaan seorang ayah. Bisakah kita menyediakan cara lain untuk menyampaikan pesan pada saat seperti itu? Bayangkan seseorang memilih “Masih marah” dan “Perlu waktu lagi”. Kita bisa mengakui perasaannya dan memberinya waktu. Pesannya sudah sampai.
-
-Nama Pebble dipilih karena terdengar akrab. Belakangan, kerikil yang jatuh ke air memberi kami gambaran tentang dampak sebuah pesan. Lingkaran pertama muncul ketika seseorang memilih “Berhenti”. Lingkaran berikutnya muncul ketika orang di dekatnya benar-benar berhenti. Orang yang menyampaikan pesan tetap berhak menentukan artinya.
+“Can I answer another way?” is the question that links the board to the education initiative. The project’s home is [pebblesays.xyz](https://pebblesays.xyz/). The app itself is called Pebble.
 
 ## People and commitment
 

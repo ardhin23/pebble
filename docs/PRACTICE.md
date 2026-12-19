@@ -10,10 +10,6 @@ AAC means using additional ways to communicate alongside speech or in its place.
 4. **Respond.** Confirm uncertain interpretations. If the person declines an optional activity, stop. If you cannot meet a request, explain why and offer a real alternative.
 5. **Review later.** Ask whether a card, drawing, word or gesture was useful. Revise together. Never deliberately provoke distress to test the board.
 
-## Langkah awal
-
-Saat suasana tenang, tentukan cara untuk mengatakan “ya”, “tidak”, dan “berhenti”. Coba pilih **Kebutuhan → Sehari-hari → Perlu waktu lagi** untuk memberi contoh. Tidak perlu meminta pengguna meniru. Kalau pilihan yang tersedia kurang cocok, coba **Kebutuhan → Pilihan → Yang lain**. Tunggu, terima penolakan, dan beri kesempatan untuk mengoreksi. Jika isyarat belum jelas, jangan membuat pilihan atas nama pengguna.
-
 ## What changes for different people?
 
 |Barrier or setting|Try this|Watch for|

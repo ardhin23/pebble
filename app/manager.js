@@ -174,7 +174,7 @@ export default function Manager({ base, t, all, apply, status, close }) {
               <small role="status">
                 {icons.length
                   ? icons.length +
-                    t(" icons · Selected: ", " ikon · Dipilih: ") +
+                    t(" icons · Selected: ") +
                     keys[draft.icon][0]
                   : t("No matching icons. Try another word.")}
               </small>
@@ -213,7 +213,7 @@ export default function Manager({ base, t, all, apply, status, close }) {
                 B(36);
               }}
             >
-              {t("Use original", "Gunakan bawaan")}
+              {t("Use original")}
             </button>
             <button type="button" onClick={back}>
               {t("Cancel")}
@@ -289,7 +289,7 @@ export default function Manager({ base, t, all, apply, status, close }) {
                 F("");
               }}
             >
-              {t("Clear filters", "Hapus filter")}
+              {t("Clear filters")}
             </button>
           </div>
           <div className="library" ref={list}>

@@ -19,9 +19,9 @@ function simulate(url,action,online=true) {
  return redirect;
 }
 const old='https://pebble-talk-3boards.ardhin23.chatgpt.site/',live='https://pebblesays.xyz/';
-for(const path of ['','handbook.html#guide','basic.html'])assert.equal(simulate(old+path),live+path);
+for(const path of ['','handbook.html#guide','handbook'])assert.equal(simulate(old+path),live+path);
 assert.equal(simulate('https://www.pebblesays.xyz/?private=abc'),live);
-for(const url of [old+'?local=1',live,'https://example.com/','file:///tmp/basic.html',old+'//example.com'])assert.equal(simulate(url),'');
+for(const url of [old+'?local=1',live,'https://example.com/','file:///tmp/handbook.html',old+'//example.com'])assert.equal(simulate(url),'');
 for(const event of ['late','parking','failed','pointerdown','keydown','touchstart','input'])assert.equal(simulate(old,event),'');
 assert.equal(simulate(old,null,false),'');
 console.log('Redirect, domain migration, offline and active-turn guards passed');

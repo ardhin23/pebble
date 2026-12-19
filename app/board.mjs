@@ -1,24 +1,9 @@
 import { original, sections } from "./catalog.mjs";
 import { palettes } from "./data.mjs";
 import icons from "./pictures.json" with { type: "json" };
-const bahasa = `Ya|Tidak|Belum yakin|Berhenti
-Aku senang|Aku sedih|Aku marah|Aku takut|Aku khawatir|Aku lelah|Aku tenang|Terlalu banyak
-Bersemangat|Merasa disayang|Bangga|Ingin bercanda|Gembira|Bersyukur|Merasa aman|Lega
-Frustrasi|Masih marah|Kecewa|Sakit hati|Sedih sekali|Cemburu|Merasa tersisih|Kesepian
-Gugup|Takut sekali|Malu|Malu bertemu orang|Tidak nyaman|Kaget|Tertekan|Aku rindu seseorang
-Sedang berpikir|Bingung|Terkejut|Bosan|Penasaran|Kewalahan|Rasanya sulit beranjak|Aku tidak tahu
-Kepanasan|Kedinginan|Aku kurang sehat|Ada yang sakit|Aku mual|Pusing|Lapar|Haus
-Tolong aku|Aku perlu jeda|Toilet|Air minum|Makanan|Perlu waktu lagi|Tolong tenang|Temani aku
-Peluk aku|Jangan sentuh aku|Aku perlu ruang sendiri|Mainan kesukaanku|Berbaring|Selimutku|Duduk bersamaku|Pulang
-Headphone|Terlalu berisik|Redupkan lampu|Tambah cahaya|Kipas angin|Udara segar|Bau itu menggangguku|Ganti baju
-Bantu redakan sakitku|Sesuatu yang dingin|Sesuatu yang hangat|Tisu|Cuci tangan|Mandi|Sikat gigi|Aku perlu dokter
-Sulit bicara|Aku tidak bisa bicara|Tunjukkan padaku|Bicara pelan-pelan|Aku tidak mengerti|Tolong ulangi|Jangan bicara dulu|Aku ingin menggambar
-Giliranku|Tunggu aku|Dengarkan aku|Biar aku coba|Yang lain|Tambah lagi|Sudah selesai|Aku siap
-Bermain|Membaca|Musik|Keluar rumah|Jalan kaki|Bergerak|Teka-teki|Tidur`
-  .trim()
-  .split(/[|\n]/);
+import { cardLabels } from "./id.mjs";
 export const labels = Object.fromEntries(
-  original.map((c, i) => [c.id, bahasa[i]]),
+  original.map((c, i) => [c.id, cardLabels[i]]),
 );
 export function localized(cfg) {
   return original.map((c) => ({
@@ -70,7 +55,9 @@ export function check(cfg, legacy = false) {
     }
     clean[id] = e;
   }
-  return { lang, phrases, edits: clean, palette: cfg.palette };
+  const { smallSet = false, largePrint = false } = cfg;
+  require(typeof smallSet === "boolean" && typeof largePrint === "boolean");
+  return { lang, phrases, edits: clean, palette: cfg.palette, smallSet, largePrint };
 }
 export function edited(cfg, card) {
   const { id, label, icon, tab, group, hidden } = card;
@@ -81,6 +68,6 @@ export function edited(cfg, card) {
 }
 export function parseBackup(text) {
   const file = JSON.parse(text);
-  if (![4, 5].includes(file?.pebble)) throw Error("Unsupported version");
+  if (![4, 5, 6].includes(file?.pebble)) throw Error("Unsupported version");
   return check(file.board);
 }

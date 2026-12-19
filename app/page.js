@@ -25,6 +25,7 @@ import Draw from "./draw";
 import pics from "./pictures.json";
 import { Art } from "./art";
 import { localized, edited, check } from "./board.mjs";
+import { MoreWays, Packs } from "./ways";
 import Panels from "./panels";
 import { translator } from "./id.mjs";
 export default function Home() {
@@ -36,6 +37,8 @@ export default function Home() {
     [status, F] = useState("Loading settings…"),
     [audio, A] = useState(""),
     [combine, B] = useState(false),
+    [page, go] = useState(0),
+    [question, ask] = useState(""),
     [group, G] = useState(0),
     [drawing, Z] = useState(false),
     [parts, P] = useState([]);
@@ -54,7 +57,10 @@ export default function Home() {
     voiceRef = useRef(null);
   const all = localized(cfg),
     replies = visible(all, 2, 0),
-    items = visible(all, tab, group),
+    groupCards = visible(all, tab, group),
+    pages = cfg.smallSet ? Math.max(1, Math.ceil(groupCards.length / 4)) : 1,
+    position = Math.min(page, pages - 1),
+    items = cfg.smallSet ? groupCards.slice(position*4, position*4+4) : groupCards,
     choices = [
       ...replies,
       ...items,
@@ -88,26 +94,23 @@ export default function Home() {
     };
   }, []);
   function update(next) {
-    const translate = translator(next.lang);
+
     started.current = true;
     C(next);
     try {
-      if (!db.current || previous.current !== localStorage.getItem("pebble5"))
+      if (!db.current || previous.current !== localStorage.getItem("pebble6"))
         throw Error();
       const bytes = save(db.current, check(next));
       let text = "";
       for (let offset = 0; offset < bytes.length; offset += 8192)
         text += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
       const value = btoa(text);
-      localStorage.setItem("pebble5", value);
+      localStorage.setItem("pebble6", value);
       previous.current = value;
-      F(translate("Saved on this browser", "Disimpan di peramban ini"));
+      F(translator(next.lang)("Saved on this browser"));
     } catch {
       F(
-        translate(
-          "Temporary changes. Download a backup before reload. Check storage and other tabs.",
-          "Perubahan sementara. Unduh cadangan sebelum memuat ulang. Periksa penyimpanan dan tab lain.",
-        ),
+        "Temporary changes. Download a backup before reload. Check storage and other tabs.",
       );
     }
   }
@@ -123,8 +126,8 @@ export default function Home() {
           locateFile: () => "/sql-wasm-browser.wasm",
         });
         if (!active) return;
-        previous.current = localStorage.getItem("pebble5");
-        const prior = previous.current || localStorage.getItem("pebble4");
+        previous.current = localStorage.getItem("pebble6");
+        const prior = previous.current || localStorage.getItem("pebble5") || localStorage.getItem("pebble4");
         const raw =
           prior ||
           localStorage.getItem("pebble3") ||
@@ -138,10 +141,7 @@ export default function Home() {
         else {
           C(saved);
           F(
-            translator(saved.lang)(
-              "Settings stay on this browser",
-              "Pengaturan tersimpan di peramban ini",
-            ),
+            translator(saved.lang)("Settings stay on this browser"),
           );
         }
       } catch {
@@ -161,6 +161,7 @@ export default function Home() {
     };
   }, []);
   useEffect(() => {
+    if (modal !== "Partner mode") ask("");
     if (modal) dialog.current.showModal();
     else dialog.current.close();
   }, [modal]);
@@ -200,19 +201,13 @@ export default function Home() {
       u.onerror = () =>
         voiceRef.current === u &&
         A(
-          t(
-            "Voice unavailable. Show the message.",
-            "Suara tidak tersedia. Tampilkan pesan.",
-          ),
+          "Voice unavailable. Show the message.",
         );
       A("Speaking");
       speechSynthesis.speak(u);
     } catch {
       A(
-        t(
-          "Voice unavailable. Show the message.",
-          "Suara tidak tersedia. Tampilkan pesan.",
-        ),
+        "Voice unavailable. Show the message.",
       );
     }
   }
@@ -230,7 +225,7 @@ export default function Home() {
   }
   return (
     <main
-      className={cfg.palette === 4 ? "paper" : ""}
+      className={(cfg.palette === 4 ? "paper " : "") + (cfg.largePrint ? "largePrint" : "")}
       style={Object.fromEntries(paint.slice(1).map((v, i) => ["--p" + i, v]))}
     >
       <header>
@@ -325,7 +320,7 @@ export default function Home() {
                 key={a}
                 aria-pressed={tab === i}
                 onClick={() => {
-                  T(i);
+                  go(0); T(i);
                   G(0);
                 }}
               >
@@ -337,17 +332,19 @@ export default function Home() {
         </nav>
         <div className="groups" role="group" aria-label={t(tabs[tab])}>
           {Object.keys(groups[tab]).map((a, i) => (
-            <button key={a} aria-pressed={group === i} onClick={() => G(i)}>
+            <button key={a} aria-pressed={group === i} onClick={() => {go(0); G(i)}}>
               {t(a)}
             </button>
           ))}
         </div>
+        {pages > 1 && <div className="pager">
+          <button disabled={!position} onClick={()=>go(position-1)}>{t("Previous")}</button>
+          <span role="status">{position+1} / {pages}</span>
+          <button disabled={position+1===pages} onClick={()=>go(position+1)}>{t("Next")}</button>
+        </div>}
         {!items.length && (
-          <p className="noitems">
-            {t(
-              "No cards shown. Choose another group or manage cards.",
-              "Tidak ada kartu. Pilih kelompok lain atau kelola kartu.",
-            )}
+          <p lang="en" className="noitems">
+            {"No cards shown. Choose another group or manage cards."}
           </p>
         )}
         <section
@@ -366,6 +363,7 @@ export default function Home() {
           ))}
         </section>
         <footer>
+          <button className="typeButton" onClick={()=>open("More ways")}>{t("More ways")}</button>
           <button
             disabled={!choices.length}
             onClick={() => open("Partner mode")}
@@ -408,7 +406,7 @@ export default function Home() {
         </footer>
       </div>
       <div className="utility">
-        <button onClick={() => open("Contact")}>{t("Contact")}</button>
+        <button onClick={() => open("Phrase packs")}>{t("Phrase packs")}</button>
         <button onClick={() => open("Board backup")}>
           {t("Board backup")}
         </button>
@@ -416,17 +414,13 @@ export default function Home() {
           {t("Privacy")}
         </button>
         <button onClick={() => open("Credits")}>{t("Credits")}</button>
-        <a href="/handbook.html" target="_blank" rel="noopener noreferrer">{t("Handbook","Panduan")}</a>
-        <a href="/basic.html">{t("Basic board")}</a>
+        <a href="/handbook.html" target="_blank" rel="noopener noreferrer">{t("Handbook")}</a>
         <span role="status">
           {!online
-            ? t("Offline", "Luring")
+            ? t("Offline")
             : ready
-              ? t("Offline copy installed", "Salinan luring terpasang")
-              : t(
-                  "Offline copy unconfirmed",
-                  "Salinan luring belum terverifikasi",
-                )}
+              ? t("Offline copy installed")
+              : t("Offline copy unconfirmed")}
         </span>
       </div>
       {managing && (
@@ -442,13 +436,22 @@ export default function Home() {
           }}
         />
       )}
-      <dialog ref={dialog} aria-labelledby="heading" onCancel={() => D("")}>
+      <dialog onKeyDown={e=>{
+        if (modal!=="Partner mode" || !choices.length || e.target.tagName!=="BUTTON" || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (["ArrowRight","ArrowLeft"].includes(e.key)){
+          e.preventDefault();
+          setSpeed(0);
+          if (!e.repeat) S(i=>(i+(e.key==="ArrowRight"?1:-1)+choices.length)%choices.length);
+        }
+      }} ref={dialog} aria-labelledby="heading" onCancel={() => D("")}>
         <div className="top">
           <h2 id="heading">{t(modal)}</h2>
           <button aria-label={t("Close")} onClick={() => D("")}>
             <X />
           </button>
         </div>
+        {modal === "More ways" && <MoreWays t={t} msg={msg} choose={choose} />}
+        {modal === "Phrase packs" && <Packs t={t} cfg={cfg} change={change} status={status} />}
         <Panels
           key={modal}
           modal={modal}
@@ -470,12 +473,13 @@ export default function Home() {
         />
         {modal === "Partner mode" && choices.length > 0 && (
           <>
-            <p>
-              {t(
-                "Wait for the agreed signal. Silence means no selection. Ending keeps the previous message.",
-                "Tunggu isyarat yang disepakati. Diam bukan pilihan. Mengakhiri sesi mempertahankan pesan sebelumnya.",
-              )}
+            <p lang="en">
+              {"Wait for the agreed signal. Silence means no selection. Ending keeps the previous message."}
             </p>
+            <label className="ask">{t("Partner question (optional)")}
+              <input autoComplete="off" value={question} maxLength={120} dir="auto" onChange={e=>ask(e.target.value)} />
+            </label>
+            {question.trim() && <p className="prompt" dir="auto">{question}</p>}
             <div className="big" aria-live="polite">
               {choices[scan % choices.length].icon && (
                 <img alt="" src={pics[choices[scan % choices.length].icon]} />
@@ -483,7 +487,8 @@ export default function Home() {
               {choices[scan % choices.length].label}
             </div>
             <div className="pair">
-              <button onClick={() => S((scan + 1) % choices.length)}>
+              <button onClick={()=>{setSpeed(0); S((scan + choices.length - 1) % choices.length)}}>{t("Previous")}</button>
+              <button onClick={() => {setSpeed(0); S((scan + 1) % choices.length)}}>
                 {t("Next")} <ArrowRight />
               </button>
               <button
@@ -496,12 +501,13 @@ export default function Home() {
                 {t("Select")}
               </button>
             </div>
+            <p lang="en">{"Use arrows to step. Space selects when the Select button is focused. Pause before confirming."}</p>
             <label className="scan">
               {t("Automatic scan")}
               <select value={speed} onChange={(e) => setSpeed(+e.target.value)}>
                 {[0, 2500, 5000, 8000].map((n) => (
                   <option key={n} value={n}>
-                    {n ? n / 1000 + " s" : t("Off", "Mati")}
+                    {n ? n / 1000 + " s" : t("Off")}
                   </option>
                 ))}
               </select>
@@ -533,12 +539,15 @@ export default function Home() {
                 </option>
               </select>
             </label>
-            <p>
-              {t(
-                "Your labels and messages stay as written. Help me shows a request here only.",
-                "Label dan pesan pribadi tetap seperti yang ditulis. Tolong aku hanya menampilkan permintaan di sini.",
-              )}
+            <p lang="en">
+              {"Your labels and messages stay as written. Help me shows a request here only."}
             </p>
+            <button className="row" aria-pressed={!!cfg.smallSet} onClick={()=>{go(0);change({smallSet: !cfg.smallSet})}}>
+              {t("Four cards per page")} {cfg.smallSet && <Check/>}
+            </button>
+            <button className="row" aria-pressed={!!cfg.largePrint} onClick={()=>change({largePrint: !cfg.largePrint})}>
+              {t("Larger card labels")} {cfg.largePrint && <Check/>}
+            </button>
             <h3>{t("Colour palette")}</h3>
             {palettes.map(([name, ...colours], i) => (
               <button

@@ -14,7 +14,7 @@ export default function Layout({ children }) {
       <head><script src="/canonical.js" defer></script></head>
       <body>
         <noscript>
-          <a href="/basic.html">Basic board</a>
+          <p>Enable JavaScript to use the interactive board.</p>
         </noscript>
         {children}
       </body>

@@ -1,6 +1,6 @@
 # Pebble Says · Many ways to be heard
 
-**[Open Pebble](https://pebblesays.xyz/)** · [Handbook](https://pebblesays.xyz/handbook.html) · [Basic board](https://pebblesays.xyz/basic.html) · [Public beta and migration](docs/LAUNCH.md)
+**[Open Pebble](https://pebblesays.xyz/)** · [Handbook](https://pebblesays.xyz/handbook.html) · [Public beta and migration](docs/LAUNCH.md)
 
 **Your message. Your way.**
 
@@ -8,7 +8,7 @@
 
 Free AAC for people who need another way to communicate thoughts, feelings or needs, and for the caregivers who support them. Point, compose, type, draw, show or speak. No account, subscription, ads or paid communication features.
 
-**Public beta · Pebble 5.** Test on the intended device before relying on it. Keep a familiar backup communication method. Help me does not contact emergency services. This project makes no diagnostic or treatment claims.
+**Public beta · Pebble 6.** Test on the intended device before relying on it. Keep a familiar backup communication method. Help me does not contact emergency services. This project makes no diagnostic or treatment claims.
 
 ## Try one conversation
 
@@ -24,10 +24,10 @@ Use Node 24, npm and Python 3. From a clean checkout run:
     npm run build
     npm start
 
-Open the URL that serve prints. npm start retrieves serve via npx. For development run npm run dev. The installed offline experience requires the production build at a dedicated HTTPS origin or localhost. Deploy the contents of out at the origin root. The GitHub project subpath layout is unsupported. Do not open index.html via file://. For a standalone board without scripts open public/basic.html after building. Never use the source zip for personal board backup.
+Open the URL that serve prints. npm start retrieves serve via npx. For development run npm run dev. The installed offline experience requires the production build at a dedicated HTTPS origin or localhost. Deploy the contents of out at the origin root. The GitHub project subpath layout is unsupported. Do not open index.html via file://. Never use the source zip for personal board backup.
 
 ## Find your way
-- [Family guide • Panduan keluarga](docs/GUIDE.md)
+- [Family guide](docs/GUIDE.md)
 - [Decisions, system boundaries and traceability](docs/ENGINEERING.md)
 - [Product model, evidence and continuity](docs/PRODUCT.md)
 - [Risk review and release gates](docs/RELEASE.md)

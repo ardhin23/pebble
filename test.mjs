@@ -86,12 +86,12 @@ let legacy = check(
   },
   true,
 );
-assert.equal(localized({ ...legacy, lang: "id" })[0].label, "Ya");
+assert.equal(localized({ ...legacy, lang: "id" })[0].label, id[0].label);
 assert.equal(localized({ ...legacy, lang: "id" })[1].label, "Never");
 let config = check({
   ...legacy,
   lang: "id",
-  phrases: ["Aku butuh jeda", "Help please"],
+  phrases: ["I need a break", "Help please"],
 });
 assert.deepEqual(check(read(new sql.Database(save(db, config)))), config);
 assert.deepEqual(
@@ -112,15 +112,18 @@ for (const bad of [
 assert.throws(() => parseBackup('{"pebble":5}'));
 assert.deepEqual(parseBackup(JSON.stringify({pebble:4,board:{...config,plan:["Play","Snack"]}})),config);
 assert.deepEqual(parseBackup(JSON.stringify({pebble:5,board:config})),config);
-assert.throws(()=>parseBackup(JSON.stringify({pebble:6,board:config})));
+assert.throws(()=>parseBackup(JSON.stringify({pebble:7,board:config})));
 console.log("Migration, localized labels and backup validation passed");
 await import("./tests/redirect.mjs");
-import { draftAddress, inbox } from "./app/contact.mjs";
-const email = new URL(draftAddress("Feedback & more\nBcc: test", "A+B? 50%\n&cc=test 😀"));
-assert.equal(email.protocol, "mailto:");
-assert.equal(email.pathname, "ardhin23@gmail.com");
-assert.equal(email.pathname, inbox);
-assert.deepEqual([...email.searchParams], [
-  ["subject", "Feedback & more Bcc: test"], ["body", "A+B? 50%\r\n&cc=test 😀"]
-]);
-console.log("Contact recipient and draft encoding passed");
+import { parsePack, packText } from "./app/pack.mjs";
+assert.deepEqual(parsePack(packText(["Wait", "Wait","Stop"])),["Wait","Stop"]);
+for (const invalid of [[],[" "],["abc\u202e"],[null],["x".repeat(221)],Array(25).fill("A")])
+  assert.throws(()=>packText(invalid));
+assert.throws(()=>parsePack(JSON.stringify({format:"pebble-phrases-1",phrases:["a"],board:config})));
+assert.throws(()=>parsePack(JSON.stringify({pebble:6,board:config})));
+assert.deepEqual(parseBackup(JSON.stringify({pebble:6,board:config})),config);
+assert.throws(()=>check({...config,smallSet:"yes"}));
+assert.throws(()=>check({...config,largePrint:4}));
+const guide=fs.readFileSync("public/handbook.html","utf8");
+assert(!/lang="id"|panduan|keluarga|bahasa|pesanmu|indonesia|basic\.html|mailto:|\b(?:yang|papan|atau|dengan|untuk)\b/i.test(guide));
+console.log("Phrase exchange, layout preferences and handbook checks passed");
