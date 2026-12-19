@@ -10,7 +10,7 @@ AAC means using additional ways to communicate alongside speech or in its place.
 4. **Respond.** Confirm uncertain interpretations. If the person declines an optional activity, stop. If you cannot meet a request, explain why and offer a real alternative.
 5. **Review later.** Ask whether a card, drawing, word or gesture was useful. Revise together. Never deliberately provoke distress to test the board.
 
-## First steps in Indonesian
+## Langkah awal
 
 Saat suasana tenang, tentukan cara untuk mengatakan “ya”, “tidak”, dan “berhenti”. Coba pilih **Kebutuhan → Sehari-hari → Perlu waktu lagi** untuk memberi contoh. Tidak perlu meminta pengguna meniru. Kalau pilihan yang tersedia kurang cocok, coba **Kebutuhan → Pilihan → Yang lain**. Tunggu, terima penolakan, dan beri kesempatan untuk mengoreksi. Jika isyarat belum jelas, jangan membuat pilihan atas nama pengguna.
 
@@ -20,7 +20,7 @@ Saat suasana tenang, tentukan cara untuk mengatakan “ya”, “tidak”, dan �
 |---|---|---|
 |Language comprehension or DLD|Pair one familiar image with a short phrase. Ask what the picture means to the user.|An icon that seems obvious to an adult may mean something else.|
 |Autism or sensory overload|Offer a quieter space, familiar layout and preferred palette. Keep speech optional.|Hiding a tile may move other tiles. Practise after changes.|
-|Attention or working memory|Offer one question at a time. Use Now & next for an agreed transition.|A plan is a shared reference. Avoid turning it into a demand.|
+|Attention or working memory|Offer one question at a time. Use a familiar cue for an agreed transition.|Avoid turning it into a demand.|
 |Motor fatigue|Agree on a reliable selection signal. Use manual Partner mode first.|A timer advances choices. It cannot detect intent.|
 |Low literacy or vision|Try a personally recognisable symbol, larger browser zoom and spoken support if wanted.|Check contrast and pronunciation on the actual device.|
 |Busy classroom|Ask the learner directly. Allow a correction before interpreting an answer.|Avoid displaying private vocabulary on shared screens.|
@@ -32,6 +32,6 @@ Saat suasana tenang, tentukan cara untuk mengatakan “ya”, “tidak”, dan �
 
 ## A responsible public story
 
-For a Pebble Says post, use a staged board with invented words. Describe the gesture in the caption, subtitle speech and show the listener responding. Example in English: “I pointed to Stop. My partner stopped the game.” In Indonesian: “Aku menunjuk Berhenti. Temanku menghentikan permainan.” Label the scene as fictional. Never share backups, identifying screenshots or recordings of a real episode of distress.
+For a Pebble Says post, use a staged board with invented words. Describe the gesture in the caption, subtitle speech and show the listener responding. Example in English: “I pointed to Stop. My partner stopped the game.” Label the scene as fictional. Never share backups, identifying screenshots or recordings of a real episode of distress.
 
 Further reading includes [ASHA on AAC](https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/), the [Communication Bill of Rights](https://www.asha.org/njc/communication-bill-of-rights/) and [W3C cognitive accessibility guidance](https://www.w3.org/TR/coga-usable/).

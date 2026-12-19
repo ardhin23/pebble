@@ -2,13 +2,13 @@
 
 **[Open Pebble](https://pebblesays.xyz/)** · [Handbook](https://pebblesays.xyz/handbook.html) · [Basic board](https://pebblesays.xyz/basic.html) · [Public beta and migration](docs/LAUNCH.md)
 
-**Your message. Your way.** · *Pesanmu. Caramu.*
+**Your message. Your way.**
 
-[Project handbook](docs/README.md) · [English and Indonesian guide](docs/GUIDE.md) · [Why Pebble?](docs/STORY.md) · [Design history](docs/HISTORY.md) · [Support](docs/SUPPORT.md)
+[Project handbook](docs/README.md) · [Family guide](docs/GUIDE.md) · [Why Pebble?](docs/STORY.md) · [Design history](docs/HISTORY.md) · [Support](docs/SUPPORT.md)
 
-Free AAC for people who need another way to communicate thoughts, feelings or needs, and for the caregivers who support them. Point, compose, type, draw, show or speak. No account, subscription, ads or paid communication features. English and Bahasa Indonesia.
+Free AAC for people who need another way to communicate thoughts, feelings or needs, and for the caregivers who support them. Point, compose, type, draw, show or speak. No account, subscription, ads or paid communication features.
 
-**Public beta · Pebble 4.** Test on the intended device before relying on it. Keep a familiar backup communication method. Help me does not contact emergency services. This project makes no diagnostic or treatment claims.
+**Public beta · Pebble 5.** Test on the intended device before relying on it. Keep a familiar backup communication method. Help me does not contact emergency services. This project makes no diagnostic or treatment claims.
 
 ## Try one conversation
 
@@ -19,6 +19,7 @@ Use Node 24, npm and Python 3. From a clean checkout run:
 
     npm ci
     npm test
+    node prepare.mjs
     python3 source.py
     npm run build
     npm start

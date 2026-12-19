@@ -1,11 +1,11 @@
-# Release decision • Pebble 4 public beta
+# Release decision • Pebble 5 public beta
 The owner has authorised public access for evaluation. The full validation programme remains open. The public source repository is available for review. Do not infer public readiness, WCAG conformance or clinical efficacy. A previous audit does not cover this version.
 
-## Evidence register
-- Verified on the supplied build: Next static export, unit suite including 108 edits and bilingual IDs, SQLite round-trip, legacy settings fixture, invalid configuration rejection and count field limits. See verification log in release kit.
-- Chromium preview: saved and displayed a phrase, stepped and ended Partner mode with the previous message intact, switched language, reloaded into Indonesian, opened the 108-card manager and credits, observed installed cache status, enabled local counting, recorded one selection and disabled it.
-- [GitHub Actions run 1](https://github.com/ardhin23/pebble/actions/runs/50499859728) passed on [the first handbook commit](https://github.com/ardhin23/pebble/commit/720589b6a9dc303dc18594d6a6764d8b7aba1367). The clean build and Chromium suite covered 320 and 1280 pixel widths, local opt-in totals, retained phrases, an unanswered turn, Indonesian settings, offline reload, the basic board and selected automated accessibility checks.
-- Pending: manual assistive technology, security and rights review, real-device cold starts and participant evidence. A service worker status is not a proof of uninterrupted service.
+## Release checks
+
+Run the production export and browser tests at narrow and wide widths. Confirm that contact opens an addressed draft without attaching board content, that a dismissed draft is cleared, and that storage failure leaves communication available. Check older backups, language selection, offline reload and both forms of each fallback URL. Review [CI evidence](https://github.com/ardhin23/pebble/actions) for the exact revision.
+
+Manual assistive technology testing, independent security review and participant trials remain open.
 
 ## Release gates
 |Gate and accountable role|Required evidence before broad release|
@@ -34,6 +34,6 @@ Proposed initial performance budgets on agreed reference hardware: interactive w
 |Operator disappears|Maintenance stops|Git bundle, licence, source archive, two maintainers and handover drill.|
 
 ## Operations
-Test on a separate origin first. Preserve working state with an export. Promote a reviewed tag after gates. Verify the live root, cache status, offline relaunch, speech fallback, language, manager, counter withdrawal and custom phrase. Revert a bad build to the last verified version, close all old tabs and check the active worker after a fresh navigation. Keep v4 data intact. v3 ignores v4 edits and cannot import v4 backups. A maintainer must test rollback before public release.
+Test on a separate origin first. Preserve working state with an export. Promote a reviewed tag after gates. Verify the live root, cache status, offline relaunch, speech fallback, language, manager, contact draft isolation and custom phrase. Revert a bad build to the last verified version, close all old tabs and check the active worker after a fresh navigation. Keep a v4 export before upgrading. Version 4 cannot read v5 exports. A maintainer must test rollback before public release.
 
 Report incidents without child data. Stop rollout for severe failures, provide basic board access, notify affected users through the project page, correct and retest. Keep a dated decision log. If retired, announce migration and archive source, licences, guide and backup converter before losing domain control.

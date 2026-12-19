@@ -27,6 +27,7 @@ try {
         ),
       );
     };
+    await page.addInitScript(()=>localStorage.setItem("pebbleTotals",'{"cards":9}'));
     await page.goto("http://127.0.0.1:8080/");
     await page.getByText("Offline copy installed").waitFor();
     await audit();
@@ -38,22 +39,36 @@ try {
     await click("Next");
     await click("End without choosing");
     await page.getByText("Please wait", { exact: true }).waitFor();
-    await click("Privacy & usage");
-    const opt = page.getByRole("checkbox");
-    assert(!(await opt.isChecked()));
-    await opt.check();
+    await click("Privacy");
+    assert.equal(await page.getByRole("dialog").getByRole("checkbox").count(),0);
     await click("Close");
     await click("Yes");
-    const state = () =>
-      page.evaluate(() => localStorage.getItem("pebbleTotals"));
-    assert.equal(JSON.parse(await state()).cards, 1);
-    await click("Privacy & usage");
-    await opt.uncheck();
-    assert.equal(await state(), null);
+    assert.equal(await page.evaluate(()=>localStorage.getItem("pebbleTotals")),null);
+    assert.equal(await page.getByRole("button",{name:"Now & next"}).count(),0);
+    await click("Contact");
+    const draft = page.getByRole("button",{name:"Open email draft"});
+    assert(await draft.isDisabled());
+    await page.getByLabel("Message (required)").fill("A & B? + %");
+    assert(await draft.isEnabled());
+    await audit();
+    await context.grantPermissions(["clipboard-read","clipboard-write"]);
+    await click("Copy contact details and message");
+    await page.getByText("Copied. Paste into your email app.").waitFor();
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),
+      "ardhin23@gmail.com\n\nPebble feedback\n\nA & B? + %");
+    await page.keyboard.press("Escape");
+    await click("Contact");
+    assert.equal(await page.getByLabel("Message (required)").inputValue(),"");
     await click("Close");
     await click("Settings");
     await page.getByRole("combobox").selectOption("id");
     await click("Tutup");
+    await page.evaluate(()=>{
+      const db=localStorage.getItem("pebble5");
+      if(!db) throw Error("Missing board");
+      localStorage.setItem("pebble4",db);
+      localStorage.removeItem("pebble5");
+    });
     await context.setOffline(true);
     await page.reload();
     await page.getByRole("button", { name: "Pengaturan" }).waitFor();
@@ -65,8 +80,14 @@ try {
     await audit();
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
+    await page.addInitScript(()=>localStorage.setItem("pebbleTotals",'{"cards":9}'));
     await page.goto("http://127.0.0.1:8080/basic.html");
     assert.equal(await page.locator("main div").count(), 108);
+    await page.locator("#id").check();
+    assert(await page.getByText("Tunjuk pesan",{exact:true}).isVisible());
+    assert(!(await page.getByText("Point to a message",{exact:true}).isVisible()));
+    await page.goto("http://127.0.0.1:8080/handbook");
+    assert.equal(await page.locator("article").count(),16);
     assert.deepEqual(errors, []);
     await context.close();
   }

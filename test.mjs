@@ -64,7 +64,7 @@ console.log(
   "108 edits, visibility changes, moves and validation checks passed",
 );
 
-import { localized, edited, check, parseBackup, counts } from "./app/board.mjs";
+import { localized, edited, check, parseBackup } from "./app/board.mjs";
 const en = localized({ lang: "en" }),
   id = localized({ lang: "id" });
 assert.equal(id.length, 108);
@@ -101,7 +101,6 @@ assert.deepEqual(
 for (const bad of [
   { palette: -1 },
   { lang: "xx" },
-  { plan: ["", ""] },
   { phrases: ["a", "a"] },
   { phrases: ["a".repeat(221)] },
   { edits: { reply0: { ...en[0], icon: "__proto__" } } },
@@ -111,9 +110,17 @@ for (const bad of [
 ])
   assert.throws(() => check({ ...config, ...bad }));
 assert.throws(() => parseBackup('{"pebble":5}'));
-assert.deepEqual(
-  counts({ cards: 2, draw: -1, type: "words", message: "test" }),
-  { cards: 2, draw: 0, type: 0, voice: 0, partner: 0 },
-);
-console.log("EN/ID, migration, backup validation and minimal counts passed");
+assert.deepEqual(parseBackup(JSON.stringify({pebble:4,board:{...config,plan:["Play","Snack"]}})),config);
+assert.deepEqual(parseBackup(JSON.stringify({pebble:5,board:config})),config);
+assert.throws(()=>parseBackup(JSON.stringify({pebble:6,board:config})));
+console.log("Migration, localized labels and backup validation passed");
 await import("./tests/redirect.mjs");
+import { draftAddress, inbox } from "./app/contact.mjs";
+const email = new URL(draftAddress("Feedback & more\nBcc: test", "A+B? 50%\n&cc=test 😀"));
+assert.equal(email.protocol, "mailto:");
+assert.equal(email.pathname, "ardhin23@gmail.com");
+assert.equal(email.pathname, inbox);
+assert.deepEqual([...email.searchParams], [
+  ["subject", "Feedback & more Bcc: test"], ["body", "A+B? 50%\r\n&cc=test 😀"]
+]);
+console.log("Contact recipient and draft encoding passed");

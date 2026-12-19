@@ -6,11 +6,11 @@ This beta is free to use without an account. Check access and speech on your own
 
 ## Moving a board you already use
 
-Site storage is separate for each browser and address. Your personalised board does not move automatically. On the old address, open the root with **?local=1** appended immediately after the slash. This bypasses forwarding for that visit. Use Board backup → Download backup. Store this readable file privately. At pebblesays.xyz, first back up any existing destination board, then preview the file, replace the board and check a few familiar cards. Local totals, drawings and the current message do not transfer.
+Site storage is separate for each browser and address. Your personalised board does not move automatically. On the old address, open the root with **?local=1** appended immediately after the slash. This bypasses forwarding for that visit. Use Board backup → Download backup. Store this readable file privately. At pebblesays.xyz, first back up any existing destination board, then preview the file, replace the board and check a few familiar cards. Drawings and the current message do not transfer.
 
 ## Memindahkan papan
 
-Papan tersimpan di masing-masing alamat dan peramban. Buka alamat lama dengan menambahkan **?local=1** setelah garis miring terakhir di halaman utama. Pilih Cadangan papan lalu Unduh cadangan. Simpan berkas secara pribadi. Di pebblesays.xyz, cadangkan dulu papan tujuan, periksa berkas lama, pilih Ganti papan, lalu periksa kartu yang biasa digunakan. Statistik, gambar dan pesan saat ini tidak ikut pindah.
+Papan tersimpan di masing-masing alamat dan peramban. Buka alamat lama dengan menambahkan **?local=1** setelah garis miring terakhir di halaman utama. Pilih Cadangan papan lalu Unduh cadangan. Simpan berkas secara pribadi. Di pebblesays.xyz, cadangkan dulu papan tujuan, periksa berkas lama, pilih Ganti papan, lalu periksa kartu yang biasa digunakan. Gambar dan pesan saat ini tidak ikut pindah.
 
 ## Availability during the move
 

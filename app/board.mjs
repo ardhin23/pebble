@@ -1,7 +1,6 @@
 import { original, sections } from "./catalog.mjs";
 import { palettes } from "./data.mjs";
 import icons from "./pictures.json" with { type: "json" };
-export const activities = ["Play", "Snack", "Rest", "Water", "Toilet", "Food"];
 const bahasa = `Ya|Tidak|Belum yakin|Berhenti
 Aku senang|Aku sedih|Aku marah|Aku takut|Aku khawatir|Aku lelah|Aku tenang|Terlalu banyak
 Bersemangat|Merasa disayang|Bangga|Ingin bercanda|Gembira|Bersyukur|Merasa aman|Lega
@@ -41,10 +40,7 @@ export function check(cfg, legacy = false) {
   require(
     obj(cfg) &&
       Number.isInteger(cfg.palette) &&
-      palettes[cfg.palette] &&
-      Array.isArray(cfg.plan) &&
-      cfg.plan.length === 2 &&
-      cfg.plan.every((x) => activities.includes(x)),
+      palettes[cfg.palette],
   );
   const { lang = "en", phrases = [], edits = {} } = cfg;
   require(
@@ -74,7 +70,7 @@ export function check(cfg, legacy = false) {
     }
     clean[id] = e;
   }
-  return { lang, phrases, edits: clean, plan: cfg.plan, palette: cfg.palette };
+  return { lang, phrases, edits: clean, palette: cfg.palette };
 }
 export function edited(cfg, card) {
   const { id, label, icon, tab, group, hidden } = card;
@@ -85,15 +81,6 @@ export function edited(cfg, card) {
 }
 export function parseBackup(text) {
   const file = JSON.parse(text);
-  if (file?.pebble !== 4) throw Error("Unsupported version");
+  if (![4, 5].includes(file?.pebble)) throw Error("Unsupported version");
   return check(file.board);
-}
-export const fields = ["cards", "type", "voice", "partner", "draw"];
-export function counts(data) {
-  return Object.fromEntries(
-    fields.map((k) => [
-      k,
-      Number.isSafeInteger(data?.[k]) && data[k] >= 0 ? data[k] : 0,
-    ]),
-  );
 }

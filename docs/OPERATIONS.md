@@ -11,6 +11,7 @@ Use Node 24 with npm and Python 3. From the repository root run the following co
 ```sh
 npm ci
 npm test
+node prepare.mjs
 python3 source.py
 npm run build
 python3 -m http.server 8080 --bind 127.0.0.1 --directory out
@@ -26,6 +27,7 @@ Open http://127.0.0.1:8080/ in your browser. For everyday changes, npm run dev s
 |Default vocabulary|app/data.mjs, app/catalog.mjs, app/board.mjs|Keep IDs and language mappings aligned. Reordering can change stored meanings.|
 |Localised interface|app/id.mjs and bilingual text in components|Both languages, narrow screens, correct speech locale|
 |Caregiver edits|app/manager.js, app/board.mjs|Hide, restore, move and undo in both languages|
+|Contact|app/contact.mjs, inbox constant|Address, subject, copy fallback and cancellation. Never attach board data.|
 |Drawing|app/draw.js, app/fill.mjs|Pointer and position controls, undo, colour fill boundaries|
 |Offline files|prepare.mjs, offline.mjs|Fresh installation, existing worker update and offline reopening|
 |Documentation|docs, project policies, public/handbook.html|Regenerate using Python 3 and Pandoc with python3 handbook.py before packaging.|

@@ -8,7 +8,6 @@ import {
   X,
   Check,
   PanelsTopLeft,
-  CalendarDays,
   HandHeart,
   Smile,
   Users,
@@ -25,7 +24,7 @@ import { visible } from "./catalog.mjs";
 import Draw from "./draw";
 import pics from "./pictures.json";
 import { Art } from "./art";
-import { localized, edited, activities, check, counts } from "./board.mjs";
+import { localized, edited, check } from "./board.mjs";
 import Panels from "./panels";
 import { translator } from "./id.mjs";
 export default function Home() {
@@ -47,12 +46,10 @@ export default function Home() {
     managerButton = useRef();
   const lang = cfg.lang || "en",
     t = translator(lang);
-  const [metrics, setMetrics] = useState(null),
-    [speed, setSpeed] = useState(0),
+  const [speed, setSpeed] = useState(0),
     [online, net] = useState(true),
     [ready, cache] = useState(false);
   const allowed = useRef(false),
-    metricsRef = useRef(null),
     previous = useRef(null),
     voiceRef = useRef(null);
   const all = localized(cfg),
@@ -63,48 +60,12 @@ export default function Home() {
       ...items,
       ...(cfg.phrases || []).map((label) => ({ label })),
     ],
-    plan = cfg.plan,
     paint = palettes[cfg.palette];
   const display = useRef();
   useEffect(() => {
     if (display.current)
       display.current.scrollTop = display.current.scrollHeight;
   }, [msg, drawing]);
-  function consent(enabled) {
-    const next = enabled ? counts({}) : null;
-    metricsRef.current = next;
-    setMetrics(next);
-    try {
-      if (enabled) localStorage.setItem("pebbleTotals", JSON.stringify(next));
-      else localStorage.removeItem("pebbleTotals");
-    } catch {
-      F(
-        t(
-          "Storage unavailable. Check site data.",
-          "Penyimpanan tidak tersedia. Periksa data situs.",
-        ),
-      );
-    }
-  }
-  function track(field) {
-    if (!metricsRef.current) return;
-    try {
-      const raw = localStorage.getItem("pebbleTotals");
-      if (!raw) {
-        setMetrics(null);
-        metricsRef.current = null;
-        return;
-      }
-      const next = counts(JSON.parse(raw));
-      next[field]++;
-      localStorage.setItem("pebbleTotals", JSON.stringify(next));
-      setMetrics(next);
-      metricsRef.current = next;
-    } catch {
-      setMetrics(null);
-      metricsRef.current = null;
-    }
-  }
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
@@ -118,19 +79,10 @@ export default function Home() {
   useEffect(() => {
     const updateNet = () => net(navigator.onLine);
     updateNet();
-    const sync = () => {
-      try {
-        const raw = localStorage.getItem("pebbleTotals");
-        metricsRef.current = raw ? counts(JSON.parse(raw)) : null;
-        setMetrics(metricsRef.current);
-      } catch {}
-    };
-    sync();
-    window.addEventListener("storage", sync);
+    try { localStorage.removeItem("pebbleTotals"); } catch {}
     window.addEventListener("online", updateNet);
     window.addEventListener("offline", updateNet);
     return () => {
-      window.removeEventListener("storage", sync);
       window.removeEventListener("online", updateNet);
       window.removeEventListener("offline", updateNet);
     };
@@ -140,14 +92,14 @@ export default function Home() {
     started.current = true;
     C(next);
     try {
-      if (!db.current || previous.current !== localStorage.getItem("pebble4"))
+      if (!db.current || previous.current !== localStorage.getItem("pebble5"))
         throw Error();
       const bytes = save(db.current, check(next));
       let text = "";
       for (let offset = 0; offset < bytes.length; offset += 8192)
         text += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
       const value = btoa(text);
-      localStorage.setItem("pebble4", value);
+      localStorage.setItem("pebble5", value);
       previous.current = value;
       F(translate("Saved on this browser", "Disimpan di peramban ini"));
     } catch {
@@ -171,15 +123,16 @@ export default function Home() {
           locateFile: () => "/sql-wasm-browser.wasm",
         });
         if (!active) return;
-        previous.current = localStorage.getItem("pebble4");
+        previous.current = localStorage.getItem("pebble5");
+        const prior = previous.current || localStorage.getItem("pebble4");
         const raw =
-          previous.current ||
+          prior ||
           localStorage.getItem("pebble3") ||
           localStorage.getItem("pebble2");
         db.current = new SQL.Database(
           raw ? Uint8Array.from(atob(raw), (x) => x.charCodeAt(0)) : undefined,
         );
-        let saved = check(read(db.current), !previous.current);
+        let saved = check(read(db.current), !prior);
         if (started.current)
           F("Session started before loading. Save settings again.");
         else {
@@ -222,7 +175,6 @@ export default function Home() {
     P([]);
   }
   function choose(x) {
-    track("cards");
     if (combine && !replies.some((c) => c.label === x) && !modal) {
       let a = [...parts, x];
       P(a);
@@ -239,7 +191,6 @@ export default function Home() {
       open("Voice privacy");
       return;
     }
-    track("voice");
     silence();
     try {
       let u = new SpeechSynthesisUtterance(msg);
@@ -267,7 +218,6 @@ export default function Home() {
   }
   function open(x) {
     if (x === "Partner mode") {
-      track("partner");
       setSpeed(0);
     }
     silence();
@@ -292,7 +242,6 @@ export default function Home() {
           className="drawButton"
           onClick={() => {
             silence();
-            if (!drawing) track("draw");
             Z(!drawing);
           }}
         >
@@ -307,11 +256,6 @@ export default function Home() {
               {t("Draw")}
             </>
           )}
-        </button>
-        <button onClick={() => open("Now & next")}>
-          <CalendarDays />
-          <span>{t("Now & next")}</span>
-          <i>{t("Plan")}</i>
         </button>
         <button aria-label={t("Settings")} onClick={() => open("Settings")}>
           <Settings />
@@ -464,12 +408,12 @@ export default function Home() {
         </footer>
       </div>
       <div className="utility">
-        <a href="https://pebblesays.xyz/" target="_blank" rel="noopener noreferrer">pebblesays.xyz</a>
+        <button onClick={() => open("Contact")}>{t("Contact")}</button>
         <button onClick={() => open("Board backup")}>
           {t("Board backup")}
         </button>
-        <button onClick={() => open("Privacy & usage")}>
-          {t("Privacy & usage")}
+        <button onClick={() => open("Privacy")}>
+          {t("Privacy")}
         </button>
         <button onClick={() => open("Credits")}>{t("Credits")}</button>
         <a href="/handbook.html" target="_blank" rel="noopener noreferrer">{t("Handbook","Panduan")}</a>
@@ -512,8 +456,6 @@ export default function Home() {
           cfg={cfg}
           change={change}
           status={status}
-          metrics={metrics}
-          consent={consent}
           close={() => D("")}
           voice={() => {
             allowed.current = true;
@@ -521,7 +463,6 @@ export default function Home() {
             say();
           }}
           show={(text) => {
-            track("type");
             show(text);
             B(false);
             D("");
@@ -573,41 +514,6 @@ export default function Home() {
             <button className="row" onClick={() => D("")}>
               {t("End without choosing")}
             </button>
-          </>
-        )}
-        {modal === "Now & next" && (
-          <>
-            <div className="pair">
-              {plan.map((a, i) => (
-                <label key={i}>
-                  {t(i ? "Next" : "Now")}
-                  <Art name={t(a)} />
-                  <select
-                    value={t(a)}
-                    onChange={(e) =>
-                      change({
-                        plan: plan.map((v, j) =>
-                          j === i ? e.target.value : v,
-                        ),
-                      })
-                    }
-                  >
-                    {activities.map((x) => (
-                      <option key={x} value={x}>
-                        {t(x)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ))}
-            </div>
-            <p>
-              {t(
-                "Show what’s happening and what comes next. Change either picture together.",
-                "Tunjukkan kegiatan sekarang dan berikutnya. Pilih gambar bersama.",
-              )}
-            </p>
-            <small role="status">{status}</small>
           </>
         )}
         {modal === "Settings" && (

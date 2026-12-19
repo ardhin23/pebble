@@ -8,7 +8,7 @@ Pebble enables caregivers to provide free AAC support to anyone who needs anothe
 4. Caregivers can change every card. Preserve meaningful ways to decline, ask for help, pause or correct a guess. Full caregiver editing does not establish authorship of a response.
 5. Design toward continuity of all functions. Establish fallback ways to communicate when a feature or device fails. Target WCAG 2.2 AA. See RELEASE for evidence thresholds.
 6. AI can draft and challenge designs. Independent AAC users, communication partners, speech-language professionals and access specialists must validate them. Technical tests alone cannot demonstrate benefit.
-7. GPLv3 with attribution, no paywalls. Consent-based local totals only. Prepare a second maintainer and reproducible source releases. No commercial operation, sale of data, advertising or behavioural surveillance.
+7. GPLv3 with attribution, no paywalls. Prepare a second maintainer and reproducible source releases. No commercial operation, sale of data, advertising or behavioural surveillance.
 
 ## Business Model Canvas
 |Building block|Operating decision and open question|

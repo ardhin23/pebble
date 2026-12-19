@@ -14,11 +14,15 @@ Quick Picks and More Words were retired. The board centred on Feelings and Needs
 
 ## Version 3 • Control over the board
 
-The caregiver could show or hide cards, change labels, select icons and reorganise categories. Stable identifiers let a label change without replacing the card's underlying identity. The archive preserves a v3 family manual. Follow the v4 guide for the current Partner mode behaviour.
+The caregiver could show or hide cards, change labels, select icons and reorganise categories. Stable identifiers let a label change without replacing the card's underlying identity. The archive preserves a v3 family manual. Follow the v5 guide for the current Partner mode behaviour.
 
 ## Version 4 • Continuity and consent
 
-The release candidate added English and Indonesian vocabulary, custom messages, saved phrases, optional counts, voice consent, timed scanning, backup and restore, a basic fallback board and keyboard positioning for shapes and fill. Ending an assisted turn without a choice now preserves the earlier message. Do not treat it as a fresh selection.
+The release candidate added custom messages, saved phrases, voice consent, timed scanning, backup and restore, a basic fallback board and keyboard positioning for shapes and fill. Ending an assisted turn without a choice now preserves the earlier message. Do not treat it as a fresh selection.
+
+## Version 5 • A simpler board
+
+The board focuses on feelings, needs, free expression and assisted choice. Settings retains language selection. Contact opens a separate email draft. Older board backups remain readable.
 
 ## What stays open
 

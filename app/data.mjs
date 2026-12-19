@@ -100,7 +100,7 @@ export const palettes = [
     "#ffffff",
   ],
 ];
-export const defaults = { palette: 0, plan: ["Play", "Snack"] };
+export const defaults = { palette: 0 };
 export const schema =
   "CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY CHECK(id=1), config TEXT NOT NULL)";
 export function save(db, config) {

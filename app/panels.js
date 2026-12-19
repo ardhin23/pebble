@@ -1,5 +1,6 @@
+import { inbox, draftAddress } from "./contact.mjs";
 import { useState } from "react";
-import { check, parseBackup, fields } from "./board.mjs";
+import { check, parseBackup } from "./board.mjs";
 import { Trash2, Bookmark, Download } from "lucide-react";
 import { defaults } from "./data.mjs";
 function download(file, obj) {
@@ -20,8 +21,6 @@ export default function Panels({
   status,
   show,
   close,
-  metrics,
-  consent,
   msg,
   voice,
 }) {
@@ -31,13 +30,7 @@ export default function Panels({
     [remove, del] = useState(-1);
   const phrases = cfg.phrases || [],
     text = draft.replace(/[\u0000-\u001f\u202a-\u202e]+/g, " ").trim();
-  const countNames = [
-    t("Card choices", "Pilihan kartu"),
-    t("Typed or saved messages", "Pesan tertulis atau tersimpan"),
-    t("Speech requests", "Permintaan suara"),
-    t("Partner sessions", "Sesi pendamping"),
-    t("Drawing sessions", "Sesi menggambar"),
-  ];
+  if (modal === "Contact") return <Contact t={t} />;
   if (modal === "My message")
     return (
       <div className="panel">
@@ -119,7 +112,7 @@ export default function Panels({
         <button onClick={close}>{t("Cancel")}</button>
       </div>
     );
-  if (modal === "Privacy & usage")
+  if (modal === "Privacy")
     return (
       <div className="panel">
         <h3>{t("Before you use Pebble", "Sebelum memakai Pebble")}</h3>
@@ -131,61 +124,23 @@ export default function Panels({
         </p>
         <p>
           {t(
-            "No account or ads. This browser stores the shared board, plan, language and saved phrases without encryption. Anyone using it can see them. Clearing site data removes them. Backups contain them too.",
-            "Tanpa akun atau iklan. Peramban menyimpan papan bersama, rencana, bahasa dan frasa tanpa enkripsi. Pengguna lain bisa melihatnya. Menghapus data situs akan menghapusnya. Cadangan juga memuatnya.",
+            "No account or ads. This browser stores the shared board, language and saved phrases without encryption. Anyone using it can see them. Clearing site data removes them. Backups contain them too.",
+            "Tanpa akun atau iklan. Peramban menyimpan papan bersama, bahasa dan frasa tanpa enkripsi. Pengguna lain bisa melihatnya. Menghapus data situs akan menghapusnya. Cadangan juga memuatnya.",
           )}
         </p>
         <p>
           {t(
-            "Drafts and drawings last only in memory. The host can log page requests including IP addresses. Speech may use an online service. Your keyboard may process typed text.",
-            "Draf dan gambar hanya ada di memori. Penyedia situs bisa mencatat permintaan halaman dan alamat IP. Suara bisa memakai layanan daring. Papan ketik bisa memproses teks.",
+            "Drafts and drawings last only in memory. Contact opens your email app with the form text. You decide whether to send it. The host can log page requests including IP addresses. Speech may use an online service. Your keyboard may process typed text.",
+            "Draf dan gambar hanya ada di memori. Kontak membuka draf di aplikasi email. Anda menentukan apakah akan mengirimnya. Penyedia situs bisa mencatat permintaan halaman dan alamat IP. Suara bisa memakai layanan daring. Papan ketik bisa memproses teks.",
           )}
         </p>
-        <h3>{t("Usage report")}</h3>
-        <p>
-          {t(
-            "Optional totals on this browser only. No words, card identities, people or timestamps. Nothing is uploaded by this counter. Switching it off erases these totals. Share a report only if you choose.",
-            "Jumlah opsional hanya di peramban ini. Tanpa isi pesan, identitas kartu, orang atau waktu. Penghitung ini tidak mengunggah data. Matikan untuk menghapus jumlah. Bagikan laporan hanya jika ingin.",
-          )}
-        </p>
-        <label className="tick">
-          <input
-            type="checkbox"
-            checked={!!metrics}
-            onChange={(e) => consent(e.target.checked)}
-          />
-          {t(
-            "Count usage on this browser",
-            "Hitung penggunaan di peramban ini",
-          )}
-        </label>
-        {metrics && (
-          <>
-            <dl>
-              {fields.map((k, i) => (
-                <div key={k} className="stat">
-                  <dt>{countNames[i]}</dt>
-                  <dd>{metrics[k]}</dd>
-                </div>
-              ))}
-            </dl>
-            <button
-              onClick={() =>
-                download("pebble-usage.json", { version: 4, totals: metrics })
-              }
-            >
-              <Download />
-              {t("Download totals", "Unduh jumlah")}
-            </button>
-          </>
-        )}
         <small role="status">{status}</small>
       </div>
     );
   if (modal === "Credits")
     return (
       <div className="panel">
-        <h3>Pebble 4 · {t("Free forever", "Selamanya gratis")}</h3>
+        <h3>Pebble 5 · {t("Free forever", "Selamanya gratis")}</h3>
         <p>
           {t(
             "Created by Muhammad Ardhin, PMP, CTT+, CPACC, together with ChatGPT by OpenAI. Muhammad is a consultant and educator focused on accessibility and a parent of three children with special needs.",
@@ -204,7 +159,6 @@ export default function Panels({
             "Sumber terbuka dengan GPLv3. Pertahankan kredit pencipta asli dan pemberitahuan lisensi saat mendistribusikan ulang. Sertakan kode sumber dengan ketentuan yang sama. Aset pihak ketiga memiliki lisensi tersendiri.",
           )}
         </p>
-        <a href="https://pebblesays.xyz/" target="_blank" rel="noopener noreferrer">Pebble Says · pebblesays.xyz</a>
         <a href="https://github.com/ardhin23/pebble" target="_blank" rel="noopener noreferrer">GitHub · ardhin23/pebble</a>
         <a href="/pebble-source.zip" download>
           {t("Download source code", "Unduh kode sumber")}
@@ -222,21 +176,21 @@ export default function Panels({
       <div className="panel">
         <p>
           {t(
-            "Save a private copy before changing browser, device or domain. Copy includes saved phrases and card edits. It excludes usage, drawings and current messages.",
-            "Simpan salinan pribadi sebelum berganti peramban, perangkat atau domain. Salinan berisi frasa tersimpan dan perubahan kartu, tanpa statistik, gambar dan pesan saat ini.",
+            "Save a private copy before changing browser, device or domain. Copy includes saved phrases and card edits. It excludes drawings and current messages.",
+            "Simpan salinan pribadi sebelum berganti peramban, perangkat atau domain. Salinan berisi frasa tersimpan dan perubahan kartu, tanpa gambar dan pesan saat ini.",
           )}
         </p>
         <button
           className="primary"
           onClick={() =>
-            download("pebble-board.json", { pebble: 4, board: check(cfg) })
+            download("pebble-board.json", { pebble: 5, board: check(cfg) })
           }
         >
           <Download />
           {t("Download backup")}
         </button>
         <label>
-          {t("Preview a Pebble 4 backup", "Pratinjau cadangan Pebble 4")}
+          {t("Preview a Pebble 4 or 5 backup", "Pratinjau cadangan Pebble 4 atau 5")}
           <input
             type="file"
             accept="application/json,.json"
@@ -290,4 +244,46 @@ export default function Panels({
       </div>
     );
   return null;
+}
+
+function Contact({ t }) {
+  const [subject, setSubject] = useState("");
+  const [body, setBody] = useState("");
+  const [status, setStatus] = useState("");
+  const title = subject.trim() || t("Pebble feedback", "Masukan Pebble");
+  const message = body.trim();
+  const address = draftAddress(title, message);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText([inbox, title, message].join("\n\n"));
+      setStatus(t("Copied. Paste into your email app.", "Disalin. Tempel di aplikasi email."));
+    } catch {
+      setStatus(t("Select and copy the address and text manually.", "Pilih dan salin alamat dan teks secara manual."));
+    }
+  }
+  return (
+    <form className="panel contact" autoComplete="off" onSubmit={e => {
+      e.preventDefault();
+      if (!message) return;
+      if (address.length > 1900) {
+        setStatus(t("This draft is long. Copy it into your email app instead.", "Draf panjang. Salin ke aplikasi email."));
+        return;
+      }
+      setStatus(t("Send from your email app. If it did not open, use the copy button.", "Kirim dari aplikasi email. Jika tidak terbuka, salin rincian di bawah."));
+      window.location.href = address;
+    }}>
+      <p>{t("Share feedback or report an accessibility issue. Leave out names, medical details and private messages.", "Kirim masukan atau laporkan masalah aksesibilitas. Hindari nama, informasi medis dan pesan pribadi.")}</p>
+      <p>{t("To", "Kepada")} <strong>{inbox}</strong></p>
+      <label>{t("Subject (optional)", "Subjek (opsional)")}
+        <input maxLength={80} value={subject} onChange={e=>{setSubject(e.target.value);setStatus("")}} />
+      </label>
+      <label>{t("Message (required)", "Pesan (wajib)")}
+        <textarea required dir="auto" rows={5} maxLength={800} value={body} onChange={e=>{setBody(e.target.value);setStatus("")}} />
+      </label>
+      <small>{body.length}/800 · {t("Review and send in your email app. No board content is attached.", "Hanya isian ini yang diteruskan ke aplikasi email. Periksa dan kirim di sana.")}</small>
+      <button type="submit" className="primary" disabled={!message}>{t("Open email draft", "Buka draf email")}</button>
+      <button type="button" disabled={!message} onClick={copy}>{t("Copy contact details and message", "Salin alamat dan pesan")}</button>
+      <small role="status">{status}</small>
+    </form>
+  );
 }

@@ -20,8 +20,6 @@ Water|Air minum
 Food|Makanan
 Board|Papan
 Draw|Gambar
-Now & next|Sekarang & nanti
-Plan|Rencana
 Settings|Pengaturan
 Choose a card|Pilih kartu
 Clear message|Hapus pesan
@@ -33,7 +31,6 @@ Joining cards|Sedang merangkai
 Join cards|Rangkai kartu
 Manage cards|Kelola kartu
 Next|Berikutnya
-Now|Sekarang
 Select|Pilih
 End without choosing|Akhiri tanpa memilih
 Close|Tutup
@@ -110,7 +107,8 @@ Save phrase|Simpan frasa
 Saved phrases|Frasa tersimpan
 Show message|Tampilkan pesan
 Remove|Hapus
-Privacy & usage|Privasi & penggunaan
+Privacy|Privasi
+Contact|Kontak
 Credits|Kredit
 Board backup|Cadangan papan
 Help|Bantuan
@@ -129,7 +127,6 @@ Keep board|Pertahankan papan
 Colour|Warna
 Backup|Cadangan
 Board language|Bahasa papan
-Usage report|Laporan penggunaan
 Open message|Buka pesan
 Language|Bahasa`;
 const dictionary = Object.fromEntries(
