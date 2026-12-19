@@ -1,4 +1,6 @@
-# Pebble handbook
+# Pebble Says handbook
+
+[Communication board](https://pebblesays.xyz/) · [Web handbook](https://pebblesays.xyz/handbook.html) · [Domain move and release notes](LAUNCH.md)
 
 **Your message. Your way.** · *Pesanmu. Caramu.*
 
@@ -9,7 +11,7 @@ Pebble is a free augmentative and alternative communication (AAC) board. The per
 - [Family guide in English and Indonesian](GUIDE.md) • Start, personalise, speak, draw, scan, save and restore.
 - [Communication in practice](PRACTICE.md) • Model a choice, support an unanswered turn and repair a misunderstanding.
 - [Troubleshooting and recovery](SUPPORT.md) • Recover vocabulary, handle missing sound or change devices.
-- [Bilingual basic board](../public/basic.html) • Download the HTML file and open it locally for a script-free fallback.
+- [Bilingual basic board](../public/basic.html) • Download the HTML file and open it locally for a fallback that works without JavaScript.
 
 ## Understand the project
 

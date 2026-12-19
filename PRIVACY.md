@@ -1,5 +1,5 @@
 # Privacy and data inventory
-No Pebble account or remote analytics. The hosting service can independently require authentication and log requests. Review its policy before public deployment. Speech and keyboards can use external services. Speech is optional and explicitly enabled per page session. Avoid sensitive text. Use the visible message instead.
+The public board needs no sign-in and has no remote analytics. The host may log requests. The old online address and www check a fixed image on pebblesays.xyz before redirecting. The app sends no board contents, statistics or query parameters with that check. Review its policy before public deployment. Speech and keyboards can use external services. Speech is optional and explicitly enabled per page session. Avoid sensitive text. Use the visible message instead.
 
 |Data|Location and lifetime|User control|
 |---|---|---|

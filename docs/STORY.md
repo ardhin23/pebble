@@ -25,12 +25,12 @@ The image has a limit. The person communicating chooses what their message means
 |Name|What it means here|
 |---|---|
 |Pebble|The free communication board.|
-|Pebble Says|The proposed public identity. It can introduce an educational example. The person using the board remains the author of their message.|
+|Pebble Says|The public identity. It can introduce an educational example. The person using the board remains the author of their message.|
 |Many Ways to Be Heard · Banyak Cara untuk Didengar|The bilingual education initiative about how communication access changes across situations.|
 
 **Your message. Your way.** — **Pesanmu. Caramu.**
 
-“Can I answer another way?” / “Boleh aku menjawab dengan cara lain?” is the question that links the board to the education initiative. The proposed domain is a naming idea. Use the current deployment link until ownership and routing have been verified.
+“Can I answer another way?” / “Boleh aku menjawab dengan cara lain?” is the question that links the board to the education initiative. The project’s home is [pebblesays.xyz](https://pebblesays.xyz/). The app itself is called Pebble.
 
 ## Cerita di balik Pebble
 

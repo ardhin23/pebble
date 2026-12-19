@@ -1,5 +1,5 @@
-# Release decision • v4 candidate
-Hosted board under owner-only evaluation. The public source repository is available for review. Do not infer public readiness, WCAG conformance or clinical efficacy. A previous audit does not cover this version.
+# Release decision • Pebble 4 public beta
+The owner has authorised public access for evaluation. The full validation programme remains open. The public source repository is available for review. Do not infer public readiness, WCAG conformance or clinical efficacy. A previous audit does not cover this version.
 
 ## Evidence register
 - Verified on the supplied build: Next static export, unit suite including 108 edits and bilingual IDs, SQLite round-trip, legacy settings fixture, invalid configuration rejection and count field limits. See verification log in release kit.
@@ -16,7 +16,7 @@ Hosted board under owner-only evaluation. The public source repository is availa
 |Safety lead|Demonstrate correction, refusal, no response, speech interruption, no emergency dispatch assumption, hidden critical vocabulary recovery and a fallback method for each participant.|
 |Privacy lead|Review request logs, outbound traffic, speech providers, backups, third-party licences, local laws and intended claims in each launch market. No private content in issues.|
 |Community lead|Complete formative pilot, fluent language review, contributor route and second maintainer recovery drill.|
-|Operator|Measure first load and warm interactions on low-end devices, estimate bandwidth from transfer size and expected visits, test update overlap and rollback. Document host quotas. Confirm deployed source link, basic board and no sign-in for future public site.|
+|Operator|Measure first load and warm interactions on low-end devices, estimate bandwidth from transfer size and expected visits, test update overlap and rollback. Document host quotas. Confirm deployed source link, basic board and no sign-in on the public beta.|
 
 Proposed initial performance budgets on agreed reference hardware: interactive within five seconds on a defined mobile test connection and local card feedback within 200 ms at the 95th percentile. Record device, network profile, run count and percentiles. These targets are unmeasured. Block rollout for loss of communication, unintended disclosure, altered message meaning, broken recovery or unresolved critical accessibility barriers.
 
@@ -30,7 +30,7 @@ Proposed initial performance budgets on agreed reference hardware: interactive w
 |Storage unavailable or damaged|Custom board lost|Temporary use, JSON backup, restore on clean browser. Verify private copy first.|
 |Shared browser|Private labels exposed|One shared board, no secrets. Separate OS/browser contexts where appropriate.|
 |Update or domain change|Old state or stale assets|Export at old origin first. Keep it accessible through migration. Close tabs and verify new import.|
-|Host outage|First use impossible|Install before need, save standalone basic.html separately. Remote voice and private hosting authentication may fail.|
+|Host outage|First use impossible|Install before need, save standalone basic.html separately. Remote voices may fail without a network.|
 |Operator disappears|Maintenance stops|Git bundle, licence, source archive, two maintainers and handover drill.|
 
 ## Operations

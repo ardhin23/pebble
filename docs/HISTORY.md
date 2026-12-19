@@ -22,4 +22,4 @@ The release candidate added English and Indonesian vocabulary, custom messages, 
 
 ## What stays open
 
-Independent AAC-user review, assistive technology checks and device testing remain necessary. A school deployment would need its own shared-device and privacy decisions. This handbook update changes navigation and documentation. It adds no account, message history, remote analytics or new communication protocol.
+Independent AAC-user review, assistive technology checks and device testing remain necessary. A school deployment would need its own shared-device and privacy decisions. The public beta uses the Pebble Says identity and pebblesays.xyz address. It adds no account, message history, remote analytics or new communication protocol.

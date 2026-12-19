@@ -204,6 +204,8 @@ export default function Panels({
             "Sumber terbuka dengan GPLv3. Pertahankan kredit pencipta asli dan pemberitahuan lisensi saat mendistribusikan ulang. Sertakan kode sumber dengan ketentuan yang sama. Aset pihak ketiga memiliki lisensi tersendiri.",
           )}
         </p>
+        <a href="https://pebblesays.xyz/" target="_blank" rel="noopener noreferrer">Pebble Says · pebblesays.xyz</a>
+        <a href="https://github.com/ardhin23/pebble" target="_blank" rel="noopener noreferrer">GitHub · ardhin23/pebble</a>
         <a href="/pebble-source.zip" download>
           {t("Download source code", "Unduh kode sumber")}
         </a>

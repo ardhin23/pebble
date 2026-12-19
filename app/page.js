@@ -284,7 +284,7 @@ export default function Home() {
       style={Object.fromEntries(paint.slice(1).map((v, i) => ["--p" + i, v]))}
     >
       <header>
-        <strong>
+        <strong role="heading" aria-level="1">
           <Art name="Pebble" />
           Pebble
         </strong>
@@ -464,6 +464,7 @@ export default function Home() {
         </footer>
       </div>
       <div className="utility">
+        <a href="https://pebblesays.xyz/" target="_blank" rel="noopener noreferrer">pebblesays.xyz</a>
         <button onClick={() => open("Board backup")}>
           {t("Board backup")}
         </button>

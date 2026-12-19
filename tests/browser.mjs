@@ -73,3 +73,46 @@ try {
 } finally {
   await browser.close();
 }
+
+// Exercise temporary storage, recovery, content privacy and the public handbook.
+const smoke=await chromium.launch()
+try{
+ const ctx=await smoke.newContext({viewport:{width:390,height:844}})
+ const p=await ctx.newPage(), external=[], failures=[]
+ p.on('request',r=>{if(new URL(r.url()).hostname!=='127.0.0.1'&&/^https?:/.test(r.url()))external.push(r.url())})
+ p.on('pageerror',e=>failures.push(e.message))
+ const root='http://127.0.0.1:8080/'
+ const btn=name=>p.getByRole('button',{name,exact:true}).click()
+ await p.goto(root)
+ await p.getByText('Offline copy installed').waitFor()
+ await btn('Board backup')
+ await p.getByText('Settings stay on this browser').waitFor()
+ const bad={name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')}
+ await p.locator('input[type="file"]').setInputFiles(bad)
+ await p.getByText('Invalid backup. No changes made.').waitFor()
+ await btn('Close')
+ await btn('Type · My message')
+ await p.getByRole('textbox').fill('Temporary test message')
+ await btn('Show message')
+ await p.getByText('Temporary test message',{exact:true}).waitFor()
+ await btn('Speak')
+ await p.getByRole('heading',{name:'Voice privacy'}).waitFor()
+ await btn('Cancel')
+ await p.reload()
+ await p.getByText('Choose a card').waitFor()
+ assert.equal(await p.getByText('Temporary test message').count(),0)
+ assert.equal(await p.evaluate(()=>localStorage.getItem('pebbleTotals')),null)
+ await ctx.setOffline(true)
+ await p.goto(root+'handbook.html#story')
+ assert.equal(await p.locator('article').count(),16)
+ assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://pebblesays.xyz/handbook.html')
+ assert.deepEqual(external,[]);assert.deepEqual(failures,[])
+ await ctx.close()
+ const restricted=await smoke.newContext()
+ await restricted.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('Disabled')}}))
+ const tab=await restricted.newPage()
+ await tab.goto(root)
+ await tab.getByRole('button',{name:'Yes',exact:true}).click()
+ await tab.locator('.message').getByText('Yes',{exact:true}).waitFor()
+ await restricted.close()
+}finally{await smoke.close()}

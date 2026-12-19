@@ -1,4 +1,6 @@
-# Pebble 4 · Many ways to be heard
+# Pebble Says · Many ways to be heard
+
+**[Open Pebble](https://pebblesays.xyz/)** · [Handbook](https://pebblesays.xyz/handbook.html) · [Basic board](https://pebblesays.xyz/basic.html) · [Public beta and migration](docs/LAUNCH.md)
 
 **Your message. Your way.** · *Pesanmu. Caramu.*
 
@@ -6,7 +8,7 @@
 
 Free AAC for people who need another way to communicate thoughts, feelings or needs, and for the caregivers who support them. Point, compose, type, draw, show or speak. No account, subscription, ads or paid communication features. English and Bahasa Indonesia.
 
-**Release candidate.** Test on the intended device before relying on it. Keep a familiar backup communication method. Help me does not contact emergency services. This project makes no diagnostic or treatment claims.
+**Public beta · Pebble 4.** Test on the intended device before relying on it. Keep a familiar backup communication method. Help me does not contact emergency services. This project makes no diagnostic or treatment claims.
 
 ## Try one conversation
 

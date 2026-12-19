@@ -116,3 +116,4 @@ assert.deepEqual(
   { cards: 2, draw: 0, type: 0, voice: 0, partner: 0 },
 );
 console.log("EN/ID, migration, backup validation and minimal counts passed");
+await import("./tests/redirect.mjs");

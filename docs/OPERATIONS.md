@@ -1,5 +1,9 @@
 # Maintainer and operator guide
 
+## Production addresses
+
+[Board](https://pebblesays.xyz/) · [Guide](https://pebblesays.xyz/handbook.html) · [Fallback](https://pebblesays.xyz/basic.html). Confirm DNS, HTTPS and a fresh unauthenticated visit before announcing any custom address as active. See the release and migration chapter.
+
 ## Local development
 
 Use Node 24 with npm and Python 3. From the repository root run the following commands. The Python step builds the downloadable source in Credits. It takes files from an explicit list. Check the list if you add a component.

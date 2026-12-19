@@ -1,4 +1,6 @@
-# Pebble 4 • Family guide
+# Pebble Says • Family guide
+
+[Open the board · Buka papan](https://pebblesays.xyz/) · [Basic board · Papan dasar](https://pebblesays.xyz/basic.html)
 
 ## English
 1. Practise in a comfortable moment. Offer the board alongside gestures, speech or another familiar method. Anyone can decline. Under Settings choose English or Bahasa Indonesia and one of five palettes. Recheck visibility on the actual device.
