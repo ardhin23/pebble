@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "reply0",
+    "label": "Yes",
+    "icon": "2705",
+    "tab": 2,
+    "group": 0,
+    "hidden": false,
+    "category": "Quick replies",
+    "section": "Reply bar"
+  },
+  {
+    "id": "reply1",
+    "label": "No",
+    "icon": "274c",
+    "tab": 2,
+    "group": 0,
+    "hidden": false,
+    "category": "Quick replies",
+    "section": "Reply bar"
+  },
+  {
+    "id": "reply2",
+    "label": "Not sure",
+    "icon": "2753",
+    "tab": 2,
+    "group": 0,
+    "hidden": false,
+    "category": "Quick replies",
+    "section": "Reply bar"
+  },
+  {
+    "id": "reply3",
+    "label": "Stop",
+    "icon": "1f6d1",
+    "tab": 2,
+    "group": 0,
+    "hidden": false,
+    "category": "Quick replies",
+    "section": "Reply bar"
+  },
+  {
+    "label": "I’m happy",
+    "icon": "1f60a",
+    "id": "0-0-0",
+    "tab": 0,
+    "group": 0,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Everyday"
+  },
+  {
+    "label": "I’m sad",
+    "icon": "1f622",
+    "id": "0-0-1",
+    "tab": 0,
+    "group": 0,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Everyday"
+  },
+  {
+    "label": "I’m angry",
+    "icon": "1f620",
+    "id": "0-0-2",
+    "tab": 0,
+    "group": 0,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Everyday"
+  },
+  {
+    "label": "I’m scared",
+    "icon": "1f628",
+    "id": "0-0-3",
+    "tab": 0,
+    "group": 0,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Everyday"
+  },
+  {
+    "label": "I’m worried",
+    "icon": "1f61f",
+    "id": "0-0-4",
+    "tab": 0,
+    "group": 0,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Everyday"
+  },
+  {
+    "label": "I’m tired",
+    "icon": "1f634",
+    "id": "0-0-5",
+    "tab": 0,
+    "group": 0,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Everyday"
+  },
+  {
+    "label": "I’m calm",
+    "icon": "1f60c",
+    "id": "0-0-6",
+    "tab": 0,
+    "group": 0,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Everyday"
+  },
+  {
+    "label": "Too much",
+    "icon": "1f635",
+    "id": "0-0-7",
+    "tab": 0,
+    "group": 0,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Everyday"
+  },
+  {
+    "label": "Excited",
+    "icon": "1f929",
+    "id": "0-1-0",
+    "tab": 0,
+    "group": 1,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Good feelings"
+  },
+  {
+    "label": "Loved",
+    "icon": "1f970",
+    "id": "0-1-1",
+    "tab": 0,
+    "group": 1,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Good feelings"
+  },
+  {
+    "label": "Proud",
+    "icon": "1f60e",
+    "id": "0-1-2",
+    "tab": 0,
+    "group": 1,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Good feelings"
+  },
+  {
+    "label": "Playful",
+    "icon": "1f973",
+    "id": "0-1-3",
+    "tab": 0,
+    "group": 1,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Good feelings"
+  },
+  {
+    "label": "Glad",
+    "icon": "1f603",
+    "id": "0-1-4",
+    "tab": 0,
+    "group": 1,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Good feelings"
+  },
+  {
+    "label": "Thankful",
+    "icon": "1f917",
+    "id": "0-1-5",
+    "tab": 0,
+    "group": 1,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Good feelings"
+  },
+  {
+    "label": "Safe",
+    "icon": "1f607",
+    "id": "0-1-6",
+    "tab": 0,
+    "group": 1,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Good feelings"
+  },
+  {
+    "label": "Relieved",
+    "icon": "1f605",
+    "id": "0-1-7",
+    "tab": 0,
+    "group": 1,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Good feelings"
+  },
+  {
+    "label": "Frustrated",
+    "icon": "1f624",
+    "id": "0-2-0",
+    "tab": 0,
+    "group": 2,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Hard feelings"
+  },
+  {
+    "label": "Still angry",
+    "icon": "1f621",
+    "id": "0-2-1",
+    "tab": 0,
+    "group": 2,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Hard feelings"
+  },
+  {
+    "label": "Disappointed",
+    "icon": "1f61e",
+    "id": "0-2-2",
+    "tab": 0,
+    "group": 2,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Hard feelings"
+  },
+  {
+    "label": "Hurt feelings",
+    "icon": "1f494",
+    "id": "0-2-3",
+    "tab": 0,
+    "group": 2,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Hard feelings"
+  },
+  {
+    "label": "Very sad",
+    "icon": "1f62d",
+    "id": "0-2-4",
+    "tab": 0,
+    "group": 2,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Hard feelings"
+  },
+  {
+    "label": "Jealous",
+    "icon": "1f612",
+    "id": "0-2-5",
+    "tab": 0,
+    "group": 2,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Hard feelings"
+  },
+  {
+    "label": "Left out",
+    "icon": "1f641",
+    "id": "0-2-6",
+    "tab": 0,
+    "group": 2,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Hard feelings"
+  },
+  {
+    "label": "Lonely",
+    "icon": "1f614",
+    "id": "0-2-7",
+    "tab": 0,
+    "group": 2,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Hard feelings"
+  },
+  {
+    "label": "Nervous",
+    "icon": "1f630",
+    "id": "0-3-0",
+    "tab": 0,
+    "group": 3,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Worries"
+  },
+  {
+    "label": "Terrified",
+    "icon": "1f631",
+    "id": "0-3-1",
+    "tab": 0,
+    "group": 3,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Worries"
+  },
+  {
+    "label": "Embarrassed",
+    "icon": "1f633",
+    "id": "0-3-2",
+    "tab": 0,
+    "group": 3,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Worries"
+  },
+  {
+    "label": "Shy",
+    "icon": "1f648",
+    "id": "0-3-3",
+    "tab": 0,
+    "group": 3,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Worries"
+  },
+  {
+    "label": "Uncomfortable",
+    "icon": "1f62c",
+    "id": "0-3-4",
+    "tab": 0,
+    "group": 3,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Worries"
+  },
+  {
+    "label": "Startled",
+    "icon": "1f627",
+    "id": "0-3-5",
+    "tab": 0,
+    "group": 3,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Worries"
+  },
+  {
+    "label": "Stressed",
+    "icon": "1f623",
+    "id": "0-3-6",
+    "tab": 0,
+    "group": 3,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Worries"
+  },
+  {
+    "label": "I miss someone",
+    "icon": "1f97a",
+    "id": "0-3-7",
+    "tab": 0,
+    "group": 3,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "Worries"
+  },
+  {
+    "label": "Thinking",
+    "icon": "1f914",
+    "id": "0-4-0",
+    "tab": 0,
+    "group": 4,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My mind"
+  },
+  {
+    "label": "Confused",
+    "icon": "1f615",
+    "id": "0-4-1",
+    "tab": 0,
+    "group": 4,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My mind"
+  },
+  {
+    "label": "Surprised",
+    "icon": "1f632",
+    "id": "0-4-2",
+    "tab": 0,
+    "group": 4,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My mind"
+  },
+  {
+    "label": "Bored",
+    "icon": "1f971",
+    "id": "0-4-3",
+    "tab": 0,
+    "group": 4,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My mind"
+  },
+  {
+    "label": "Curious",
+    "icon": "1f9d0",
+    "id": "0-4-4",
+    "tab": 0,
+    "group": 4,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My mind"
+  },
+  {
+    "label": "Overwhelmed",
+    "icon": "1f92f",
+    "id": "0-4-5",
+    "tab": 0,
+    "group": 4,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My mind"
+  },
+  {
+    "label": "I feel stuck",
+    "icon": "1f636",
+    "id": "0-4-6",
+    "tab": 0,
+    "group": 4,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My mind"
+  },
+  {
+    "label": "I don’t know",
+    "icon": "1f937",
+    "id": "0-4-7",
+    "tab": 0,
+    "group": 4,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My mind"
+  },
+  {
+    "label": "Too hot",
+    "icon": "1f975",
+    "id": "0-5-0",
+    "tab": 0,
+    "group": 5,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My body"
+  },
+  {
+    "label": "Too cold",
+    "icon": "1f976",
+    "id": "0-5-1",
+    "tab": 0,
+    "group": 5,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My body"
+  },
+  {
+    "label": "I feel sick",
+    "icon": "1f912",
+    "id": "0-5-2",
+    "tab": 0,
+    "group": 5,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My body"
+  },
+  {
+    "label": "Something hurts",
+    "icon": "1f915",
+    "id": "0-5-3",
+    "tab": 0,
+    "group": 5,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My body"
+  },
+  {
+    "label": "I feel sick to my stomach",
+    "icon": "1f922",
+    "id": "0-5-4",
+    "tab": 0,
+    "group": 5,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My body"
+  },
+  {
+    "label": "Dizzy",
+    "icon": "1f635-200d-1f4ab",
+    "id": "0-5-5",
+    "tab": 0,
+    "group": 5,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My body"
+  },
+  {
+    "label": "Hungry",
+    "icon": "1f60b",
+    "id": "0-5-6",
+    "tab": 0,
+    "group": 5,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My body"
+  },
+  {
+    "label": "Thirsty",
+    "icon": "1f4a7",
+    "id": "0-5-7",
+    "tab": 0,
+    "group": 5,
+    "hidden": false,
+    "category": "Feelings",
+    "section": "My body"
+  },
+  {
+    "label": "Help me",
+    "icon": "1f198",
+    "id": "1-0-0",
+    "tab": 1,
+    "group": 0,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Everyday"
+  },
+  {
+    "label": "I need a break",
+    "icon": "23f8",
+    "id": "1-0-1",
+    "tab": 1,
+    "group": 0,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Everyday"
+  },
+  {
+    "label": "Toilet",
+    "icon": "1f6bd",
+    "id": "1-0-2",
+    "tab": 1,
+    "group": 0,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Everyday"
+  },
+  {
+    "label": "Water",
+    "icon": "1f95b",
+    "id": "1-0-3",
+    "tab": 1,
+    "group": 0,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Everyday"
+  },
+  {
+    "label": "Food",
+    "icon": "1f34e",
+    "id": "1-0-4",
+    "tab": 1,
+    "group": 0,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Everyday"
+  },
+  {
+    "label": "More time",
+    "icon": "23f3",
+    "id": "1-0-5",
+    "tab": 1,
+    "group": 0,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Everyday"
+  },
+  {
+    "label": "Quiet please",
+    "icon": "1f92b",
+    "id": "1-0-6",
+    "tab": 1,
+    "group": 0,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Everyday"
+  },
+  {
+    "label": "Stay with me",
+    "icon": "1fac2",
+    "id": "1-0-7",
+    "tab": 1,
+    "group": 0,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Everyday"
+  },
+  {
+    "label": "A hug",
+    "icon": "1f917",
+    "id": "1-1-0",
+    "tab": 1,
+    "group": 1,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Comfort"
+  },
+  {
+    "label": "Don’t touch me",
+    "icon": "1f6d1",
+    "id": "1-1-1",
+    "tab": 1,
+    "group": 1,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Comfort"
+  },
+  {
+    "label": "I need space",
+    "icon": "2194",
+    "id": "1-1-2",
+    "tab": 1,
+    "group": 1,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Comfort"
+  },
+  {
+    "label": "My favourite toy",
+    "icon": "1f9f8",
+    "id": "1-1-3",
+    "tab": 1,
+    "group": 1,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Comfort"
+  },
+  {
+    "label": "Lie down",
+    "icon": "1f6cf",
+    "id": "1-1-4",
+    "tab": 1,
+    "group": 1,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Comfort"
+  },
+  {
+    "label": "My blanket",
+    "icon": "1f9e3",
+    "id": "1-1-5",
+    "tab": 1,
+    "group": 1,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Comfort"
+  },
+  {
+    "label": "Sit with me",
+    "icon": "1fa91",
+    "id": "1-1-6",
+    "tab": 1,
+    "group": 1,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Comfort"
+  },
+  {
+    "label": "Go home",
+    "icon": "1f3e0",
+    "id": "1-1-7",
+    "tab": 1,
+    "group": 1,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Comfort"
+  },
+  {
+    "label": "Headphones",
+    "icon": "1f3a7",
+    "id": "1-2-0",
+    "tab": 1,
+    "group": 2,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Senses"
+  },
+  {
+    "label": "Too loud",
+    "icon": "1f507",
+    "id": "1-2-1",
+    "tab": 1,
+    "group": 2,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Senses"
+  },
+  {
+    "label": "Less light",
+    "icon": "1f60e",
+    "id": "1-2-2",
+    "tab": 1,
+    "group": 2,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Senses"
+  },
+  {
+    "label": "More light",
+    "icon": "1f4a1",
+    "id": "1-2-3",
+    "tab": 1,
+    "group": 2,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Senses"
+  },
+  {
+    "label": "A fan",
+    "icon": "1f300",
+    "id": "1-2-4",
+    "tab": 1,
+    "group": 2,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Senses"
+  },
+  {
+    "label": "Fresh air",
+    "icon": "1fa9f",
+    "id": "1-2-5",
+    "tab": 1,
+    "group": 2,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Senses"
+  },
+  {
+    "label": "That smell bothers me",
+    "icon": "1f443",
+    "id": "1-2-6",
+    "tab": 1,
+    "group": 2,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Senses"
+  },
+  {
+    "label": "Change clothes",
+    "icon": "1f455",
+    "id": "1-2-7",
+    "tab": 1,
+    "group": 2,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Senses"
+  },
+  {
+    "label": "Help with pain",
+    "icon": "1fa79",
+    "id": "1-3-0",
+    "tab": 1,
+    "group": 3,
+    "hidden": false,
+    "category": "Needs",
+    "section": "My body"
+  },
+  {
+    "label": "Something cold",
+    "icon": "1f9ca",
+    "id": "1-3-1",
+    "tab": 1,
+    "group": 3,
+    "hidden": false,
+    "category": "Needs",
+    "section": "My body"
+  },
+  {
+    "label": "Something warm",
+    "icon": "1f525",
+    "id": "1-3-2",
+    "tab": 1,
+    "group": 3,
+    "hidden": false,
+    "category": "Needs",
+    "section": "My body"
+  },
+  {
+    "label": "Tissue",
+    "icon": "1f9fb",
+    "id": "1-3-3",
+    "tab": 1,
+    "group": 3,
+    "hidden": false,
+    "category": "Needs",
+    "section": "My body"
+  },
+  {
+    "label": "Wash my hands",
+    "icon": "1f9fc",
+    "id": "1-3-4",
+    "tab": 1,
+    "group": 3,
+    "hidden": false,
+    "category": "Needs",
+    "section": "My body"
+  },
+  {
+    "label": "A shower",
+    "icon": "1f6bf",
+    "id": "1-3-5",
+    "tab": 1,
+    "group": 3,
+    "hidden": false,
+    "category": "Needs",
+    "section": "My body"
+  },
+  {
+    "label": "Brush my teeth",
+    "icon": "1faa5",
+    "id": "1-3-6",
+    "tab": 1,
+    "group": 3,
+    "hidden": false,
+    "category": "Needs",
+    "section": "My body"
+  },
+  {
+    "label": "I need a doctor",
+    "icon": "1fa7a",
+    "id": "1-3-7",
+    "tab": 1,
+    "group": 3,
+    "hidden": false,
+    "category": "Needs",
+    "section": "My body"
+  },
+  {
+    "label": "Talking is hard",
+    "icon": "1f4ac",
+    "id": "1-4-0",
+    "tab": 1,
+    "group": 4,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Talking"
+  },
+  {
+    "label": "I can’t speak",
+    "icon": "1f910",
+    "id": "1-4-1",
+    "tab": 1,
+    "group": 4,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Talking"
+  },
+  {
+    "label": "Show me",
+    "icon": "1f440",
+    "id": "1-4-2",
+    "tab": 1,
+    "group": 4,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Talking"
+  },
+  {
+    "label": "Say it slowly",
+    "icon": "1f422",
+    "id": "1-4-3",
+    "tab": 1,
+    "group": 4,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Talking"
+  },
+  {
+    "label": "I don’t understand",
+    "icon": "2753",
+    "id": "1-4-4",
+    "tab": 1,
+    "group": 4,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Talking"
+  },
+  {
+    "label": "Say it again",
+    "icon": "1f501",
+    "id": "1-4-5",
+    "tab": 1,
+    "group": 4,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Talking"
+  },
+  {
+    "label": "No talking",
+    "icon": "1f515",
+    "id": "1-4-6",
+    "tab": 1,
+    "group": 4,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Talking"
+  },
+  {
+    "label": "I want to draw",
+    "icon": "270f",
+    "id": "1-4-7",
+    "tab": 1,
+    "group": 4,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Talking"
+  },
+  {
+    "label": "My turn",
+    "icon": "1f64b",
+    "id": "1-5-0",
+    "tab": 1,
+    "group": 5,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Choices"
+  },
+  {
+    "label": "Wait for me",
+    "icon": "1f550",
+    "id": "1-5-1",
+    "tab": 1,
+    "group": 5,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Choices"
+  },
+  {
+    "label": "Listen to me",
+    "icon": "1f442",
+    "id": "1-5-2",
+    "tab": 1,
+    "group": 5,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Choices"
+  },
+  {
+    "label": "Let me try",
+    "icon": "1f3af",
+    "id": "1-5-3",
+    "tab": 1,
+    "group": 5,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Choices"
+  },
+  {
+    "label": "Something else",
+    "icon": "1f500",
+    "id": "1-5-4",
+    "tab": 1,
+    "group": 5,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Choices"
+  },
+  {
+    "label": "More please",
+    "icon": "2795",
+    "id": "1-5-5",
+    "tab": 1,
+    "group": 5,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Choices"
+  },
+  {
+    "label": "All done",
+    "icon": "2705",
+    "id": "1-5-6",
+    "tab": 1,
+    "group": 5,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Choices"
+  },
+  {
+    "label": "I’m ready",
+    "icon": "1f44d",
+    "id": "1-5-7",
+    "tab": 1,
+    "group": 5,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Choices"
+  },
+  {
+    "label": "Play",
+    "icon": "26bd",
+    "id": "1-6-0",
+    "tab": 1,
+    "group": 6,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Activities"
+  },
+  {
+    "label": "Read",
+    "icon": "1f4d6",
+    "id": "1-6-1",
+    "tab": 1,
+    "group": 6,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Activities"
+  },
+  {
+    "label": "Music",
+    "icon": "1f3b5",
+    "id": "1-6-2",
+    "tab": 1,
+    "group": 6,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Activities"
+  },
+  {
+    "label": "Go outside",
+    "icon": "1f333",
+    "id": "1-6-3",
+    "tab": 1,
+    "group": 6,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Activities"
+  },
+  {
+    "label": "Walk",
+    "icon": "1f6b6",
+    "id": "1-6-4",
+    "tab": 1,
+    "group": 6,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Activities"
+  },
+  {
+    "label": "Move around",
+    "icon": "1f938",
+    "id": "1-6-5",
+    "tab": 1,
+    "group": 6,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Activities"
+  },
+  {
+    "label": "A puzzle",
+    "icon": "1f9e9",
+    "id": "1-6-6",
+    "tab": 1,
+    "group": 6,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Activities"
+  },
+  {
+    "label": "Sleep",
+    "icon": "1f6cc",
+    "id": "1-6-7",
+    "tab": 1,
+    "group": 6,
+    "hidden": false,
+    "category": "Needs",
+    "section": "Activities"
+  }
+]

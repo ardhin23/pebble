@@ -1,0 +1,239 @@
+import { useRef, useState, useEffect } from "react";
+import {
+  Pencil,
+  Circle,
+  Square,
+  PaintBucket,
+  Undo2,
+  Trash2,
+  Check,
+} from "lucide-react";
+import { flood } from "./fill.mjs";
+const colours = {
+  Ink: "#20253e",
+  Red: "#e0354c",
+  Orange: "#f97d24",
+  Yellow: "#ffcf25",
+  Green: "#159558",
+  Teal: "#00b7bd",
+  Blue: "#2563eb",
+  Purple: "#8349df",
+  Pink: "#ed4fa2",
+  Brown: "#894627",
+  White: "#ffffff",
+};
+const W = 960,
+  H = 600;
+export default function Draw() {
+  const canvas = useRef(),
+    gesture = useRef(null),
+    history = useRef([]);
+  const [tool, T] = useState("Pen"),
+    [line, L] = useState(colours.Ink),
+    [fill, F] = useState(colours.Blue),
+    [count, C] = useState(0),
+    [target, U] = useState(0);
+  const ctx = () =>
+    canvas.current.getContext("2d", { willReadFrequently: true });
+  function white() {
+    let c = ctx();
+    c.fillStyle = "#ffffff";
+    c.fillRect(0, 0, W, H);
+  }
+  useEffect(() => {
+    white();
+  }, []);
+  function snapshot() {
+    return ctx().getImageData(0, 0, W, H);
+  }
+  function remember(img) {
+    let h = history.current;
+    h.push(img);
+    if (h.length > 12) h.shift();
+    C(h.length);
+  }
+  function point(e) {
+    let r = canvas.current.getBoundingClientRect();
+    return [
+      Math.max(
+        0,
+        Math.min(W - 1, Math.floor(((e.clientX - r.left) * W) / r.width)),
+      ),
+      Math.max(
+        0,
+        Math.min(H - 1, Math.floor(((e.clientY - r.top) * H) / r.height)),
+      ),
+    ];
+  }
+  function down(e) {
+    if (gesture.current || e.button !== 0) return;
+    const [x, y] = point(e),
+      c = ctx(),
+      before = snapshot();
+    canvas.current.setPointerCapture(e.pointerId);
+    gesture.current = { id: e.pointerId, x, y, before, tool, line, fill };
+    if (tool === "Pen") {
+      c.fillStyle = line;
+      c.beginPath();
+      c.arc(x, y, 4, 0, 2 * Math.PI);
+      c.fill();
+    }
+  }
+  function move(e) {
+    let g = gesture.current;
+    if (!g || g.id !== e.pointerId || g.tool === "Bucket") return;
+    let [x, y] = point(e),
+      c = ctx();
+    if (g.tool !== "Pen") c.putImageData(g.before, 0, 0);
+    c.strokeStyle = g.line;
+    c.lineWidth = 8;
+    c.lineJoin = "round";
+    c.lineCap = "round";
+    c.beginPath();
+    if (g.tool === "Pen") {
+      c.moveTo(g.x, g.y);
+      c.lineTo(x, y);
+      g.x = x;
+      g.y = y;
+    }
+    if (g.tool === "Rectangle") c.rect(g.x, g.y, x - g.x, y - g.y);
+    if (g.tool === "Circle")
+      c.arc(
+        (x + g.x) / 2,
+        (y + g.y) / 2,
+        Math.min(
+          Math.max(Math.abs(x - g.x), Math.abs(y - g.y)) / 2,
+          (x + g.x) / 2,
+          W - (x + g.x) / 2,
+          (y + g.y) / 2,
+          H - (y + g.y) / 2,
+        ),
+        0,
+        Math.PI * 2,
+      );
+    c.stroke();
+  }
+  function end(e, cancel = false) {
+    let g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    if (cancel) ctx().putImageData(g.before, 0, 0);
+    else if (g.tool === "Bucket") {
+      let img = snapshot();
+      if (flood(img.data, W, H, ...point(e), g.fill)) {
+        remember(g.before);
+        ctx().putImageData(img, 0, 0);
+      }
+    } else {
+      move(e);
+      remember(g.before);
+    }
+    gesture.current = null;
+  }
+  return (
+    <section className="studio">
+      <div className="tools">
+        {Object.entries({
+          Pen: Pencil,
+          Circle,
+          Rectangle: Square,
+          Bucket: PaintBucket,
+        }).map(([name, Icon]) => (
+          <button
+            key={name}
+            aria-pressed={tool === name}
+            onClick={() => {
+              T(name);
+              U(name === "Bucket" ? 1 : 0);
+            }}
+          >
+            <Icon />
+            {name}
+          </button>
+        ))}
+        <button
+          disabled={!count}
+          onClick={() => {
+            if (!gesture.current) {
+              ctx().putImageData(history.current.pop(), 0, 0);
+              C(history.current.length);
+            }
+          }}
+        >
+          <Undo2 />
+          Undo
+        </button>
+        <button
+          onClick={() => {
+            if (!gesture.current) {
+              remember(snapshot());
+              white();
+            }
+          }}
+        >
+          <Trash2 />
+          Clear
+        </button>
+      </div>
+      <div className="paints">
+        {[line, fill].map((c, i) => (
+          <button key={i} aria-pressed={target === i} onClick={() => U(i)}>
+            <b style={{ background: c }} />
+            {i ? "Fill" : "Line"}
+          </button>
+        ))}
+        <div className="swatches">
+          {Object.entries(colours).map(([name, c]) => (
+            <button
+              key={c}
+              aria-label={(target ? "Fill " : "Line ") + name}
+              title={name}
+              aria-pressed={c === (target ? fill : line)}
+              onClick={() => (target ? F(c) : L(c))}
+            >
+              <b
+                style={{
+                  background: c,
+                  color: ["Yellow", "White", "Teal", "Orange"].includes(name)
+                    ? "#15162c"
+                    : "white",
+                }}
+              >
+                {c === (target ? fill : line) && <Check />}
+              </b>
+            </button>
+          ))}
+          <label title="Custom colour">
+            <input
+              type="color"
+              aria-label={target ? "Custom fill" : "Custom line"}
+              value={target ? fill : line}
+              onChange={(e) => (target ? F(e.target.value) : L(e.target.value))}
+            />
+          </label>
+        </div>
+      </div>
+      <canvas
+        ref={canvas}
+        width={W}
+        height={H}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={(e) => end(e)}
+        onPointerCancel={(e) => end(e, true)}
+        onLostPointerCapture={(e) => end(e, true)}
+        aria-label="Drawing paper"
+        aria-describedby="hint"
+      />
+      <small id="hint">
+        {tool === "Bucket"
+          ? "Tap inside a closed shape to fill it."
+          : tool === "Pen"
+            ? "Draw with your finger, stylus or mouse."
+            : "Drag across the paper to draw a " +
+              tool.toLowerCase() +
+              "."}{" "}
+        Your drawing stays until you clear it or reload.
+      </small>
+    </section>
+  );
+}

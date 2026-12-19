@@ -1,0 +1,21 @@
+{
+  "name": "pebble-aac",
+  "private": true,
+  "scripts": {
+    "build": "next build --webpack",
+    "start": "npx --yes serve out",
+    "test": "node test.mjs",
+    "prebuild": "node prepare.mjs",
+    "predev": "node prepare.mjs",
+    "postbuild": "node offline.mjs",
+    "dev": "next dev --webpack"
+  },
+  "dependencies": {
+    "@fontsource/nunito": "^5.3.1",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0"
+  }
+}

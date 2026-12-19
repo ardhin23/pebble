@@ -1,0 +1,1 @@
+The illustrated PDF is at the package root. To regenerate from the project root, run documentation/manual3.py with Python, reportlab, PyMuPDF, Pillow and DejaVu Sans fonts. The generator uses /mnt/data and /tmp. Change those paths if needed. The historical process diagrams in reference/v1 are from the first release, not current configuration instructions.

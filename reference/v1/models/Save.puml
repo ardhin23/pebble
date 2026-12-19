@@ -1,0 +1,12 @@
+@startuml
+participant "Partner" as P0
+participant "Board" as P1
+participant "SQLite" as P2
+participant "Browser store" as P3
+P0 -> P1: Save extra card
+P1 -> P2: Bind config and replace row
+P2 -> P1: Export database bytes
+P1 -> P3: Write base64 under pebble1
+P3 -> P1: Success or exception
+P1 -> P0: Report save status
+@enduml

@@ -1,0 +1,5 @@
+Twemoji graphics by Twitter, Inc. and other contributors. CC BY 4.0
+https://github.com/jdecked/twemoji
+https://creativecommons.org/licenses/by/4.0/
+Selected SVGs from @twemoji/svg 15.0.0, optimised by Samuel Kopp, embedded as data URLs.
+Emoji names and search tags from Emojibase (English). See licenses/emojibase-data.txt in the source package.
