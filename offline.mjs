@@ -12,7 +12,7 @@ const files = [
     )
     .map((f) => "/" + f),
 ];
-const hash = createHash("sha256");
+const hash = createHash("sha256").update("clean-routes-v1");
 for (const f of files)
   hash
     .update(f)
@@ -26,8 +26,22 @@ self.onactivate=e=>e.waitUntil(caches.keys().then(names=>Promise.all(names.filte
 self.onfetch=e=>{
  const url=new URL(e.request.url)
  if(e.request.method!=='GET'||url.origin!==location.origin)return
- const path=url.pathname==='/index.html'?'/':url.pathname
- if(files.includes(path)) e.respondWith(caches.open(version).then(async cache=>await cache.match(path)||fetch(e.request)))
+ const path=({'/index.html':'/','/basic':'/basic.html','/handbook':'/handbook.html'})[url.pathname] || url.pathname
+ if(!files.includes(path))return
+ e.respondWith((async()=>{
+   let hit
+   try { hit=await (await caches.open(version)).match(path) } catch {}
+   if(!hit)return fetch(e.request)
+   // The host redirects .html to clean URLs. Navigation with manual redirect
+   // mode rejects redirected cache responses. Return the final HTML directly.
+   if(hit.redirected && e.request.mode==='navigate'){
+     const headers=new Headers(hit.headers)
+     headers.delete('content-encoding')
+     headers.delete('content-length')
+     return new Response(hit.body,{status:hit.status,statusText:hit.statusText,headers})
+   }
+   return hit
+ })())
 }
 `,
 );
