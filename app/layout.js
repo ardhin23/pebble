@@ -7,6 +7,7 @@ const description = "Show or speak feelings, needs and body sensations with a fr
 const image = url + "pebble-share.png";
 export const metadata = {
   title, description,
+  verification: { other: { "msvalidate.01": "074E616990D1A451FAF92C10DDF05237" } },
   alternates: { canonical: url },
   referrer: "no-referrer",
   icons: { icon: "/pebble.svg" },
