@@ -122,3 +122,18 @@ const guide=fs.readFileSync("public/handbook.html","utf8");
 assert(!/lang="id"|panduan|keluarga|bahasa|pesanmu|indonesia|basic\.html|mailto:|\b(?:yang|papan|atau|dengan|untuk)\b/i.test(guide));
 console.log("Body messages, layout preferences and handbook checks passed");
 await import("./tests/information.mjs");
+
+// Board instructions must use the dictionary. Keep standalone guides in English.
+{
+  const { translator } = await import("./app/id.mjs");
+  const { readFileSync } = await import("node:fs");
+  const idLabel = translator("id");
+  for (const file of ["page","panels","ways","draw","manager"]) {
+    const source = readFileSync("app/"+file+".js","utf8");
+    assert(!/<(?:p|small) [^>]*lang="en"/.test(source),file);
+    for (const [,key] of source.matchAll(/\bt\("([^"]+)"\)/g)) {
+      if (key !== "Edit") assert.notEqual(idLabel(key),key,file+" "+key);
+    }
+  }
+  console.log("Board instruction translation checks passed");
+}

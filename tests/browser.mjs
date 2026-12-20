@@ -122,6 +122,21 @@ try {
     await click("Settings");
     await page.getByRole("combobox").selectOption("id");
     await click(localizedLabel("Close"));
+    for (const exit of ["Escape", "Close", "End without choosing"]) {
+      const trigger = page.getByRole("button",{name:localizedLabel("Partner mode"),exact:true});
+      await trigger.click();
+      const dialog = page.locator("dialog[open]");
+      await dialog.getByText(/Gunakan tombol panah/).waitFor();
+      assert.equal(await page.locator("html.dialog-open").count(),1);
+      await dialog.getByRole("combobox").selectOption("2500");
+      await dialog.evaluate(el=>{el.scrollTop=el.scrollHeight});
+      if (exit==="Escape") await page.keyboard.press("Escape");
+      else await click(localizedLabel(exit));
+      await page.locator("dialog").waitFor({state:"detached"});
+      assert.equal(await page.locator("html.dialog-open").count(),0);
+      assert.equal(await page.getByText(/Gunakan tombol panah/).count(),0);
+      assert(await trigger.evaluate(el=>el===document.activeElement));
+    }
     await page.evaluate(()=>{
       const db=localStorage.getItem("pebble6");
       if(!db) throw Error("Missing board");

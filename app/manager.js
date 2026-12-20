@@ -1,3 +1,4 @@
+import useDialog from "./useDialog";
 import { useState, useEffect, useRef } from "react";
 import { Eye, EyeOff, ChevronRight, Undo2, X } from "lucide-react";
 import { original, categories, sections, issue } from "./catalog.mjs";
@@ -54,9 +55,7 @@ export default function Manager({ base, t, all, apply, status, close }) {
     B(36);
     D(card);
   }
-  useEffect(() => {
-    box.current.showModal();
-  }, []);
+  useDialog(box);
   useEffect(() => {
     if (draft) {
       box.current.scrollTop = 0;

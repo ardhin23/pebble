@@ -45,11 +45,14 @@ button {
   justify-content: center;
   overflow-wrap: anywhere;
 }
+@media (hover: hover) and (pointer: fine) {
 button:hover {
   filter: brightness(0.96);
 }
+}
 button:active {
-  transform: translateY(2px);
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
 }
 button:focus-visible,
 input:focus-visible,
@@ -1198,3 +1201,20 @@ nav button {min-width:0;padding:.55rem .2rem;overflow-wrap:anywhere}
 .packs svg {flex:none}
 .largePrint .bodyFlow button,.largePrint .packs button {font-size:1.35rem}
 .bodyFlow {display:block}.packs section {grid-template-columns:minmax(0,1fr)}.places button {min-width:0}
+
+/* Keep the board stationary while a native dialog owns the viewport. */
+html.dialog-open, html.dialog-open body {
+  overflow: hidden;
+}
+dialog[open] {
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  dialog[open] { padding: 16px; }
+  dialog .scan { flex-wrap: wrap; }
+  dialog select { max-width: 100%; }
+}

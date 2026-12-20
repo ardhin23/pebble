@@ -1,4 +1,4 @@
-// Only labels selected through Settings. Documentation and help stay in English.
+// Only labels selected through Settings. Standalone guides stay in English.
 export const cardLabels = `Ya|Tidak|Belum yakin|Berhenti
 Aku senang|Aku sedih|Aku marah|Aku takut|Aku khawatir|Aku lelah|Aku tenang|Terlalu banyak
 Bersemangat|Merasa disayang|Bangga|Ingin bercanda|Gembira|Bersyukur|Merasa aman|Lega
@@ -17,6 +17,37 @@ Bermain|Membaca|Musik|Keluar rumah|Jalan kaki|Bergerak|Teka-teki|Tidur`
   .split(/[|\n]/);
 
 const labels = {
+  "Quick replies replace the whole message.": "Jawaban cepat menggantikan seluruh pesan.",
+  "Search icons, e.g. cat or water": "Cari ikon, misalnya cat atau water (bahasa Inggris)",
+  "No matching icons. Try another word.": "Ikon tidak ditemukan. Coba kata lain.",
+  "No matching cards. Clear the filters to see every card.": "Kartu tidak ditemukan. Hapus filter untuk melihat semua kartu.",
+  "Last change undone.": "Perubahan terakhir dibatalkan.",
+  "Enter a label for this card.": "Masukkan label untuk kartu ini.",
+  "Another card already has this label. Choose a different one.": "Kartu lain sudah memakai label ini. Pilih label yang berbeda.",
+  "No cards shown. Choose another group or manage cards.": "Tidak ada kartu yang ditampilkan. Pilih kelompok lain atau kelola kartu.",
+  "Wait for the agreed signal. Silence means no selection. Ending keeps the previous message.": "Tunggu isyarat yang disepakati. Diam berarti belum memilih. Jika diakhiri, pesan sebelumnya tetap ada.",
+  "Use the left and right arrow keys to move. With Select focused, press Space to choose. Pause before confirming.": "Gunakan tombol panah kiri dan kanan untuk berpindah. Saat tombol Pilih disorot, tekan spasi untuk memilih. Jeda dulu sebelum mengonfirmasi.",
+  "Your labels and messages stay as written. Help me shows a request here only.": "Label dan pesanmu tetap seperti yang kamu tulis. Permintaan bantuan hanya muncul di layar ini.",
+  "I need a moment…": "Aku perlu waktu sebentar…",
+  "Showing replaces the current message. Only saved phrases stay in this browser.": "Pesan ini akan menggantikan pesan di layar. Hanya frasa yang disimpan yang akan tetap ada di peramban ini.",
+  "Your browser may send this message to an online voice service. Use the screen alone to keep it out of speech services.": "Peramban mungkin mengirim pesan ini ke layanan suara daring. Jika tidak ingin mengirimnya, cukup tampilkan pesan di layar.",
+  "This board helps you communicate. It cannot diagnose, call for help or alert someone remotely. Agree on another signal you can use.": "Papan ini membantu kamu berkomunikasi. Papan ini tidak bisa memberikan diagnosis, memanggil bantuan, atau memberi tahu orang lain dari jauh. Sepakati juga isyarat lain yang bisa kamu gunakan.",
+  "No account or ads. This browser stores the shared board, language and saved phrases without encryption. Anyone using it can see them. Clearing site data removes them.": "Tanpa akun atau iklan. Peramban ini menyimpan papan bersama, bahasa, dan frasa tersimpan tanpa enkripsi. Siapa pun yang menggunakannya bisa melihat data tersebut. Menghapus data situs akan menghapus semuanya.",
+  "Drafts and drawings last only in memory. The host can log page requests including IP addresses. Speech may use an online service. Your keyboard may process typed text.": "Draf dan gambar hanya ada di memori sementara. Penyedia hosting dapat mencatat permintaan halaman, termasuk alamat IP. Fitur suara mungkin menggunakan layanan daring. Papan ketik dapat memproses teks yang diketik.",
+  "Created by Muhammad Ardhin, PMP, CTT+, CPACC, together with ChatGPT by OpenAI. Muhammad is a consultant and educator focused on accessibility and a parent of three children with special needs.": "Dibuat oleh Muhammad Ardhin, PMP, CTT+, CPACC, bersama ChatGPT dari OpenAI. Muhammad adalah konsultan dan pendidik yang berfokus pada aksesibilitas serta orang tua dari tiga anak berkebutuhan khusus.",
+  "Our mission is to help caregivers offer free communication support to anyone who needs it. All communication features are free, with no accounts or paid tiers.": "Misi kami adalah membantu pendamping menyediakan dukungan komunikasi gratis bagi siapa pun yang membutuhkannya. Semua fitur komunikasi gratis, tanpa akun atau paket berbayar.",
+  "Open source under GPLv3. Keep the original creator credit and licence notices when redistributing. Share corresponding source under the same terms. Third-party assets have separate licences.": "Kode sumber terbuka dengan lisensi GPLv3. Saat membagikan ulang, sertakan nama pembuat asli, pemberitahuan lisensi, dan kode sumber terkait dengan ketentuan yang sama. Aset pihak ketiga memiliki lisensi tersendiri.",
+  "Choose one phrase to show it and say it aloud. The first time, you can allow speech or cancel to keep it on screen.": "Pilih satu frasa untuk ditampilkan dan dibacakan. Saat pertama kali menggunakan fitur ini, izinkan suara atau pilih Batal agar frasa hanya tampil di layar.",
+  "Tap inside a closed shape to fill it.": "Ketuk bagian dalam bentuk tertutup untuk mewarnainya.",
+  "Draw with your finger, stylus or mouse.": "Gambarlah dengan jari, pena digital, atau tetikus.",
+  "Drag to draw a circle.": "Seret untuk menggambar lingkaran.",
+  "Drag to draw a rectangle.": "Seret untuk menggambar persegi panjang.",
+  "Your drawing stays until you clear it or reload.": "Gambarmu tetap ada sampai kamu menghapusnya atau memuat ulang halaman.",
+  "Loading settings…": "Memuat pengaturan…",
+  "Temporary changes. Check storage and other tabs.": "Perubahan bersifat sementara. Periksa penyimpanan dan tab lain.",
+  "Temporary settings only. Storage unavailable.": "Pengaturan hanya sementara. Penyimpanan tidak tersedia.",
+  "Session started before loading. Save settings again.": "Sesi dimulai sebelum pengaturan selesai dimuat. Simpan kembali pengaturan.",
+  "Voice unavailable. Show the message.": "Suara tidak tersedia. Tunjukkan pesan di layar.",
   "Feelings": "Perasaan",
   "Needs": "Kebutuhan",
   "Everyday": "Sehari-hari",

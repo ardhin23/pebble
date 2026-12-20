@@ -19,6 +19,7 @@ import {
   Square,
 } from "lucide-react";
 import { groups, palettes, tabs, defaults, read, save } from "./data.mjs";
+import useDialog from "./useDialog";
 import Manager from "./manager";
 import { visible } from "./catalog.mjs";
 import Draw from "./draw";
@@ -162,10 +163,9 @@ export default function Home() {
       s.remove();
     };
   }, []);
+  useDialog(dialog, Boolean(modal));
   useEffect(() => {
-    if (modal !== "Partner mode") ask("");
-    if (modal) dialog.current.showModal();
-    else dialog.current.close();
+    if (modal !== "Partner mode") { ask(""); setSpeed(0); }
   }, [modal]);
   function silence() {
     voiceRef.current = null;
@@ -325,7 +325,7 @@ export default function Home() {
             {t(audio === "Speaking" ? "Stop voice" : "Speak")}
           </button>
         </section>
-        {audio && audio !== "Speaking" && <small role="status">{audio}</small>}
+        {audio && audio !== "Speaking" && <small role="status">{t(audio)}</small>}
         {replies.length > 0 && (
           <section
             aria-label={t("Quick replies")}
@@ -375,8 +375,8 @@ export default function Home() {
           <button disabled={position+1===pages} onClick={()=>go(position+1)}>{t("Next")}</button>
         </div>}
         {!items.length && (
-          <p lang="en" className="noitems">
-            {"No cards shown. Choose another group or manage cards."}
+          <p className="noitems">
+            {t("No cards shown. Choose another group or manage cards.")}
           </p>
         )}
         <section
@@ -458,7 +458,7 @@ export default function Home() {
           base={localized({ lang })}
           t={t}
           all={all}
-          status={status}
+          status={t(status)}
           apply={(card) => change({ edits: edited(cfg, card) })}
           close={() => {
             manage(false);
@@ -466,14 +466,14 @@ export default function Home() {
           }}
         />
       )}
-      <dialog onKeyDown={e=>{
+      {modal && <dialog onKeyDown={e=>{
         if (modal!=="Partner mode" || !choices.length || e.target.tagName!=="BUTTON" || e.altKey || e.ctrlKey || e.metaKey) return;
         if (["ArrowRight","ArrowLeft"].includes(e.key)){
           e.preventDefault();
           setSpeed(0);
           if (!e.repeat) S(i=>(i+(e.key==="ArrowRight"?1:-1)+choices.length)%choices.length);
         }
-      }} ref={dialog} aria-labelledby="heading" onCancel={() => D("")}>
+      }} ref={dialog} aria-labelledby="heading" onCancel={e => { e.preventDefault(); D(""); }}>
         <div className="top">
           <h2 id="heading">{t(modal)}</h2>
           <button aria-label={t("Close")} onClick={() => D("")}>
@@ -487,7 +487,7 @@ export default function Home() {
           t={t}
           cfg={cfg}
           change={change}
-          status={status}
+          status={t(status)}
           close={() => D("")}
           voice={() => {
             allowed.current = true;
@@ -503,8 +503,8 @@ export default function Home() {
         />
         {modal === "Partner mode" && choices.length > 0 && (
           <>
-            <p lang="en">
-              {"Wait for the agreed signal. Silence means no selection. Ending keeps the previous message."}
+            <p>
+              {t("Wait for the agreed signal. Silence means no selection. Ending keeps the previous message.")}
             </p>
             <label className="ask">{t("Partner question (optional)")}
               <input autoComplete="off" value={question} maxLength={120} dir="auto" onChange={e=>ask(e.target.value)} />
@@ -535,7 +535,7 @@ export default function Home() {
                 {t("Select")}
               </button>
             </div>
-            <p lang="en">{"Use arrows to step. Space selects when the Select button is focused. Pause before confirming."}</p>
+            <p>{t("Use the left and right arrow keys to move. With Select focused, press Space to choose. Pause before confirming.")}</p>
             <label className="scan">
               {t("Automatic scan")}
               <select value={speed} onChange={(e) => setSpeed(+e.target.value)}>
@@ -573,8 +573,8 @@ export default function Home() {
                 </option>
               </select>
             </label>
-            <p lang="en">
-              {"Your labels and messages stay as written. Help me shows a request here only."}
+            <p>
+              {t("Your labels and messages stay as written. Help me shows a request here only.")}
             </p>
             <button className="row" aria-pressed={!!cfg.smallSet} onClick={()=>{go(0);change({smallSet: !cfg.smallSet})}}>
               {t("Four cards per page")} {cfg.smallSet && <Check/>}
@@ -599,10 +599,10 @@ export default function Home() {
                 {cfg.palette === i && <Check />}
               </button>
             ))}
-            <small role="status">{status}</small>
+            <small role="status">{t(status)}</small>
           </>
         )}
-      </dialog>
+      </dialog>}
     </main>
   );
 }

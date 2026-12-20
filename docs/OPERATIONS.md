@@ -62,3 +62,9 @@ For guide statistics, one consented page load should produce a single config com
 Only public identifiers belong in public/information.js. Before setting measurementId, disable enhanced measurement, Google signals, advertising features and user-provided data collection in the GA4 property. Review the privacy notice and audience first. Use a clean session and test decline, consent and withdrawal on both guides. Verify that the communication board never requests a Google tag, including after a visit to an opted-in guide.
 
 Enable sponsorsActive only once the public GitHub Sponsors profile for ardhin23 accepts support. Add verified handles to .github/FUNDING.yml and check the repository sponsor button. Never put payment credentials in the repository.
+
+### Mobile dialog regression
+
+On a narrow phone, select Needs, join cards, and pick a comfort item. Open Partner mode, start automatic scanning and scroll to the bottom. The board behind the dialog must stay still. Test Close, Android Back or Escape, and End without choosing separately. Confirm focus returns, the prior message survives, the board scrolls, and no question or instructions remain. Repeat with a selection and confirm the new message. Check both board languages, landscape and portrait, and the installed offline app. Test touch scrolling on real Android devices as well as keyboard navigation.
+
+If visual streaks persist, show the current message to the partner before reloading. Close all Pebble tabs and the installed app, then reopen online to pick up a waiting update. Unsaved messages and drawings are temporary. Keep site data intact to preserve custom cards and saved phrases. Record the device, browser version, launch method and steps using sample vocabulary only.

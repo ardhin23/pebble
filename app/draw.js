@@ -283,15 +283,11 @@ export default function Draw({ t }) {
         aria-label={t("Drawing paper")}
         aria-describedby="hint"
       />
-      <small id="hint" lang="en">
-        {tool === "Bucket"
-          ? "Tap inside a closed shape to fill it."
-          : tool === "Pen"
-            ? "Draw with your finger, stylus or mouse."
-            : "Drag to draw a " +
-              tool.toLowerCase() +
-              "."}{" "}
-        {"Your drawing stays until you clear it or reload."}
+      <small id="hint">
+        {t(tool === "Bucket" ? "Tap inside a closed shape to fill it."
+          : tool === "Pen" ? "Draw with your finger, stylus or mouse."
+          : tool === "Circle" ? "Drag to draw a circle." : "Drag to draw a rectangle.")}{" "}
+        {t("Your drawing stays until you clear it or reload.")}
       </small>
     </section>
   );

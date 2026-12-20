@@ -59,7 +59,7 @@ export function Packs({cfg,play,t}) {
   const saved = cfg.phrases || [];
   const items = starters.map(t).filter(text=>!saved.includes(text));
   return <div className="panel packs">
-    <p lang="en">Choose one phrase to show it and say it aloud. The first time, you can allow speech or cancel to keep it on screen.</p>
+    <p>{t("Choose one phrase to show it and say it aloud. The first time, you can allow speech or cancel to keep it on screen.")}</p>
     {[[t("Conversation"),items],[t("Saved phrases"),saved]].map(([title,list])=>
       list.length>0 && <section key={title}>
         <h3>{title}</h3>
